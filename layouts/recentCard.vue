@@ -3,8 +3,8 @@
         <ul class="sidebar-1-list" id="sidebar-1-list">
             <li v-for="item in recent.slice(0, limit)" :key="item.key">
                 <nuxt-link class="recent-item" :to="doc_action_link(item.document, 'w')">
-                    <span class="recent-time">{{ item.time }}</span>
                     <span class="recent-title">{{ item.document }}</span>
+                    <span class="recent-time">{{ item.time }}</span>
                 </nuxt-link>
             </li>
         </ul>

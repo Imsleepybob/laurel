@@ -9,24 +9,24 @@
                     <span v-html="item.html || item.title"></span>
                 </nuxt-link>
             </template>
-            <template v-if="menu.length">
-                <dropdown class="btn btn-secondary tools-btn tool-more-btn" :class="{'d-md-none': !showAdminMenu}">
-                    <template #toggle>
-                        <div class="dropdown-toggle"><span class="fa-solid fa-ellipsis-vertical"></span></div>
-                    </template>
-                    <div class="dropdown-menu dropdown-menu-right" role="menu">
-                        <template v-for="item in menu" :key="item.key">
-                            <a v-if="item.onclick" href="#" class="dropdown-item" :class="item.class" @click.prevent="item.onclick">
-                                <span v-html="item.html || item.title"></span>
-                            </a>
-                            <nuxt-link v-else :to="item.to" class="dropdown-item" :class="item.class">
-                                <span v-html="item.html || item.title"></span>
-                            </nuxt-link>
-                        </template>
-                    </div>
-                </dropdown>
-            </template>
         </div>
+        <template v-if="menu.length">
+            <dropdown class="btn btn-secondary tools-btn tool-more-btn">
+                <template #toggle>
+                    <div class="dropdown-toggle"><span class="fa-solid fa-ellipsis-vertical"></span></div>
+                </template>
+                <div class="dropdown-menu dropdown-menu-right" role="menu">
+                    <template v-for="item in menu" :key="item.key">
+                        <a v-if="item.onclick" href="#" class="dropdown-item" :class="item.class" @click.prevent="item.onclick">
+                            <span v-html="item.html || item.title"></span>
+                        </a>
+                        <nuxt-link v-else :to="item.to" class="dropdown-item" :class="item.class">
+                            <span v-html="item.html || item.title"></span>
+                        </nuxt-link>
+                    </template>
+                </div>
+            </dropdown>
+        </template>
     </div>
 </template>
 
@@ -111,15 +111,15 @@ export default {
                         this.main.push({
                             key: 'unstar',
                             to: this.doc_action_link(this.data.document, 'member/unstar'),
-                            html: `<span class="fa-solid fa-star"></span> ${this.data.star_count}`,
-                            class: 'd-none d-md-inline-block'
+                            html: `<span class="fa-solid fa-star"></span><span class="star-count-badge">${this.data.star_count}</span>`,
+                            class: 'd-none d-md-inline-block tool-star-btn'
                         });
                     } else if (this.data.star_count >= 0) {
                         this.main.push({
                             key: 'star',
                             to: this.doc_action_link(this.data.document, 'member/star'),
-                            html: `<span class="fa-regular fa-star"></span> ${this.data.star_count}`,
-                            class: 'd-none d-md-inline-block'
+                            html: `<span class="fa-regular fa-star"></span><span class="star-count-badge">${this.data.star_count}</span>`,
+                            class: 'd-none d-md-inline-block tool-star-btn'
                         });
                     }
                     if (this.data.editable === true && this.data.edit_acl_message) {

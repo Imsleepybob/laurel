@@ -180,7 +180,7 @@
                             </span>
                             <sub v-if="PageRevision"> r{{ PageRevision }}</sub>
                         </h1>
-                        <div v-if="pageDate" class="last-edit">마지막 편집: {{ pageDate }}</div>
+                        <div v-if="pageDate" class="last-edit">최근 수정 시각: {{ pageDate }}</div>
                     </div>
                 </div>
 
@@ -208,8 +208,8 @@
                     <ul class="sidebar-2-list">
                         <li v-for="item in recentDiscuss" :key="item.key">
                             <nuxt-link class="recent-item" :to="item.to">
-                                <span class="recent-time">{{ item.time }}</span>
                                 <span class="recent-title">{{ item.title }}</span>
+                                <span class="recent-time">{{ item.time }}</span>
                             </nuxt-link>
                         </li>
                     </ul>

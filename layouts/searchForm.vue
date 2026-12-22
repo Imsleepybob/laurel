@@ -1,12 +1,12 @@
 <template>
     <form id="searchform" class="form-inline" @submit.prevent="onClickSearch">
+        <a class="btn btn-secondary" id="navbar-random" href="/random" @click.prevent="goRandomPage"><i class="fa-solid fa-shuffle"></i></a>
         <div class="input-group">
-            <a class="btn btn-secondary" id="navbar-random" href="/random" @click.prevent="goRandomPage"><i class="fa-solid fa-shuffle"></i></a>
             <input
                 ref="searchInput"
                 type="search"
                 name="search"
-                placeholder="검색하려면 여기에 입력하세요."
+                placeholder="여기에서 검색"
                 accesskey="f"
                 class="form-control"
                 id="searchInput"
