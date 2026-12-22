@@ -212,8 +212,7 @@
             <p class="footer-p" v-html="footerTailHtml"></p>
             <p class="footer-p" v-html="footerText"></p>
             <div class="footer-p" id="powered">
-                Powered by <a href="https://github.com/wjdgustn/thetree" target="_blank" rel="noopener noreferrer">the tree</a>,
-                Designed by laurel.
+                Engine: <a href="https://github.com/wjdgustn/thetree" target="_blank" rel="noopener noreferrer">the tree</a> | Skin: <a href="https://github.com/Imsleepybob/laurel" target="_blank" rel="noopener noreferrer">laurel</a>
             </div>
         </div>
     </div>
