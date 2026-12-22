@@ -31,7 +31,7 @@
                                     <i class="fa-solid fa-caret-down"></i>
                                 </a>
                             </template>
-                            <div class="dropdown-menu dropdown-menu-right nav-dropdown-menu" role="menu">
+                            <div class="dropdown-menu nav-dropdown-menu" role="menu">
                                 <nuxt-link to="/Upload" class="dropdown-item"><i class="fa-solid fa-upload"></i> 파일 올리기</nuxt-link>
                                 <div class="dropdown-divider"></div>
                                 <nuxt-link to="/NeededPages" class="dropdown-item"><i class="fa-solid fa-file-circle-exclamation"></i> 작성이 필요한 문서</nuxt-link>
@@ -42,7 +42,7 @@
                                 <nuxt-link to="/ShortestPages" class="dropdown-item"><i class="fa-solid fa-magnifying-glass-minus"></i> 내용이 짧은 문서</nuxt-link>
                                 <nuxt-link to="/LongestPages" class="dropdown-item"><i class="fa-solid fa-magnifying-glass-plus"></i> 내용이 긴 문서</nuxt-link>
                                 <nuxt-link to="/BlockHistory" class="dropdown-item"><i class="fa-solid fa-ban"></i> 차단 내역</nuxt-link>
-                                <nuxt-link to="/Terms" class="dropdown-item"><i class="fa-solid fa-file-invoice"></i> 약관</nuxt-link>
+                                <nuxt-link to="/random" class="dropdown-item"><i class="fa-solid fa-shuffle"></i> RandomPage</nuxt-link>
                                 <nuxt-link to="/License" class="dropdown-item"><i class="fa-solid fa-copyright"></i> 라이선스</nuxt-link>
                             </div>
                         </dropdown>
@@ -74,34 +74,28 @@
                         </template>
                         <div class="dropdown-menu dropdown-menu-right login-dropdown-menu">
                             <div class="login-dropdown-name">
-                                <div class="login-dropdown-name1">{{ accountName }}</div>
                                 <div class="login-dropdown-name2">{{ accountLabel }}</div>
+                                <div class="login-dropdown-name1">{{ accountName }}</div>
                             </div>
-                            <div v-if="isLoggedIn" class="dropdown-divider"></div>
-                            <button v-if="isLoggedIn" class="dropdown-item" @click="$router.push('/member/mypage')"><i class="fa-solid fa-circle-user"></i> 내 정보</button>
-                            <template v-if="isLoggedIn">
-                                <button class="dropdown-item" @click="$router.push(doc_action_link(user_doc(accountName), 'w'))"><i class="fa-solid fa-file-lines"></i> 사용자 문서</button>
-                                <button v-if="isLoggedIn" class="dropdown-item" @click="$router.push(accountContributionDocumentLink)"><i class="fa-solid fa-rectangle-list"></i> 내 기여 목록</button>
-                            </template>
-                            <div v-if="isLoggedIn" class="dropdown-divider"></div>
-                            <template v-if="isLoggedIn">
-                                <button class="dropdown-item" @click="$router.push('/member/starred_documents')"><i class="fa-solid fa-star"></i> 내 문서함</button>
-                                <button class="dropdown-item" @click="$router.push('/member/notifications')"><i class="fa-solid fa-bell bell-icon"></i> 알림</button>
-                            </template>
                             <div class="dropdown-divider"></div>
-                            <button v-if="isDarkMode" class="dropdown-item" type="button" @click.prevent="setTheme('light')">
-                                <i class="fa-solid fa-sun"></i><span>라이트 모드</span>
-                            </button>
-                            <button v-else class="dropdown-item" type="button" @click.prevent="setTheme('dark')">
-                                <i class="fa-solid fa-moon"></i><span>다크 모드</span>
-                            </button>
                             <button class="dropdown-item" type="button" @click.prevent="openSettingModal">
                                 <i class="fa-solid fa-gear"></i><span>설정</span>
                             </button>
-                            <div class="dropdown-divider"></div>
-
+                            <button v-if="isDarkMode" class="dropdown-item" type="button" @click.prevent="setTheme('light')">
+                                <i class="fa-solid fa-sun"></i><span>밝은 화면으로</span>
+                            </button>
+                            <button v-else class="dropdown-item" type="button" @click.prevent="setTheme('dark')">
+                                <i class="fa-solid fa-moon"></i><span>어두운 화면으로</span>
+                            </button>
                             <template v-if="isLoggedIn">
+                                <div class="dropdown-divider"></div>
+                                <button class="dropdown-item" @click="$router.push('/member/mypage')"><i class="fa-solid fa-circle-user"></i> 내 정보</button>
+                                <button class="dropdown-item" @click="$router.push(doc_action_link(user_doc(accountName), 'w'))"><i class="fa-solid fa-file-lines"></i> 내 사용자 문서</button>
+                                <button class="dropdown-item" @click="$router.push('/member/starred_documents')"><i class="fa-solid fa-star"></i> 내 문서함</button>
+                                <div class="dropdown-divider"></div>
+                                <button class="dropdown-item" @click="$router.push(accountContributionDocumentLink)"><i class="fa-solid fa-rectangle-list"></i> 내 기여 목록</button>
                                 <template v-if="secondaryAccounts.length">
+                                    <div class="dropdown-divider"></div>
                                     <div v-for="(account, index) in secondaryAccounts" :key="account.uuid || account.name || index" class="dropdown-item account-switch-item">
                                         <nuxt-link :to="switchAccountRoute(account)" class="account-switch-link">
                                             <img v-if="account.avatar" class="account-switch-avatar" :src="account.avatar" :alt="account.name || 'account'">
@@ -113,16 +107,11 @@
                                         </button>
                                     </div>
                                 </template>
-                                <button v-else class="dropdown-item account-empty" type="button" @click.prevent>
-                                    <i class="fa-solid fa-user-xmark"></i>
-                                    전환할 계정이 없습니다.
-                                </button>
-                                <button class="dropdown-item" @click="$router.push({path:'/member/login',query:{redirect:$route.fullPath}})"><i class="fa-solid fa-user-plus"></i> 계정 추가</button>
                                 <div class="dropdown-divider"></div>
+                                <button class="dropdown-item" @click="$router.push('/member/logout')"><i class="fa-solid fa-arrow-right-from-bracket"></i> 로그아웃</button>
                             </template>
-
-                            <button v-if="isLoggedIn" class="dropdown-item" @click="$router.push('/member/logout')"><i class="fa-solid fa-arrow-right-from-bracket"></i> 로그아웃</button>
                             <template v-else>
+                                <div class="dropdown-divider"></div>
                                 <button class="dropdown-item" @click="$router.push('/member/login')"><i class="fa-solid fa-arrow-right-to-bracket"></i> 로그인</button>
                                 <button class="dropdown-item" @click="$router.push('/member/signup')"><i class="fa-solid fa-user-plus"></i> 회원가입</button>
                             </template>
