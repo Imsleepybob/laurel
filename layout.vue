@@ -491,9 +491,9 @@ export default {
                 '--brand-color-2': 'var(--sub-color)',
                 '--light-text-color': 'var(--text-color)',
                 '--dark-text-color': 'var(--text-color)',
-                '--horizon-ns-bg-color': this.$store.state.config?.['skin.laurel.ns_bg_color'] || '#FF8309',
+                '--horizon-ns-bg-color': this.$store.state.config?.['skin.laurel.ns_bg_color'] || '#ffead5',
                 '--horizon-ns-text-color': this.$store.state.config?.['skin.laurel.ns_text_color'] || 'inherit',
-                '--horizon-ns-size': this.$store.state.config?.['skin.laurel.ns_size'] || '12px',
+                '--horizon-ns-size': this.$store.state.config?.['skin.laurel.ns_size'] || '8px',
                 '--navbar-logo-size': this.$store.state.config?.['skin.laurel.navbar_logo_size'] || 'auto',
                 '--navbar-logo-padding': this.navbarLogoPadding,
                 '--navbar-logo-width': this.navbarLogoWidth
@@ -534,7 +534,7 @@ export default {
                 '--dark-text-color': 'var(--text-color)',
                 '--horizon-ns-bg-color': this.$store.state.config?.['skin.laurel.dark.ns_bg_color'] || '#383b40',
                 '--horizon-ns-text-color': this.$store.state.config?.['skin.laurel.dark.ns_text_color'] || 'inherit',
-                '--horizon-ns-size': this.$store.state.config?.['skin.laurel.ns_size'] || '12px',
+                '--horizon-ns-size': this.$store.state.config?.['skin.laurel.ns_size'] || '8px',
                 '--navbar-logo-size': this.$store.state.config?.['skin.laurel.navbar_logo_size'] || 'auto',
                 '--navbar-logo-padding': this.navbarLogoPadding,
                 '--navbar-logo-width': this.navbarLogoWidth
