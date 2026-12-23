@@ -36,13 +36,13 @@
 }
 
 ::-moz-selection {
-    background: var(--light-sub-color);
-    color: #fff;
+    background: var(--horizon-ns-bg-color);
+    color: var(--text-color);
 }
 
 ::selection {
-    background: var(--light-sub-color);
-    color: #fff;
+    background: var(--horizon-ns-bg-color);
+    color: var(--text-color);
 }
 
 * {
@@ -339,7 +339,7 @@ del, s, strike {
 
 .horizon .nav-wrapper .navbar .form-inline .btn:hover,
 .horizon .nav-wrapper .navbar .form-inline .btn:focus {
-    background-color: var(--main-color);
+    background-color: var(--horizon-ns-bg-color);
     border-color: var(--sub-border-color);
     color: var(--text-color);
     outline: 0;
@@ -643,7 +643,7 @@ div#sidebar-0-name3 {
 .horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tools-btn:hover,
 .horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tools-btn:focus,
 .horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tools-btn:active {
-    background-color: var(--main-color);
+    background-color: var(--horizon-ns-bg-color);
     color: var(--text-color) !important;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
     outline: 0;
