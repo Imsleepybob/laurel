@@ -1,5 +1,5 @@
 <template>
-    <div class="horizon horizon-skin" :class="rootClasses" :style="skinConfig">
+    <div class="laurel laurel-skin" :class="rootClasses" :style="skinConfig">
         <div id="top"></div>
 
         <div class="nav-wrapper" :class="{ 'navbar-fixed-top': fixedNavbar }">
@@ -140,13 +140,13 @@
         </div>
 
         <div class="content-wrapper">
-            <div class="container-fluid horizon-content">
+            <div class="container-fluid laurel-content">
 
-                <div v-if="siteNotice" class="horizon-top-notice-bg">
-                    <div class="horizon-top-notice" v-html="siteNotice"></div>
+                <div v-if="siteNotice" class="laurel-top-notice-bg">
+                    <div class="laurel-top-notice" v-html="siteNotice"></div>
                 </div>
 
-                <div class="horizon-content-header">
+                <div class="laurel-content-header">
                     <content-tool @onClickEditBtn="showEditMessage" />
 
                     <div class="title">
@@ -173,7 +173,7 @@
                     </div>
                 </div>
 
-                <div class="horizon-content-main wiki-article">
+                <div class="laurel-content-main wiki-article">
                     <alert v-if="isShowACLMessage && pageAclMessage" error closable @close="isShowACLMessage = false">
                         <span v-html="pageAclMessage"></span>
                     </alert>
@@ -186,7 +186,7 @@
                 </div>
             </div>
 
-            <div class="horizon-sidebar" id="sidebar">
+            <div class="laurel-sidebar" id="sidebar">
                 <div class="sidebar-1" v-if="sidebarDocument.length > 0">
                     <nuxt-link class="sidebar-1-title" to="/RecentChanges"><i class="fa-solid fa-pen"></i> 최근 변경 <i class="sidebar-angle fa-solid fa-angle-right"></i></nuxt-link>
                     <recent-card :limit="14" />
@@ -208,7 +208,7 @@
             </div>
         </div>
 
-        <div class="horizon-footer" id="bottom">
+        <div class="laurel-footer" id="bottom">
             <p class="footer-p" v-html="footerTailHtml"></p>
             <p class="footer-p" v-html="footerText"></p>
             <div class="footer-p" id="powered">
@@ -230,8 +230,8 @@
 @import "./css/icons.css";
 @import "./css/dark.css";
 
-.horizon-skin {
-    font-family: var(--horizon-font) !important;
+.laurel-skin {
+    font-family: var(--laurel-font) !important;
 }
 
 .vfm, .vfm__container, .vfm__overlay {
@@ -278,9 +278,29 @@ export default {
                 {
                     name: 'theme-color',
                     content: this.isDarkMode ? this.darkBrandColor : this.brandColor
+                },
+                {
+                    name: 'mobile-web-app-capable',
+                    content: 'yes'
+                },
+                {
+                    name: 'apple-mobile-web-app-capable',
+                    content: 'yes'
+                },
+                {
+                    name: 'apple-mobile-web-app-status-bar-style',
+                    content: this.isDarkMode ? 'black-translucent' : 'default'
+                },
+                {
+                    name: 'apple-mobile-web-app-title',
+                    content: this.navbarBrandText
                 }
             ],
             link: [
+                {
+                    rel: 'manifest',
+                    href: '/manifest.webmanifest'
+                },
                 {
                     rel: 'icon',
                     type: 'image/svg+xml',
@@ -312,7 +332,7 @@ export default {
             return this.$store.state.localConfig?.['laurel.fixed_navbar'] === true;
         },
         navbarBrandText() {
-            return this.$store.state.config?.['skin.laurel.navbar_logo_text'] || this.$store.state.config?.['wiki.site_name'] || 'horizon';
+            return this.$store.state.config?.['skin.laurel.navbar_logo_text'] || this.$store.state.config?.['wiki.site_name'] || 'laurel';
         },
         navbarLogo() {
             return this.$store.state.config?.['skin.laurel.navbar_logo'] || '';
@@ -415,7 +435,7 @@ export default {
             return this.pageData.document || null;
         },
         pageTitle() {
-            return this.$store.state.page?.title || this.pageDocument?.title || 'horizon';
+            return this.$store.state.page?.title || this.pageDocument?.title || 'laurel';
         },
         pageTitleParts() {
             const title = this.pageTitle;
@@ -476,7 +496,7 @@ export default {
             const fontFamily = fontSetting === 'browser' ? 'sans-serif' : '"Pretendard", sans-serif';
 
             const lightVars = {
-                '--horizon-font': fontFamily,
+                '--laurel-font': fontFamily,
                 '--main-color': this.brandColor,
                 '--nav-bg-color': this.$store.state.config?.['skin.laurel.nav_bg_color'] || this.brandColor,
                 '--menu-button-color': this.brandColor,
@@ -503,21 +523,21 @@ export default {
                 '--light-article-background-color': 'var(--bg-color-0)',
                 '--dark-article-background-color': 'var(--bg-color-0)',
                 '--brand-bright-color-1': 'var(--main-color)',
-                '--brand-bright-color-2': 'var(--horizon-ns-bg-color)',
+                '--brand-bright-color-2': 'var(--laurel-ns-bg-color)',
                 '--brand-color-1': 'var(--main-color)',
                 '--brand-color-2': 'var(--sub-color)',
                 '--light-text-color': 'var(--text-color)',
                 '--dark-text-color': 'var(--text-color)',
-                '--horizon-ns-bg-color': this.$store.state.config?.['skin.laurel.ns_bg_color'] || '#ffead5',
-                '--horizon-ns-text-color': this.$store.state.config?.['skin.laurel.ns_text_color'] || 'inherit',
-                '--horizon-ns-size': this.$store.state.config?.['skin.laurel.ns_size'] || '8px',
+                '--laurel-ns-bg-color': this.$store.state.config?.['skin.laurel.ns_bg_color'] || '#ffead5',
+                '--laurel-ns-text-color': this.$store.state.config?.['skin.laurel.ns_text_color'] || 'inherit',
+                '--laurel-ns-size': this.$store.state.config?.['skin.laurel.ns_size'] || '8px',
                 '--navbar-logo-size': this.$store.state.config?.['skin.laurel.navbar_logo_size'] || 'auto',
                 '--navbar-logo-padding': this.navbarLogoPadding,
                 '--navbar-logo-width': this.navbarLogoWidth
             };
 
             const darkVars = {
-                '--horizon-font': fontFamily,
+                '--laurel-font': fontFamily,
                 '--main-color': this.darkBrandColor,
                 '--nav-bg-color': this.darkBrandColor,
                 '--menu-button-color': '#777',
@@ -544,14 +564,14 @@ export default {
                 '--light-article-background-color': 'var(--bg-color-0)',
                 '--dark-article-background-color': 'var(--bg-color-0)',
                 '--brand-bright-color-1': 'var(--main-color)',
-                '--brand-bright-color-2': 'var(--horizon-ns-bg-color)',
+                '--brand-bright-color-2': 'var(--laurel-ns-bg-color)',
                 '--brand-color-1': 'var(--main-color)',
                 '--brand-color-2': 'var(--sub-color)',
                 '--light-text-color': 'var(--text-color)',
                 '--dark-text-color': 'var(--text-color)',
-                '--horizon-ns-bg-color': this.$store.state.config?.['skin.laurel.dark.ns_bg_color'] || '#383b40',
-                '--horizon-ns-text-color': this.$store.state.config?.['skin.laurel.dark.ns_text_color'] || 'inherit',
-                '--horizon-ns-size': this.$store.state.config?.['skin.laurel.ns_size'] || '8px',
+                '--laurel-ns-bg-color': this.$store.state.config?.['skin.laurel.dark.ns_bg_color'] || '#383b40',
+                '--laurel-ns-text-color': this.$store.state.config?.['skin.laurel.dark.ns_text_color'] || 'inherit',
+                '--laurel-ns-size': this.$store.state.config?.['skin.laurel.ns_size'] || '8px',
                 '--navbar-logo-size': this.$store.state.config?.['skin.laurel.navbar_logo_size'] || 'auto',
                 '--navbar-logo-padding': this.navbarLogoPadding,
                 '--navbar-logo-width': this.navbarLogoWidth
@@ -587,6 +607,9 @@ export default {
             this.checkToc();
         });
         this.tocObserver.observe(document.body, { childList: true, subtree: true });
+        if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
     },
     beforeUnmount() {
         if (this.tocObserver) {

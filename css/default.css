@@ -24,7 +24,7 @@
     --light-article-background-color: var(--bg-color-0);
     --dark-article-background-color: var(--bg-color-0);
     --brand-bright-color-1: var(--main-color);
-    --brand-bright-color-2: var(--horizon-ns-bg-color);
+    --brand-bright-color-2: var(--laurel-ns-bg-color);
     --brand-color-1: var(--main-color);
     --brand-color-2: var(--sub-color);
     --light-text-color: var(--text-color);
@@ -36,12 +36,12 @@
 }
 
 ::-moz-selection {
-    background: var(--horizon-ns-bg-color);
+    background: var(--laurel-ns-bg-color);
     color: var(--text-color);
 }
 
 ::selection {
-    background: var(--horizon-ns-bg-color);
+    background: var(--laurel-ns-bg-color);
     color: var(--text-color);
 }
 
@@ -170,45 +170,45 @@ del, s, strike {
     color: gray;
 }
 
-.horizon {
+.laurel {
     background-color: var(--body-color);
 }
 
-.horizon-skin {
+.laurel-skin {
     min-height: 100vh;
     height: auto;
     overflow: visible;
-    font-family: var(--horizon-font) !important;
+    font-family: var(--laurel-font) !important;
 }
 
-.horizon .nav-wrapper .navbar,
-.horizon-top-notice-bg,
-.horizon .content-wrapper {
+.laurel .nav-wrapper .navbar,
+.laurel-top-notice-bg,
+.laurel .content-wrapper {
     max-width: 1420px;
     width: 100%;
     margin: 0 auto;
     box-sizing: border-box;
 }
 
-.horizon-top-notice-bg {
+.laurel-top-notice-bg {
     margin-bottom: 10px;
     border-radius: 6px;
     border: 1px solid var(--border-color);
     background-color: var(--topic-color);
 }
 
-.horizon-top-notice {
+.laurel-top-notice {
     padding: 0.8rem 1rem;
     color: var(--text-color);
 }
 
-.horizon .content-wrapper {
+.laurel .content-wrapper {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
 }
 
-.horizon .content-wrapper .horizon-content {
+.laurel .content-wrapper .laurel-content {
     padding-right: 0 !important;
     flex: 1;
     min-width: 0;
@@ -216,25 +216,25 @@ del, s, strike {
     display: block;
 }
 
-.horizon .content-wrapper .horizon-sidebar {
+.laurel .content-wrapper .laurel-sidebar {
     padding: 10px;
     flex: 0 0 300px;
     width: 300px;
     position: relative;
 }
 
-.horizon .nav-wrapper {
+.laurel .nav-wrapper {
     background: var(--nav-bg-color, var(--main-color));
     z-index: 1001;
     width: 100vw;
 }
 
-.horizon .nav-wrapper .navbar {
+.laurel .nav-wrapper .navbar {
     border: 0;
     border-radius: 0;
 }
 
-.horizon .nav-wrapper .navbar .navbar-brand {
+.laurel .nav-wrapper .navbar .navbar-brand {
     height: 2.8rem;
     padding: var(--navbar-logo-padding, 0);
     align-items: center;
@@ -266,22 +266,22 @@ del, s, strike {
     margin-right: 0.5rem;
 }
 
-.horizon .nav-wrapper .navbar .navbar-nav .nav-item {
+.laurel .nav-wrapper .navbar .navbar-nav .nav-item {
     margin-top: 3px;
     font-weight: 700;
 }
 
-.horizon .nav-wrapper .navbar .navbar-nav .nav-item .fa {
+.laurel .nav-wrapper .navbar .navbar-nav .nav-item .fa {
     margin-right: 0.7rem;
     font-size: 1.1rem;
 }
 
-.horizon .nav-wrapper .navbar .navbar-nav .nav-item .dropdown-item .fa {
+.laurel .nav-wrapper .navbar .navbar-nav .nav-item .dropdown-item .fa {
     margin-right: 8px;
     font-size: 1.05rem;
 }
 
-.horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
+.laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
     color: var(--nav-color);
     font-size: 1.1rem;
     padding: 0.6rem 0.8rem;
@@ -289,28 +289,28 @@ del, s, strike {
     line-height: 1.4rem;
 }
 
-.horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link .hide-title {
+.laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link .hide-title {
     font-size: 1rem;
     line-height: 1.2rem;
 }
 
-.horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:hover,
-.horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:focus,
+.laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:hover,
+.laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:focus,
 .navbar-alarm:hover {
     background-color: rgba(0, 0, 0, 0.1);
     transition: 0.3s;
 }
 
-.horizon .nav-wrapper .navbar .navbar-nav .nav-item .dropdown-toggle::after {
+.laurel .nav-wrapper .navbar .navbar-nav .nav-item .dropdown-toggle::after {
     margin-right: 0;
     margin-left: 0.35rem;
 }
 
-.horizon .nav-wrapper .navbar .form-inline {
+.laurel .nav-wrapper .navbar .form-inline {
     float: right;
 }
 
-.horizon .nav-wrapper .navbar .form-inline .form-control {
+.laurel .nav-wrapper .navbar .form-inline .form-control {
     font-size: 0.95rem;
     height: 2.3rem;
     width: 15rem;
@@ -323,84 +323,84 @@ del, s, strike {
     color: var(--text-color);
 }
 
-.horizon .nav-wrapper .navbar .form-inline button {
+.laurel .nav-wrapper .navbar .form-inline button {
     border-color: var(--border-color);
 }
 
-.horizon .nav-wrapper .navbar .form-inline .form-control:focus {
+.laurel .nav-wrapper .navbar .form-inline .form-control:focus {
     border-right-color: var(--border-color);
 }
 
-.horizon .nav-wrapper .navbar .btn {
+.laurel .nav-wrapper .navbar .btn {
     color: var(--text-color);
     padding: 0.2rem 0.6rem;
     line-height: 22px;
 }
 
-.horizon .nav-wrapper .navbar .form-inline .btn:hover,
-.horizon .nav-wrapper .navbar .form-inline .btn:focus {
-    background-color: var(--horizon-ns-bg-color);
+.laurel .nav-wrapper .navbar .form-inline .btn:hover,
+.laurel .nav-wrapper .navbar .form-inline .btn:focus {
+    background-color: var(--laurel-ns-bg-color);
     border-color: var(--sub-border-color);
     color: var(--text-color);
     outline: 0;
 }
 
-.horizon .nav-wrapper .navbar .btn .fa {
+.laurel .nav-wrapper .navbar .btn .fa {
     width: 0.9rem;
 }
 
-.horizon .nav-wrapper .navbar .navbar-notification {
+.laurel .nav-wrapper .navbar .navbar-notification {
     float: right;
     padding-left: 0.8rem;
 }
 
-.horizon .nav-wrapper .navbar .navbar-notification .label {
+.laurel .nav-wrapper .navbar .navbar-notification .label {
     padding: 0.25rem 0.4rem;
     line-height: 1rem;
     margin: 0.6rem 0;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login {
+.laurel .nav-wrapper .navbar .navbar-login {
     float: right;
     padding-left: 0.4rem;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .fa {
+.laurel .nav-wrapper .navbar .navbar-login .fa {
     color: var(--nav-color);
     padding: 0.3rem 0.4rem 0.3rem 0;
     font-size: 1.1rem;
     line-height: 1.7rem;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .login-menu {
+.laurel .nav-wrapper .navbar .navbar-login .login-menu {
     float: left;
     cursor: pointer;
     padding: 0.25rem 0;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .login-menu a .fa-solid {
+.laurel .nav-wrapper .navbar .navbar-login .login-menu a .fa-solid {
     color: var(--nav-color);
     margin-top: 8px;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .login-menu>a:after {
+.laurel .nav-wrapper .navbar .navbar-login .login-menu>a:after {
     display: none;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .profile-img {
+.laurel .nav-wrapper .navbar .navbar-login .profile-img {
     width: 2.3rem;
     height: 2.3rem;
     border-radius: 6px;
     margin: 0;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .logout-btn {
+.laurel .nav-wrapper .navbar .navbar-login .logout-btn {
     margin-left: 0.8rem;
     display: inline-block;
 }
 
-.horizon .nav-wrapper .navbar .nav navbar-nav .nav-dropdown-menu,
-.horizon .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
+.laurel .nav-wrapper .navbar .nav navbar-nav .nav-dropdown-menu,
+.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
     right: -0.47rem;
     z-index: 1002;
 }
@@ -425,8 +425,8 @@ del, s, strike {
 
 .nav-dropdown-menu:before,
 .nav-dropdown-menu:after,
-.horizon .nav-wrapper .navbar .navbar-login .login-dropdown-menu:before,
-.horizon .nav-wrapper .navbar .navbar-login .login-dropdown-menu:after {
+.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu:before,
+.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu:after {
     bottom: 100%;
     border: solid transparent;
     content: " ";
@@ -436,7 +436,7 @@ del, s, strike {
 }
 
 .nav-dropdown-menu:before,
-.horizon .nav-wrapper .navbar .navbar-login .login-dropdown-menu:before {
+.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu:before {
     border-bottom-color: var(--border-color);
     border-width: 0.8rem;
     left: auto;
@@ -444,7 +444,7 @@ del, s, strike {
 }
 
 .nav-dropdown-menu:after,
-.horizon .nav-wrapper .navbar .navbar-login .login-dropdown-menu:after {
+.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu:after {
     border-bottom-color: var(--bg-color-2);
     border-width: 0.7rem;
     left: auto;
@@ -544,34 +544,34 @@ div#sidebar-0-name3 {
     font-size: 18px;
 }
 
-.horizon .content-wrapper .horizon-sidebar .sidebar-0-item {
+.laurel .content-wrapper .laurel-sidebar .sidebar-0-item {
     margin: 10px 20px;
     font-weight: 700;
 }
 
-.horizon .content-wrapper .horizon-sidebar .sidebar-1-list,
-.horizon .content-wrapper .horizon-sidebar .sidebar-2-list,
-.horizon .content-wrapper .horizon-sidebar .sidebar-3-list,
-.horizon .content-wrapper .horizon-sidebar .sidebar-4-list {
+.laurel .content-wrapper .laurel-sidebar .sidebar-1-list,
+.laurel .content-wrapper .laurel-sidebar .sidebar-2-list,
+.laurel .content-wrapper .laurel-sidebar .sidebar-3-list,
+.laurel .content-wrapper .laurel-sidebar .sidebar-4-list {
     padding-left: 0;
     list-style: none;
 }
 
-.horizon .content-wrapper .horizon-sidebar .sidebar-0-title,
-.horizon .content-wrapper .horizon-sidebar .sidebar-1-title,
-.horizon .content-wrapper .horizon-sidebar .sidebar-2-title,
-.horizon .content-wrapper .horizon-sidebar .sidebar-3-title,
-.horizon .content-wrapper .horizon-sidebar .sidebar-4-title {
+.laurel .content-wrapper .laurel-sidebar .sidebar-0-title,
+.laurel .content-wrapper .laurel-sidebar .sidebar-1-title,
+.laurel .content-wrapper .laurel-sidebar .sidebar-2-title,
+.laurel .content-wrapper .laurel-sidebar .sidebar-3-title,
+.laurel .content-wrapper .laurel-sidebar .sidebar-4-title {
     margin: 0.7rem 1rem -1em !important;
     font-weight: 700;
     font-size: 1.2rem;
 }
 
-.horizon .content-wrapper .horizon-sidebar .fa {
+.laurel .content-wrapper .laurel-sidebar .fa {
     margin-right: 0.5rem;
 }
 
-.horizon .content-wrapper .horizon-sidebar li {
+.laurel .content-wrapper .laurel-sidebar li {
     margin: 0.7rem 1rem;
 }
 
@@ -582,7 +582,7 @@ div#sidebar-0-name3 {
     line-height: 1.5rem;
 }
 
-.horizon .content-wrapper .horizon-sidebar a {
+.laurel .content-wrapper .laurel-sidebar a {
     color: var(--text-color);
     display: inline-flex;
     white-space: nowrap;
@@ -591,7 +591,7 @@ div#sidebar-0-name3 {
     align-items: center;
 }
 
-.horizon .content-wrapper .horizon-sidebar .sidebar-angle {
+.laurel .content-wrapper .laurel-sidebar .sidebar-angle {
     float: right;
     line-height: 1.7rem;
 }
@@ -611,70 +611,70 @@ div#sidebar-0-name3 {
     padding: 4px;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header {
+.laurel .content-wrapper .laurel-content .laurel-content-header {
     border: 1px solid var(--border-color);
     border-bottom: none;
     border-radius: 6px 6px 0 0;
     background-color: var(--bg-color-0);
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .horizon-notice {
+.laurel .content-wrapper .laurel-content .laurel-content-header .laurel-notice {
     margin: 1rem;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .horizon-notice ul {
+.laurel .content-wrapper .laurel-content .laurel-content-header .laurel-notice ul {
     list-style-image: none;
     list-style-type: none;
     text-align: center;
     line-height: 1.8rem;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools {
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools {
     float: right;
     padding-right: 1rem;
     padding-top: 1rem;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tools-btn {
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .tools-btn {
     font-size: 0.9rem;
     padding: 0.4rem 0.9rem;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tools-btn:hover,
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tools-btn:focus,
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tools-btn:active {
-    background-color: var(--horizon-ns-bg-color);
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .tools-btn:hover,
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .tools-btn:focus,
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .tools-btn:active {
+    background-color: var(--laurel-ns-bg-color);
     color: var(--text-color) !important;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
     outline: 0;
     border-color: var(--sub-border-color);
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .dropdown-menu {
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .dropdown-menu {
     top: 92%;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .title {
+.laurel .content-wrapper .laurel-content .laurel-content-header .title {
     padding: 1rem;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .contentSub {
+.laurel .content-wrapper .laurel-content .laurel-content-header .contentSub {
     margin-top: -0.5rem;
     padding: 1rem;
     padding-top: 0;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .title>h1 {
+.laurel .content-wrapper .laurel-content .laurel-content-header .title>h1 {
     color: var(--text-color);
     font-weight: bold;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .header-ads {
+.laurel .content-wrapper .laurel-content .laurel-content-header .header-ads {
     margin: 1rem;
     margin-bottom: 0;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-main {
+.laurel .content-wrapper .laurel-content .laurel-content-main {
     margin-bottom: 15px;
     margin-top: -20px;
     border: 1px solid var(--border-color);
@@ -687,13 +687,13 @@ div#sidebar-0-name3 {
     line-height: 1.6rem;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-main .social-buttons {
+.laurel .content-wrapper .laurel-content .laurel-content-main .social-buttons {
     float: right;
     margin-bottom: 1rem;
     width: 100%;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-main .social-buttons>div {
+.laurel .content-wrapper .laurel-content .laurel-content-main .social-buttons>div {
     float: right;
     width: 2.5rem;
     height: 2.5rem;
@@ -710,15 +710,15 @@ div#sidebar-0-name3 {
     font-size: 1.8rem;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-main .social-buttons>.facebook {
+.laurel .content-wrapper .laurel-content .laurel-content-main .social-buttons>.facebook {
     background-color: #5d82d1;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-main .social-buttons>.twitter {
+.laurel .content-wrapper .laurel-content .laurel-content-main .social-buttons>.twitter {
     background-color: #40bff5;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-main .social-buttons>.google {
+.laurel .content-wrapper .laurel-content .laurel-content-main .social-buttons>.google {
     background-color: #eb5e4c;
     display: none;
 }
@@ -734,7 +734,7 @@ div#sidebar-0-name3 {
     opacity: 0.9;
 }
 
-.horizon-footer {
+.laurel-footer {
     background-color: var(--bg-color-3);
     color: var(--text-color);
     padding: 20px;
@@ -748,13 +748,13 @@ div#sidebar-0-name3 {
     word-break: keep-all;
 }
 
-.horizon-footer p,
-.horizon-footer #powered {
+.laurel-footer p,
+.laurel-footer #powered {
     max-width: 1420px;
     margin: 0 auto;
 }
 
-.horizon-footer ul {
+.laurel-footer ul {
     list-style-type: none;
     list-style-image: none;
     margin-bottom: 0.8rem;
@@ -762,17 +762,17 @@ div#sidebar-0-name3 {
     width: 100%;
 }
 
-.horizon-footer .footer-places li {
+.laurel-footer .footer-places li {
     text-align: left;
     float: left;
     margin-right: 0.8rem;
 }
 
-.horizon-footer .footer-icons {
+.laurel-footer .footer-icons {
     margin-bottom: 0;
 }
 
-.horizon-footer .footer-icons li {
+.laurel-footer .footer-icons li {
     margin-right: 0.8rem; float: left;
 }
 
@@ -846,7 +846,7 @@ caption {
     caption-side: top;
 }
 
-.horizon-top-notice a {
+.laurel-top-notice a {
     color: var(--a-color);
 }
 
@@ -896,7 +896,7 @@ body ul:has(> li > a[href^="/aclgroup"]) > li > button {
     font-size: 0.9em;
 }
 
-.horizon-top-notice::before {
+.laurel-top-notice::before {
     content: "\f0a1";
     font-family: "Font Awesome 6 Free";
     font-weight: 900;
@@ -918,15 +918,15 @@ body ul:has(> li > a[href^="/aclgroup"]) > li > button {
 .page-title_namespace {
     position: relative;
     z-index: 0;
-    color: var(--horizon-ns-text-color);
+    color: var(--laurel-ns-text-color);
 }
 
 .page-title_namespace::after {
     content: "";
     width: calc(100% - .3em);
-    height: var(--horizon-ns-size, 12px);
+    height: var(--laurel-ns-size, 12px);
     z-index: -1;
-    background: var(--horizon-ns-bg-color);
+    background: var(--laurel-ns-bg-color);
     border-radius: 6px;
     position: absolute;
     bottom: 0;

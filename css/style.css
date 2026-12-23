@@ -146,46 +146,46 @@ div.scroll-buttons {
     font-size: 28px;
 }
 
-.horizon .nav-wrapper .navbar {
+.laurel .nav-wrapper .navbar {
     gap: .45rem;
 }
 
-.horizon .nav-wrapper .navbar .navbar-nav .nav-link,
-.horizon .nav-wrapper .navbar .navbar-login .dropdown-toggle,
-.horizon .nav-wrapper .navbar .navbar-alarm-item,
-.horizon .nav-wrapper .navbar .navbar-brand {
+.laurel .nav-wrapper .navbar .navbar-nav .nav-link,
+.laurel .nav-wrapper .navbar .navbar-login .dropdown-toggle,
+.laurel .nav-wrapper .navbar .navbar-alarm-item,
+.laurel .nav-wrapper .navbar .navbar-brand {
     display: inline-flex;
     align-items: center;
     gap: .65rem;
 }
 
-.horizon .nav-wrapper .navbar .navbar-nav .nav-link .fa-solid,
-.horizon .nav-wrapper .navbar .navbar-nav .nav-link .fa-regular,
-.horizon .nav-wrapper .navbar .navbar-login .dropdown-toggle .fa-solid,
-.horizon .nav-wrapper .navbar .navbar-login .dropdown-toggle .fa-regular,
-.horizon .nav-wrapper .navbar .navbar-alarm-item .fa-solid {
+.laurel .nav-wrapper .navbar .navbar-nav .nav-link .fa-solid,
+.laurel .nav-wrapper .navbar .navbar-nav .nav-link .fa-regular,
+.laurel .nav-wrapper .navbar .navbar-login .dropdown-toggle .fa-solid,
+.laurel .nav-wrapper .navbar .navbar-login .dropdown-toggle .fa-regular,
+.laurel .nav-wrapper .navbar .navbar-alarm-item .fa-solid {
     width: 1.1rem;
     text-align: center;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .dropdown-toggle,
-.horizon .nav-wrapper .navbar .navbar-alarm-item {
+.laurel .nav-wrapper .navbar .navbar-login .dropdown-toggle,
+.laurel .nav-wrapper .navbar .navbar-alarm-item {
     justify-content: center;
 }
 
-.horizon .dropdown-menu .dropdown-item {
+.laurel .dropdown-menu .dropdown-item {
     display: flex;
     align-items: center;
     gap: .55rem;
 }
 
-.horizon .dropdown-menu .dropdown-item .fa-solid,
-.horizon .dropdown-menu .dropdown-item .fa-regular {
+.laurel .dropdown-menu .dropdown-item .fa-solid,
+.laurel .dropdown-menu .dropdown-item .fa-regular {
     width: 1.1rem;
     text-align: center;
 }
 
-.horizon .dropdown-menu .theme-toggle-item {
+.laurel .dropdown-menu .theme-toggle-item {
     width: 100%;
     border: 0;
     background: transparent;
@@ -194,7 +194,7 @@ div.scroll-buttons {
     text-align: left;
 }
 
-.horizon .dropdown-menu .theme-toggle-item:hover {
+.laurel .dropdown-menu .theme-toggle-item:hover {
     background: var(--bg-color-2);
 }
 
@@ -277,18 +277,18 @@ li.nav-item {
     margin: 0;
 }
 
-.horizon .content-wrapper .horizon-sidebar .horizon-right-fixed .live-recent .live-recent-header .nav .nav-item .nav-link.active::before, .horizon .content-wrapper .horizon-sidebar .horizon-right-fixed .live-recent .live-recent-header .nav .nav-item .nav-link:hover::before, .horizon .content-wrapper .horizon-sidebar .horizon-right-fixed .live-recent .live-recent-header .nav .nav-item .nav-link:focus::before, .horizon .content-wrapper .horizon-sidebar .horizon-right-fixed .live-recent .live-recent-header .nav .nav-item .nav-link:active::before {
+.laurel .content-wrapper .laurel-sidebar .laurel-right-fixed .live-recent .live-recent-header .nav .nav-item .nav-link.active::before, .laurel .content-wrapper .laurel-sidebar .laurel-right-fixed .live-recent .live-recent-header .nav .nav-item .nav-link:hover::before, .laurel .content-wrapper .laurel-sidebar .laurel-right-fixed .live-recent .live-recent-header .nav .nav-item .nav-link:focus::before, .laurel .content-wrapper .laurel-sidebar .laurel-right-fixed .live-recent .live-recent-header .nav .nav-item .nav-link:active::before {
     width: 7.5rem;
 }
 
-.horizon .content-wrapper .horizon-sidebar .horizon-right-fixed .live-recent .live-recent-header .nav .nav-item + .nav-item {
+.laurel .content-wrapper .laurel-sidebar .laurel-right-fixed .live-recent .live-recent-header .nav .nav-item + .nav-item {
     margin-left: 0;
     border-left: 0;
     border-top-left-radius: 0;
     border-top-right-radius: 0.35rem;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-main {
+.laurel .content-wrapper .laurel-content .laurel-content-main {
     overflow: visible;
 }
 
@@ -316,59 +316,59 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-.horizon button,
-.horizon .btn,
-.horizon input[type="button"],
-.horizon input[type="submit"],
-.horizon input[type="reset"],
-.horizon .btn-group > *,
-.horizon .input-group-btn > *,
-.horizon .scroll-buttons a,
-.horizon .menu-buttons a,
-.horizon .sidebar-0-item,
-.horizon .navbar-alarm-item {
+.laurel button,
+.laurel .btn,
+.laurel input[type="button"],
+.laurel input[type="submit"],
+.laurel input[type="reset"],
+.laurel .btn-group > *,
+.laurel .input-group-btn > *,
+.laurel .scroll-buttons a,
+.laurel .menu-buttons a,
+.laurel .sidebar-0-item,
+.laurel .navbar-alarm-item {
     border-radius: 4px !important;
 }
 
-.horizon .btn-group > *:not(:first-child),
-.horizon .input-group > *:not(:first-child),
-.horizon .input-group-btn > *:not(:first-child) {
+.laurel .btn-group > *:not(:first-child),
+.laurel .input-group > *:not(:first-child),
+.laurel .input-group-btn > *:not(:first-child) {
     border-top-left-radius: 0 !important;
     border-bottom-left-radius: 0 !important;
 }
 
-.horizon .btn-group > *:not(:last-child),
-.horizon .input-group > *:not(:last-child),
-.horizon .input-group-btn:not(:last-child) > * {
+.laurel .btn-group > *:not(:last-child),
+.laurel .input-group > *:not(:last-child),
+.laurel .input-group-btn:not(:last-child) > * {
     border-top-right-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
 }
 
-.horizon.horizon-skin:not(.theseed-dark-mode) {
+.laurel.laurel-skin:not(.theseed-dark-mode) {
     --body-color: #f5f5f5;
     background-color: #f5f5f5 !important;
 }
 
-.horizon.horizon-skin:not(.theseed-dark-mode) :is(.sidebar-1, .sidebar-2, .sidebar-3, .sidebar-4) {
+.laurel.laurel-skin:not(.theseed-dark-mode) :is(.sidebar-1, .sidebar-2, .sidebar-3, .sidebar-4) {
     background-color: #ffffff;
 }
 
-.horizon .nav-wrapper .navbar,
-.horizon-top-notice-bg,
-.horizon .content-wrapper {
+.laurel .nav-wrapper .navbar,
+.laurel-top-notice-bg,
+.laurel .content-wrapper {
     max-width: 1400px !important;
     width: 100% !important;
     margin: 0 auto !important;
     box-sizing: border-box !important;
 }
 
-.horizon .nav-wrapper {
+.laurel .nav-wrapper {
     height: 56px !important;
     display: flex !important;
     align-items: center !important;
 }
 
-.horizon .nav-wrapper .navbar {
+.laurel .nav-wrapper .navbar {
     height: 56px !important;
     padding: 8px 16px !important;
     display: flex !important;
@@ -376,21 +376,21 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     gap: 8px !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-brand {
+.laurel .nav-wrapper .navbar .navbar-brand {
     height: 40px !important;
     margin: 0 8px 0 0 !important;
     padding: 0 !important;
     flex-shrink: 0 !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-brand .navbar-logo-img {
+.laurel .nav-wrapper .navbar .navbar-brand .navbar-logo-img {
     width: auto !important;
     height: 28px !important;
     display: block !important;
     object-fit: contain !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-nav {
+.laurel .nav-wrapper .navbar .navbar-nav {
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
@@ -398,12 +398,12 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     gap: 8px !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-nav .nav-item {
+.laurel .nav-wrapper .navbar .navbar-nav .nav-item {
     margin: 0 !important;
     float: none !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
+.laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
     height: 40px !important;
     padding: 0 12px !important;
     font-size: 16.8px !important;
@@ -415,7 +415,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     gap: 8px !important;
 }
 
-.horizon .nav-wrapper .navbar form#searchform {
+.laurel .nav-wrapper .navbar form#searchform {
     float: none !important;
     margin: 0 0 0 auto !important;
     display: inline-flex !important;
@@ -425,7 +425,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     order: 3;
 }
 
-.horizon .nav-wrapper .navbar #navbar-random {
+.laurel .nav-wrapper .navbar #navbar-random {
     float: none !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -442,7 +442,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     flex-shrink: 0 !important;
 }
 
-.horizon .nav-wrapper .navbar form#searchform .input-group {
+.laurel .nav-wrapper .navbar form#searchform .input-group {
     display: flex !important;
     align-items: center !important;
     height: 40px !important;
@@ -452,7 +452,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     overflow: hidden !important;
 }
 
-.horizon .nav-wrapper .navbar form#searchform .input-group > #searchInput {
+.laurel .nav-wrapper .navbar form#searchform .input-group > #searchInput {
     height: 40px !important;
     flex: 1 1 auto !important;
     width: auto !important;
@@ -465,15 +465,15 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     background-color: var(--bg-color-0) !important;
 }
 
-.horizon .nav-wrapper .navbar form#searchform .input-group-btn {
+.laurel .nav-wrapper .navbar form#searchform .input-group-btn {
     display: inline-flex !important;
     align-items: center !important;
     width: auto !important;
     height: 40px !important;
 }
 
-.horizon .nav-wrapper .navbar #searchSearchButton,
-.horizon .nav-wrapper .navbar #searchGoButton {
+.laurel .nav-wrapper .navbar #searchSearchButton,
+.laurel .nav-wrapper .navbar #searchGoButton {
     width: 36px !important;
     height: 40px !important;
     padding: 0 !important;
@@ -486,11 +486,11 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     justify-content: center !important;
 }
 
-.horizon .nav-wrapper .navbar #searchGoButton {
+.laurel .nav-wrapper .navbar #searchGoButton {
     border-radius: 0 4px 4px 0 !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-alarm {
+.laurel .nav-wrapper .navbar .navbar-alarm {
     float: none !important;
     order: 4;
     margin: 0 0 0 12px !important;
@@ -503,7 +503,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     border-radius: 4px !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-alarm-item {
+.laurel .nav-wrapper .navbar .navbar-alarm-item {
     width: 40px !important;
     height: 40px !important;
     padding: 0 !important;
@@ -513,7 +513,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     border-radius: 4px !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login {
+.laurel .nav-wrapper .navbar .navbar-login {
     float: none !important;
     order: 5;
     margin: 0 !important;
@@ -526,7 +526,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     flex-shrink: 0 !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .login-menu {
+.laurel .nav-wrapper .navbar .navbar-login .login-menu {
     float: none !important;
     padding: 0 !important;
     width: 40px !important;
@@ -536,7 +536,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     justify-content: center !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .login-menu > a {
+.laurel .nav-wrapper .navbar .navbar-login .login-menu > a {
     width: 40px !important;
     height: 40px !important;
     padding: 0 !important;
@@ -546,33 +546,33 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     justify-content: center !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .login-menu a .fa-solid {
+.laurel .nav-wrapper .navbar .navbar-login .login-menu a .fa-solid {
     margin-top: 0 !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .profile-img {
+.laurel .nav-wrapper .navbar .navbar-login .profile-img {
     width: 36px !important;
     height: 36px !important;
     display: block !important;
     border-radius: 4px !important;
 }
 
-.horizon .content-wrapper {
+.laurel .content-wrapper {
     padding: 16px !important;
     gap: 16px !important;
 }
 
-.horizon .content-wrapper .horizon-content {
+.laurel .content-wrapper .laurel-content {
     padding: 0 !important;
 }
 
-.horizon .content-wrapper .horizon-sidebar {
+.laurel .content-wrapper .laurel-sidebar {
     padding: 0 !important;
     flex: 0 0 320px !important;
     width: 320px !important;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header {
+.laurel .content-wrapper .laurel-content .laurel-content-header {
     padding: 24px 24px 0 24px !important;
     border: 1px solid var(--sub-border-color) !important;
     border-bottom: none !important;
@@ -580,12 +580,12 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     box-shadow: none !important;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .title {
+.laurel .content-wrapper .laurel-content .laurel-content-header .title {
     padding: 0 0 12px 0 !important;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .title > h1,
-.horizon .main_title_a {
+.laurel .content-wrapper .laurel-content .laurel-content-header .title > h1,
+.laurel .main_title_a {
     font-size: 36px !important;
     line-height: 36px !important;
     font-weight: 700 !important;
@@ -593,13 +593,13 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     padding-bottom: 0 !important;
 }
 
-.horizon .last-edit {
+.laurel .last-edit {
     font-size: 13.5px !important;
     padding-top: 6px !important;
     color: var(--text-color-2) !important;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-main {
+.laurel .content-wrapper .laurel-content .laurel-content-main {
     margin-top: 0 !important;
     margin-bottom: 0 !important;
     padding: 16px 24px 24px 24px !important;
@@ -609,7 +609,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     box-shadow: none !important;
 }
 
-.horizon .wiki-copyright {
+.laurel .wiki-copyright {
     margin: 24px -24px -24px -24px !important;
     padding: 16px 24px !important;
     border-top: 1px solid var(--border-color) !important;
@@ -619,7 +619,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     color: var(--text-color-2) !important;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools {
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools {
     float: right !important;
     padding: 0 !important;
     display: inline-flex !important;
@@ -627,7 +627,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     gap: 8px !important;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tools-btn {
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .tools-btn {
     height: 36px !important;
     padding: 4px 12px !important;
     font-size: 15px !important;
@@ -639,15 +639,15 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     box-sizing: border-box !important;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .btn-group > *:first-child {
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .btn-group > *:first-child {
     border-radius: 4.8px 0 0 4.8px !important;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .btn-group > *:last-child {
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .btn-group > *:last-child {
     border-radius: 0 4.8px 4.8px 0 !important;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tool-more-btn {
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .tool-more-btn {
     width: 36px !important;
     height: 36px !important;
     padding: 0 !important;
@@ -658,17 +658,17 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     justify-content: center !important;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tool-more-btn .dropdown-toggle::after {
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .tool-more-btn .dropdown-toggle::after {
     display: none !important;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tool-star-btn {
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .tool-star-btn {
     position: relative !important;
     width: 38px !important;
     padding: 0 !important;
 }
 
-.horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .star-count-badge {
+.laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .star-count-badge {
     position: absolute;
     top: -8px;
     left: -6px;
@@ -685,17 +685,17 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     font-weight: 500;
 }
 
-.horizon .content-wrapper .horizon-sidebar .sidebar-1,
-.horizon .content-wrapper .horizon-sidebar .sidebar-2,
-.horizon .content-wrapper .horizon-sidebar .sidebar-3,
-.horizon .content-wrapper .horizon-sidebar .sidebar-4 {
+.laurel .content-wrapper .laurel-sidebar .sidebar-1,
+.laurel .content-wrapper .laurel-sidebar .sidebar-2,
+.laurel .content-wrapper .laurel-sidebar .sidebar-3,
+.laurel .content-wrapper .laurel-sidebar .sidebar-4 {
     margin-bottom: 16px !important;
     border-radius: 6px !important;
     border-color: var(--sub-border-color) !important;
 }
 
-.horizon .content-wrapper .horizon-sidebar .sidebar-1-title,
-.horizon .content-wrapper .horizon-sidebar .sidebar-2-title {
+.laurel .content-wrapper .laurel-sidebar .sidebar-1-title,
+.laurel .content-wrapper .laurel-sidebar .sidebar-2-title {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -706,23 +706,23 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     border-bottom: 1px solid var(--border-color) !important;
 }
 
-.horizon .content-wrapper .horizon-sidebar .sidebar-angle {
+.laurel .content-wrapper .laurel-sidebar .sidebar-angle {
     float: none !important;
     margin-left: auto !important;
 }
 
-.horizon .content-wrapper .horizon-sidebar .sidebar-1-list,
-.horizon .content-wrapper .horizon-sidebar .sidebar-2-list {
+.laurel .content-wrapper .laurel-sidebar .sidebar-1-list,
+.laurel .content-wrapper .laurel-sidebar .sidebar-2-list {
     padding: 8px 0 !important;
     margin: 0 !important;
 }
 
-.horizon .content-wrapper .horizon-sidebar li {
+.laurel .content-wrapper .laurel-sidebar li {
     margin: 0 !important;
     padding: 4px 16px !important;
 }
 
-.horizon .content-wrapper .horizon-sidebar .recent-item {
+.laurel .content-wrapper .laurel-sidebar .recent-item {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -732,7 +732,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     line-height: 22.5px !important;
 }
 
-.horizon .content-wrapper .horizon-sidebar .recent-title {
+.laurel .content-wrapper .laurel-sidebar .recent-title {
     flex: 1 !important;
     min-width: 0 !important;
     overflow: hidden !important;
@@ -740,7 +740,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     white-space: nowrap !important;
 }
 
-.horizon .content-wrapper .horizon-sidebar .recent-time {
+.laurel .content-wrapper .laurel-sidebar .recent-time {
     float: none !important;
     margin-left: 0 !important;
     flex-shrink: 0 !important;
@@ -748,7 +748,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     color: var(--text-color-2) !important;
 }
 
-.horizon div.scroll-buttons {
+.laurel div.scroll-buttons {
     display: flex !important;
     flex-direction: column !important;
     gap: 6px !important;
@@ -757,10 +757,10 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     opacity: 0.75 !important;
 }
 
-.horizon div.scroll-buttons a,
-.horizon #scroll-button-toc,
-.horizon #scroll-button-left,
-.horizon #scroll-button-right {
+.laurel div.scroll-buttons a,
+.laurel #scroll-button-toc,
+.laurel #scroll-button-left,
+.laurel #scroll-button-right {
     width: 40px !important;
     height: 40px !important;
     line-height: 38px !important;
@@ -769,8 +769,8 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     border: 1px solid var(--sub-border-color) !important;
 }
 
-.horizon .nav-dropdown-menu,
-.horizon .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
+.laurel .nav-dropdown-menu,
+.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
     border: 1px solid var(--border-color) !important;
     border-radius: 6px !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
@@ -780,44 +780,44 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     min-width: 220px !important;
 }
 
-.horizon .nav-dropdown-menu {
+.laurel .nav-dropdown-menu {
     left: 0 !important;
     right: auto !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
+.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
     right: 0 !important;
     left: auto !important;
 }
 
-.horizon .nav-dropdown-menu:before,
-.horizon .nav-dropdown-menu:after,
-.horizon .nav-wrapper .navbar .navbar-login .login-dropdown-menu:before,
-.horizon .nav-wrapper .navbar .navbar-login .login-dropdown-menu:after {
+.laurel .nav-dropdown-menu:before,
+.laurel .nav-dropdown-menu:after,
+.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu:before,
+.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu:after {
     display: none !important;
     content: none !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .login-dropdown-name {
+.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-name {
     padding: 10px 16px !important;
     margin: 0 !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .login-dropdown-name2 {
+.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-name2 {
     font-size: 12px !important;
     color: var(--text-color-2) !important;
     margin: 0 0 2px 0 !important;
 }
 
-.horizon .nav-wrapper .navbar .navbar-login .login-dropdown-name1 {
+.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-name1 {
     font-size: 18px !important;
     font-weight: 600 !important;
     margin: 0 !important;
     color: var(--text-color) !important;
 }
 
-.horizon .nav-dropdown-menu .dropdown-item,
-.horizon .login-dropdown-menu .dropdown-item {
+.laurel .nav-dropdown-menu .dropdown-item,
+.laurel .login-dropdown-menu .dropdown-item {
     padding: 9px 16px !important;
     font-size: 14px !important;
     line-height: 20px !important;
@@ -827,13 +827,13 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     gap: 10px !important;
 }
 
-.horizon .nav-dropdown-menu .dropdown-divider,
-.horizon .login-dropdown-menu .dropdown-divider {
+.laurel .nav-dropdown-menu .dropdown-divider,
+.laurel .login-dropdown-menu .dropdown-divider {
     margin: 4px 0 !important;
     border-top: 1px solid var(--border-color) !important;
 }
 
-.horizon .horizon-footer {
+.laurel .laurel-footer {
     background-color: var(--bg-color-0) !important;
     color: var(--text-color) !important;
     border-top: 1px solid var(--sub-border-color) !important;
@@ -847,7 +847,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     box-sizing: border-box !important;
 }
 
-.horizon .horizon-footer .footer-p {
+.laurel .laurel-footer .footer-p {
     max-width: 1400px !important;
     margin: 0 auto 2px auto !important;
     padding: 0 16px !important;
@@ -855,35 +855,35 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     word-break: keep-all !important;
 }
 
-.horizon .horizon-footer .footer-p:empty {
+.laurel .laurel-footer .footer-p:empty {
     display: none !important;
 }
 
-.horizon .horizon-footer .footer-p:last-child {
+.laurel .laurel-footer .footer-p:last-child {
     margin-bottom: 0 !important;
 }
 
-.horizon .horizon-footer a {
+.laurel .laurel-footer a {
     color: var(--a-color) !important;
     text-decoration: none !important;
 }
 
-.horizon .horizon-footer a:hover {
+.laurel .laurel-footer a:hover {
     text-decoration: underline !important;
 }
 
-.horizon .page-title_namespace::after {
-    height: var(--horizon-ns-size, 8px) !important;
+.laurel .page-title_namespace::after {
+    height: var(--laurel-ns-size, 8px) !important;
     border-radius: 0 !important;
 }
 
 @media (max-width: 1023.98px) {
-    .horizon .nav-wrapper {
+    .laurel .nav-wrapper {
         height: auto !important;
         display: block !important;
     }
 
-    .horizon .nav-wrapper .navbar {
+    .laurel .nav-wrapper .navbar {
         height: auto !important;
         min-height: 56px !important;
         padding: 0 !important;
@@ -893,7 +893,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         gap: 0 !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-brand {
+    .laurel .nav-wrapper .navbar .navbar-brand {
         order: 0 !important;
         height: 40px !important;
         margin: 8px 6px 8px 12px !important;
@@ -903,13 +903,13 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         flex-shrink: 0 !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-brand .navbar-logo-img,
-    .horizon .nav-wrapper .navbar .navbar-brand .navbar-logo-icon {
+    .laurel .nav-wrapper .navbar .navbar-brand .navbar-logo-img,
+    .laurel .nav-wrapper .navbar .navbar-brand .navbar-logo-icon {
         height: 24px !important;
         max-height: 24px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-nav {
+    .laurel .nav-wrapper .navbar .navbar-nav {
         order: 1 !important;
         display: flex !important;
         flex-direction: row !important;
@@ -918,14 +918,14 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         gap: 4px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
+    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
         height: 40px !important;
         padding: 0 8px !important;
         font-size: 15px !important;
         gap: 6px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-alarm {
+    .laurel .nav-wrapper .navbar .navbar-alarm {
         order: 2 !important;
         margin: 8px 10px 8px auto !important;
         width: 34px !important;
@@ -933,12 +933,12 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         flex-shrink: 0 !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-alarm-item {
+    .laurel .nav-wrapper .navbar .navbar-alarm-item {
         width: 34px !important;
         height: 40px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-login {
+    .laurel .nav-wrapper .navbar .navbar-login {
         order: 3 !important;
         margin: 8px 12px 8px 0 !important;
         width: 34px !important;
@@ -946,8 +946,8 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         flex-shrink: 0 !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-login .login-menu,
-    .horizon .nav-wrapper .navbar .navbar-login .login-menu > a {
+    .laurel .nav-wrapper .navbar .navbar-login .login-menu,
+    .laurel .nav-wrapper .navbar .navbar-login .login-menu > a {
         width: 34px !important;
         height: 40px !important;
         padding: 0 !important;
@@ -955,14 +955,14 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         justify-content: center !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-login .profile-img {
+    .laurel .nav-wrapper .navbar .navbar-login .profile-img {
         width: 30px !important;
         height: 30px !important;
         margin: 0 !important;
         display: block !important;
     }
 
-    .horizon .nav-wrapper .navbar form#searchform {
+    .laurel .nav-wrapper .navbar form#searchform {
         order: 10 !important;
         flex: 0 0 100% !important;
         width: 100% !important;
@@ -976,7 +976,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         border-bottom: 1px solid var(--sub-border-color) !important;
     }
 
-    .horizon .nav-wrapper .navbar #navbar-random {
+    .laurel .nav-wrapper .navbar #navbar-random {
         width: 40px !important;
         height: 39px !important;
         border-radius: 0 !important;
@@ -984,7 +984,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         background-color: var(--bg-color-0) !important;
     }
 
-    .horizon .nav-wrapper .navbar form#searchform .input-group {
+    .laurel .nav-wrapper .navbar form#searchform .input-group {
         flex: 1 1 auto !important;
         width: 100% !important;
         min-width: 0 !important;
@@ -992,38 +992,38 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         border-radius: 0 !important;
     }
 
-    .horizon .nav-wrapper .navbar form#searchform .input-group > #searchInput {
+    .laurel .nav-wrapper .navbar form#searchform .input-group > #searchInput {
         height: 39px !important;
         padding: 0 8px 0 12px !important;
         border-radius: 0 !important;
         font-size: 14.5px !important;
     }
 
-    .horizon .nav-wrapper .navbar form#searchform .input-group-btn {
+    .laurel .nav-wrapper .navbar form#searchform .input-group-btn {
         height: 39px !important;
         flex-shrink: 0 !important;
     }
 
-    .horizon .nav-wrapper .navbar #searchSearchButton,
-    .horizon .nav-wrapper .navbar #searchGoButton {
+    .laurel .nav-wrapper .navbar #searchSearchButton,
+    .laurel .nav-wrapper .navbar #searchGoButton {
         width: 36px !important;
         height: 39px !important;
         border-radius: 0 !important;
     }
 
-    .horizon .content-wrapper {
+    .laurel .content-wrapper {
         flex-direction: column !important;
         padding: 0 !important;
         gap: 12px !important;
     }
 
-    .horizon .content-wrapper .horizon-content {
+    .laurel .content-wrapper .laurel-content {
         width: 100% !important;
         max-width: 100% !important;
         padding: 0 !important;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-header {
+    .laurel .content-wrapper .laurel-content .laurel-content-header {
         border-left: 0 !important;
         border-right: 0 !important;
         border-top: 0 !important;
@@ -1031,60 +1031,60 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         padding: 16px 16px 0 16px !important;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-main {
+    .laurel .content-wrapper .laurel-content .laurel-content-main {
         border-left: 0 !important;
         border-right: 0 !important;
         border-radius: 0 !important;
         padding: 12px 16px 16px 16px !important;
     }
 
-    .horizon .wiki-copyright {
+    .laurel .wiki-copyright {
         margin: 16px -16px -16px -16px !important;
         padding: 12px 16px !important;
         font-size: 13px !important;
     }
 
-    .horizon .content-wrapper .horizon-sidebar {
+    .laurel .content-wrapper .laurel-sidebar {
         flex: none !important;
         width: 100% !important;
         min-width: 0 !important;
         padding: 0 !important;
     }
 
-    .horizon .content-wrapper .horizon-sidebar .sidebar-1,
-    .horizon .content-wrapper .horizon-sidebar .sidebar-2,
-    .horizon .content-wrapper .horizon-sidebar .sidebar-3,
-    .horizon .content-wrapper .horizon-sidebar .sidebar-4 {
+    .laurel .content-wrapper .laurel-sidebar .sidebar-1,
+    .laurel .content-wrapper .laurel-sidebar .sidebar-2,
+    .laurel .content-wrapper .laurel-sidebar .sidebar-3,
+    .laurel .content-wrapper .laurel-sidebar .sidebar-4 {
         border-left: 0 !important;
         border-right: 0 !important;
         border-radius: 0 !important;
         margin-bottom: 12px !important;
     }
 
-    .horizon .horizon-footer {
+    .laurel .laurel-footer {
         margin-top: 0 !important;
         padding: 16px !important;
     }
 
-    .horizon .horizon-footer .footer-p {
+    .laurel .laurel-footer .footer-p {
         padding: 0 !important;
     }
 }
 
 @media (max-width: 727.98px) {
-    .horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link .hide-title,
-    .horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link .fa-caret-down {
+    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link .hide-title,
+    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link .fa-caret-down {
         display: none !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
+    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
         width: 34px !important;
         padding: 0 !important;
         justify-content: center !important;
         gap: 0 !important;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-header .content-tools {
+    .laurel .content-wrapper .laurel-content .laurel-content-header .content-tools {
         float: none !important;
         display: flex !important;
         flex-wrap: wrap !important;
@@ -1094,39 +1094,39 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         gap: 6px !important;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tools-btn {
+    .laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .tools-btn {
         height: 32px !important;
         padding: 2px 10px !important;
         font-size: 13.5px !important;
         line-height: 20px !important;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tool-more-btn,
-    .horizon .content-wrapper .horizon-content .horizon-content-header .content-tools .tool-star-btn {
+    .laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .tool-more-btn,
+    .laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .tool-star-btn {
         width: 32px !important;
         height: 32px !important;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-header .title {
+    .laurel .content-wrapper .laurel-content .laurel-content-header .title {
         padding: 0 0 8px 0 !important;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-header .title > h1,
-    .horizon .main_title_a {
+    .laurel .content-wrapper .laurel-content .laurel-content-header .title > h1,
+    .laurel .main_title_a {
         font-size: 26px !important;
         line-height: 32px !important;
         word-break: keep-all !important;
         overflow-wrap: break-word !important;
     }
 
-    .horizon .last-edit {
+    .laurel .last-edit {
         font-size: 12.5px !important;
         padding-top: 4px !important;
     }
 }
 
 @media (max-width: 520px) {
-    .horizon .nav-dropdown-menu {
+    .laurel .nav-dropdown-menu {
         position: fixed !important;
         top: 52px !important;
         left: auto !important;
@@ -1138,7 +1138,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         overflow-y: auto !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
+    .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
         right: 12px !important;
         left: auto !important;
         max-width: calc(100vw - 24px) !important;
@@ -1146,42 +1146,42 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
 }
 
 @media (max-width: 371.98px) {
-    .horizon .nav-wrapper .navbar .navbar-brand {
+    .laurel .nav-wrapper .navbar .navbar-brand {
         font-size: 17px !important;
         gap: 4px !important;
         margin: 8px 4px 8px 10px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-brand .navbar-logo-img,
-    .horizon .nav-wrapper .navbar .navbar-brand .navbar-logo-icon {
+    .laurel .nav-wrapper .navbar .navbar-brand .navbar-logo-img,
+    .laurel .nav-wrapper .navbar .navbar-brand .navbar-logo-icon {
         height: 22px !important;
         max-height: 22px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-nav {
+    .laurel .nav-wrapper .navbar .navbar-nav {
         gap: 2px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
+    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
         width: 30px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-alarm {
+    .laurel .nav-wrapper .navbar .navbar-alarm {
         margin: 8px 8px 8px auto !important;
         width: 30px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-alarm-item {
+    .laurel .nav-wrapper .navbar .navbar-alarm-item {
         width: 30px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-login {
+    .laurel .nav-wrapper .navbar .navbar-login {
         margin: 8px 10px 8px 0 !important;
         width: 30px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-login .login-menu,
-    .horizon .nav-wrapper .navbar .navbar-login .login-menu > a {
+    .laurel .nav-wrapper .navbar .navbar-login .login-menu,
+    .laurel .nav-wrapper .navbar .navbar-login .login-menu > a {
         width: 30px !important;
     }
 }

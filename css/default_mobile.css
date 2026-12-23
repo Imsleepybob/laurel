@@ -1,20 +1,20 @@
 @media (max-width: 1023px) {
-    .horizon .nav-wrapper {
+    .laurel .nav-wrapper {
         height: auto;
     }
 
-    .horizon .nav-wrapper .navbar {
+    .laurel .nav-wrapper .navbar {
         padding: 0.5rem;
         flex-wrap: wrap;
         align-items: center;
     }
 
-    .horizon .nav-wrapper .navbar::before,
-    .horizon .nav-wrapper .navbar::after {
+    .laurel .nav-wrapper .navbar::before,
+    .laurel .nav-wrapper .navbar::after {
         display: none;
     }
 
-    .horizon .nav-wrapper .navbar .form-inline {
+    .laurel .nav-wrapper .navbar .form-inline {
         float: none;
         width: 100%;
         padding: 0;
@@ -23,131 +23,131 @@
         display: block;
     }
 
-    .horizon .nav-wrapper .navbar .form-inline .input-group {
+    .laurel .nav-wrapper .navbar .form-inline .input-group {
         display: flex;
         width: 100%;
     }
 
-    .horizon .nav-wrapper .navbar .form-inline .input-group .form-control {
+    .laurel .nav-wrapper .navbar .form-inline .input-group .form-control {
         width: 100%;
         flex: 1 1 auto;
     }
 
-    .horizon .nav-wrapper .navbar .form-inline .input-group .input-group-btn {
+    .laurel .nav-wrapper .navbar .form-inline .input-group .input-group-btn {
         width: auto;
         display: flex;
     }
 
-    .horizon .content-wrapper {
+    .laurel .content-wrapper {
         flex-direction: column;
     }
 
-    .horizon .content-wrapper .horizon-sidebar {
+    .laurel .content-wrapper .laurel-sidebar {
         padding: 10px;
         width: 100%;
         min-width: 100%;
     }
 
-    .horizon .content-wrapper .horizon-content {
+    .laurel .content-wrapper .laurel-content {
         width: 100%;
         padding: 10px;
         margin-right: auto;
         max-width: 100%;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-header .horizon-notice {
+    .laurel .content-wrapper .laurel-content .laurel-content-header .laurel-notice {
         margin: 0.5rem;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-header .content-tools {
+    .laurel .content-wrapper .laurel-content .laurel-content-header .content-tools {
         text-align: right;
         float: none;
         border-bottom: 1px solid var(--border-color);
         padding: 0.5rem;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-header .title {
+    .laurel .content-wrapper .laurel-content .laurel-content-header .title {
         padding: 0.5rem 0.5rem 0.1rem;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-header .contentSub {
+    .laurel .content-wrapper .laurel-content .laurel-content-header .contentSub {
         margin-top: -0.25rem;
         padding: 0.5rem;
         padding-top: 0;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-header .header-ads {
+    .laurel .content-wrapper .laurel-content .laurel-content-header .header-ads {
         margin: 0.5rem;
         margin-bottom: 0;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-main {
+    .laurel .content-wrapper .laurel-content .laurel-content-main {
         margin-top: 0;
         padding: 0.5rem;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-main #upload-div {
+    .laurel .content-wrapper .laurel-content .laurel-content-main #upload-div {
         display: none;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-main iframe {
+    .laurel .content-wrapper .laurel-content .laurel-content-main iframe {
         width: 80%;
         height: 30rem;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-main .mobile-table-wrapper {
+    .laurel .content-wrapper .laurel-content .laurel-content-main .mobile-table-wrapper {
         overflow-x: auto;
     }
 
-    .horizon .content-wrapper .horizon-content .bottom-ads {
+    .laurel .content-wrapper .laurel-content .bottom-ads {
         padding: 0.5rem;
         background-color: #fff;
         border-left: 1px solid var(--border-color);
         border-right: 1px solid var(--border-color);
     }
 
-    .horizon .content-wrapper .horizon-footer {
+    .laurel .content-wrapper .laurel-footer {
         padding: 0.5rem;
     }
 }
 
 @media (max-width: 798px) {
-    .horizon .nav-wrapper .navbar .navbar-nav .nav-item .fa {
+    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .fa {
         text-align: center;
         margin: 0 0.25rem;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link .hide-title {
+    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link .hide-title {
         display: none;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-main iframe {
+    .laurel .content-wrapper .laurel-content .laurel-content-main iframe {
         width: 90%;
         height: 20rem;
     }
 }
 
 @media (max-width: 520px) {
-    .horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
+    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
         padding: 0.7rem 0.5rem;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-login .view-logout {
+    .laurel .nav-wrapper .navbar .navbar-login .view-logout {
         display: block;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-login .hide-logout {
+    .laurel .nav-wrapper .navbar .navbar-login .hide-logout {
         display: none;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-main table.infobox,
-    .horizon .content-wrapper .horizon-content .horizon-content-main table.wikitable {
+    .laurel .content-wrapper .laurel-content .laurel-content-main table.infobox,
+    .laurel .content-wrapper .laurel-content .laurel-content-main table.wikitable {
         float: none !important;
         width: 100% !important;
         margin: auto !important;
     }
 
-    .horizon .content-wrapper .horizon-content .horizon-content-main iframe {
+    .laurel .content-wrapper .laurel-content .laurel-content-main iframe {
         width: 100%;
         height: 15rem;
     }
@@ -166,24 +166,24 @@
 }
 
 @media (max-width: 400px) {
-    .horizon .content-wrapper .horizon-content {
+    .laurel .content-wrapper .laurel-content {
         padding-right: 10px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-brand {
+    .laurel .nav-wrapper .navbar .navbar-brand {
         width: auto;
         max-width: 100%;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-login {
+    .laurel .nav-wrapper .navbar .navbar-login {
         padding-left: 0.4rem;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-notification {
+    .laurel .nav-wrapper .navbar .navbar-notification {
         padding-left: 0.4rem;
     }
 
-    .horizon .nav-wrapper .navbar .form-inline {
+    .laurel .nav-wrapper .navbar .form-inline {
         padding-top: 0.04rem;
     }
 }
