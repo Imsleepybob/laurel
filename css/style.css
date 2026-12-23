@@ -251,11 +251,12 @@ button#come:hover {
 
 .category {
     border: 1px solid var(--sub-border-color);
-    border-radius: 5px;
+    border-radius: 4px;
     font-size: .9rem;
+    line-height: 21.6px;
     margin-top: 1rem;
     margin-bottom: 1rem;
-    padding: 4px 4px 4px 6px;
+    padding: 3.2px 8px;
     display: inline-block;
     width: 100%;
 }
