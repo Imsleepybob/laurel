@@ -297,7 +297,7 @@ del, s, strike {
 .horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:hover,
 .horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:focus,
 .navbar-alarm:hover {
-    background-color: var(--sub-color);
+    background-color: rgba(0, 0, 0, 0.1);
     transition: 0.3s;
 }
 
