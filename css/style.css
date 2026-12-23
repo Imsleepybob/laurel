@@ -383,6 +383,13 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     flex-shrink: 0 !important;
 }
 
+.horizon .nav-wrapper .navbar .navbar-brand .navbar-logo-img {
+    width: auto !important;
+    height: 28px !important;
+    display: block !important;
+    object-fit: contain !important;
+}
+
 .horizon .nav-wrapper .navbar .navbar-nav {
     display: flex !important;
     flex-direction: row !important;
@@ -513,21 +520,27 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     padding: 0 !important;
     display: inline-flex !important;
     align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
     height: 40px !important;
+    flex-shrink: 0 !important;
 }
 
 .horizon .nav-wrapper .navbar .navbar-login .login-menu {
     float: none !important;
     padding: 0 !important;
+    width: 40px !important;
     height: 40px !important;
     display: inline-flex !important;
     align-items: center !important;
+    justify-content: center !important;
 }
 
 .horizon .nav-wrapper .navbar .navbar-login .login-menu > a {
     width: 40px !important;
     height: 40px !important;
     padding: 0 !important;
+    gap: 0 !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -540,6 +553,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
 .horizon .nav-wrapper .navbar .navbar-login .profile-img {
     width: 36px !important;
     height: 36px !important;
+    display: block !important;
     border-radius: 4px !important;
 }
 
@@ -882,16 +896,17 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     .horizon .nav-wrapper .navbar .navbar-brand {
         order: 0 !important;
         height: 40px !important;
-        margin: 8px 4px 8px 8px !important;
+        margin: 8px 6px 8px 12px !important;
         padding: 0 !important;
         gap: 6px !important;
-        font-size: 20px !important;
+        font-size: 19px !important;
         flex-shrink: 0 !important;
     }
 
     .horizon .nav-wrapper .navbar .navbar-brand .navbar-logo-img,
     .horizon .nav-wrapper .navbar .navbar-brand .navbar-logo-icon {
-        max-height: 28px !important;
+        height: 24px !important;
+        max-height: 24px !important;
     }
 
     .horizon .nav-wrapper .navbar .navbar-nav {
@@ -900,7 +915,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         flex-direction: row !important;
         align-items: center !important;
         margin: 8px 0 !important;
-        gap: 2px !important;
+        gap: 4px !important;
     }
 
     .horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
@@ -912,33 +927,39 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
 
     .horizon .nav-wrapper .navbar .navbar-alarm {
         order: 2 !important;
-        margin: 8px 2px 8px auto !important;
-        width: 36px !important;
+        margin: 8px 10px 8px auto !important;
+        width: 34px !important;
         height: 40px !important;
         flex-shrink: 0 !important;
     }
 
     .horizon .nav-wrapper .navbar .navbar-alarm-item {
-        width: 36px !important;
+        width: 34px !important;
         height: 40px !important;
     }
 
     .horizon .nav-wrapper .navbar .navbar-login {
         order: 3 !important;
-        margin: 8px 8px 8px 0 !important;
+        margin: 8px 12px 8px 0 !important;
+        width: 34px !important;
         height: 40px !important;
         flex-shrink: 0 !important;
     }
 
     .horizon .nav-wrapper .navbar .navbar-login .login-menu,
     .horizon .nav-wrapper .navbar .navbar-login .login-menu > a {
-        width: 36px !important;
+        width: 34px !important;
         height: 40px !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        justify-content: center !important;
     }
 
     .horizon .nav-wrapper .navbar .navbar-login .profile-img {
         width: 30px !important;
         height: 30px !important;
+        margin: 0 !important;
+        display: block !important;
     }
 
     .horizon .nav-wrapper .navbar form#searchform {
@@ -1057,7 +1078,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     }
 
     .horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
-        width: 36px !important;
+        width: 34px !important;
         padding: 0 !important;
         justify-content: center !important;
         gap: 0 !important;
@@ -1108,46 +1129,59 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     .horizon .nav-dropdown-menu {
         position: fixed !important;
         top: 52px !important;
-        left: 8px !important;
-        right: 8px !important;
-        width: auto !important;
+        left: auto !important;
+        right: 12px !important;
+        width: 220px !important;
         min-width: 0 !important;
+        max-width: calc(100vw - 24px) !important;
         max-height: calc(100vh - 70px) !important;
         overflow-y: auto !important;
     }
 
     .horizon .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
-        right: 8px !important;
+        right: 12px !important;
         left: auto !important;
-        max-width: calc(100vw - 16px) !important;
+        max-width: calc(100vw - 24px) !important;
     }
 }
 
 @media (max-width: 371.98px) {
     .horizon .nav-wrapper .navbar .navbar-brand {
         font-size: 17px !important;
-        margin: 8px 2px 8px 6px !important;
+        gap: 4px !important;
+        margin: 8px 4px 8px 10px !important;
+    }
+
+    .horizon .nav-wrapper .navbar .navbar-brand .navbar-logo-img,
+    .horizon .nav-wrapper .navbar .navbar-brand .navbar-logo-icon {
+        height: 22px !important;
+        max-height: 22px !important;
     }
 
     .horizon .nav-wrapper .navbar .navbar-nav {
-        gap: 0 !important;
+        gap: 2px !important;
     }
 
     .horizon .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
-        width: 32px !important;
+        width: 30px !important;
     }
 
-    .horizon .nav-wrapper .navbar .navbar-alarm,
+    .horizon .nav-wrapper .navbar .navbar-alarm {
+        margin: 8px 8px 8px auto !important;
+        width: 30px !important;
+    }
+
     .horizon .nav-wrapper .navbar .navbar-alarm-item {
-        width: 32px !important;
+        width: 30px !important;
     }
 
     .horizon .nav-wrapper .navbar .navbar-login {
-        margin-right: 6px !important;
+        margin: 8px 10px 8px 0 !important;
+        width: 30px !important;
     }
 
     .horizon .nav-wrapper .navbar .navbar-login .login-menu,
     .horizon .nav-wrapper .navbar .navbar-login .login-menu > a {
-        width: 32px !important;
+        width: 30px !important;
     }
 }
