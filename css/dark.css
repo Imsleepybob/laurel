@@ -23,7 +23,7 @@
     --light-article-background-color: var(--bg-color-0);
     --dark-article-background-color: var(--bg-color-0);
     --brand-bright-color-1: var(--main-color);
-    --brand-bright-color-2: var(--sub-color);
+    --brand-bright-color-2: var(--horizon-ns-bg-color);
     --brand-color-1: var(--main-color);
     --brand-color-2: var(--sub-color);
     --light-text-color: var(--text-color);
