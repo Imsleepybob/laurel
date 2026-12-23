@@ -536,12 +536,23 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     justify-content: center !important;
 }
 
-.laurel .nav-wrapper .navbar .navbar-login .login-menu > a {
+.laurel .nav-wrapper .navbar .navbar-login .login-menu > div {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    line-height: 1 !important;
+}
+
+.laurel .nav-wrapper .navbar .navbar-login .login-menu > a,
+.laurel .nav-wrapper .navbar .navbar-login #login-menu {
     width: 40px !important;
     height: 40px !important;
     padding: 0 !important;
     gap: 0 !important;
-    display: inline-flex !important;
+    line-height: 1 !important;
+    display: flex !important;
     align-items: center !important;
     justify-content: center !important;
 }
@@ -947,11 +958,16 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     }
 
     .laurel .nav-wrapper .navbar .navbar-login .login-menu,
-    .laurel .nav-wrapper .navbar .navbar-login .login-menu > a {
+    .laurel .nav-wrapper .navbar .navbar-login .login-menu > div,
+    .laurel .nav-wrapper .navbar .navbar-login .login-menu > a,
+    .laurel .nav-wrapper .navbar .navbar-login #login-menu {
         width: 34px !important;
         height: 40px !important;
         padding: 0 !important;
         gap: 0 !important;
+        line-height: 1 !important;
+        display: flex !important;
+        align-items: center !important;
         justify-content: center !important;
     }
 
@@ -1181,7 +1197,9 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     }
 
     .laurel .nav-wrapper .navbar .navbar-login .login-menu,
-    .laurel .nav-wrapper .navbar .navbar-login .login-menu > a {
+    .laurel .nav-wrapper .navbar .navbar-login .login-menu > div,
+    .laurel .nav-wrapper .navbar .navbar-login .login-menu > a,
+    .laurel .nav-wrapper .navbar .navbar-login #login-menu {
         width: 30px !important;
     }
 }
