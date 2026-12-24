@@ -55,8 +55,28 @@ button#searchSearchButton {
     height: 2.3rem;
 }
 
-.wiki-content .wiki-link-external:before {
-    border-radius: 2px !important;
+.wiki-content .wiki-link-external,
+.wiki-content .wiki-link-external-image {
+    color: #090 !important;
+}
+
+.wiki-content .wiki-link-external:before,
+.wiki-content .wiki-link-external-image:before {
+    background: green !important;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Cpath fill=%27%23fff%27 d=%27M74.6 256c0-38.3 31.1-69.4 69.4-69.4h88V144h-88c-61.8 0-112 50.2-112 112s50.2 112 112 112h88v-42.6h-88c-38.3 0-69.4-31.1-69.4-69.4m85.4 22h192v-44H160zm208-134h-88v42.6h88c38.3 0 69.4 31.1 69.4 69.4s-31.1 69.4-69.4 69.4h-88V368h88c61.8 0 112-50.2 112-112s-50.2-112-112-112%27/%3E%3C/svg%3E") !important;
+    background-position: 50% !important;
+    background-repeat: no-repeat !important;
+    background-size: 90% !important;
+    border-radius: 0 !important;
+    color: #fff !important;
+    content: "" !important;
+    display: inline-block !important;
+    height: 1em !important;
+    margin-right: 0.1em !important;
+    position: relative !important;
+    top: -0.1em !important;
+    vertical-align: text-bottom !important;
+    width: 1.13em !important;
 }
 
 h1#main_title {
@@ -414,6 +434,15 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     display: inline-flex !important;
     align-items: center !important;
     gap: 12px !important;
+    transition: background-color 0.1s ease-in !important;
+}
+
+.laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:hover,
+.laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:focus,
+.laurel .nav-wrapper .navbar .navbar-alarm:hover,
+.laurel .nav-wrapper .navbar .navbar-login .login-menu > a:hover,
+.laurel .nav-wrapper .navbar .navbar-login .login-menu > a:focus {
+    background-color: hsla(0, 0%, 100%, 0.1) !important;
 }
 
 .laurel .nav-wrapper .navbar form#searchform {
@@ -785,12 +814,13 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 .laurel .nav-dropdown-menu,
 .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
     border: 1px solid var(--border-color) !important;
-    border-radius: 6px !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
-    padding: 4px 0 !important;
-    margin-top: 8px !important;
+    border-radius: 4px !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.165), 0 4px 6px -4px rgba(0, 0, 0, 0.165) !important;
+    padding: 0.25rem 0 !important;
+    margin-top: 0.25rem !important;
     background-color: var(--bg-color-0) !important;
-    min-width: 220px !important;
+    width: 15rem !important;
+    max-width: 24rem !important;
 }
 
 .laurel .nav-dropdown-menu {
@@ -812,7 +842,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-name {
-    padding: 10px 16px !important;
+    padding: 0.375rem 1rem 0.125rem !important;
     margin: 0 !important;
 }
 
@@ -823,7 +853,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-name1 {
-    font-size: 18px !important;
+    font-size: 1.05rem !important;
     font-weight: 600 !important;
     margin: 0 !important;
     color: var(--text-color) !important;
@@ -831,13 +861,14 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 
 .laurel .nav-dropdown-menu .dropdown-item,
 .laurel .login-dropdown-menu .dropdown-item {
-    padding: 9px 16px !important;
+    padding: 0.375rem 0.75rem !important;
+    border-radius: 4px !important;
     font-size: 14px !important;
     line-height: 20px !important;
     color: var(--text-color) !important;
     display: flex !important;
     align-items: center !important;
-    gap: 10px !important;
+    gap: 0.75rem !important;
 }
 
 .laurel .nav-dropdown-menu .dropdown-divider,
