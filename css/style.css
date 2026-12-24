@@ -822,7 +822,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .laurel .nav-dropdown-menu {
-    width: 15.5rem !important;
+    width: 19rem !important;
     max-width: 24rem !important;
 }
 
