@@ -882,7 +882,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 .laurel .nav-dropdown-menu .dropdown-item,
 .laurel .login-dropdown-menu .dropdown-item {
     margin: 0.125rem 0.25rem !important;
-    width: auto !important;
+    width: calc(100% - 0.5rem) !important;
 }
 
 .laurel .nav-dropdown-menu .dropdown-item:hover,
