@@ -505,7 +505,7 @@ export default {
                 '--border-color': '#e1e8ed',
                 '--sub-border-color': '#ccc',
                 '--body-color': '#f3f3f3',
-                '--text-color': '#373a3c',
+                '--text-color': '#212529',
                 '--text-color-1': '#000',
                 '--text-color-2': '#666',
                 '--a-color': '#0275d8',

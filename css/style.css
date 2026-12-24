@@ -623,11 +623,11 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
 
 .laurel .wiki-copyright {
     margin: 24px -24px -24px -24px !important;
-    padding: 16px 24px !important;
-    border-top: 1px solid var(--border-color) !important;
+    padding: 24px 24px 16px 24px !important;
+    border-top: 1px solid var(--sub-border-color) !important;
     text-align: right !important;
-    font-size: 13.6px !important;
-    line-height: 20.4px !important;
+    font-size: 14.4px !important;
+    line-height: 21.6px !important;
     color: var(--text-color-2) !important;
 }
 
@@ -908,7 +908,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
 
     .laurel .nav-wrapper .navbar {
         height: auto !important;
-        min-height: 56px !important;
+        min-height: 48px !important;
         padding: 0 !important;
         display: flex !important;
         flex-wrap: wrap !important;
@@ -919,7 +919,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     .laurel .nav-wrapper .navbar .navbar-brand {
         order: 0 !important;
         height: 40px !important;
-        margin: 8px 6px 8px 12px !important;
+        margin: 4px 6px 4px 12px !important;
         padding: 0 !important;
         gap: 6px !important;
         font-size: 19px !important;
@@ -937,7 +937,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         display: flex !important;
         flex-direction: row !important;
         align-items: center !important;
-        margin: 8px 0 !important;
+        margin: 4px 0 !important;
         gap: 4px !important;
     }
 
@@ -950,7 +950,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
 
     .laurel .nav-wrapper .navbar .navbar-alarm {
         order: 2 !important;
-        margin: 8px 10px 8px auto !important;
+        margin: 4px 10px 4px auto !important;
         width: 34px !important;
         height: 40px !important;
         flex-shrink: 0 !important;
@@ -963,7 +963,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
 
     .laurel .nav-wrapper .navbar .navbar-login {
         order: 3 !important;
-        margin: 8px 12px 8px 0 !important;
+        margin: 4px 12px 4px 0 !important;
         width: 34px !important;
         height: 40px !important;
         flex-shrink: 0 !important;
@@ -1056,7 +1056,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         border-right: 0 !important;
         border-top: 0 !important;
         border-radius: 0 !important;
-        padding: 16px 16px 0 16px !important;
+        padding: 16px 24px 0 24px !important;
     }
 
     .laurel .content-wrapper .laurel-content .laurel-content-header .content-tools {
@@ -1067,13 +1067,12 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         border-left: 0 !important;
         border-right: 0 !important;
         border-radius: 0 !important;
-        padding: 12px 16px 16px 16px !important;
+        padding: 12px 24px 16px 24px !important;
     }
 
     .laurel .wiki-copyright {
-        margin: 16px -16px -16px -16px !important;
-        padding: 12px 16px !important;
-        font-size: 13px !important;
+        margin: 24px -24px -16px -24px !important;
+        padding: 24px 24px 12px 24px !important;
     }
 
     .laurel .content-wrapper .laurel-sidebar {
@@ -1106,6 +1105,14 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
 @media (min-width: 728px) and (max-width: 798px) {
     .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link .hide-title {
         display: inline !important;
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .laurel .content-wrapper .laurel-content .laurel-content-header .title > h1,
+    .laurel .main_title_a {
+        font-size: 32px !important;
+        line-height: 32px !important;
     }
 }
 
@@ -1151,7 +1158,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
 
     .laurel .content-wrapper .laurel-content .laurel-content-header .title > h1,
     .laurel .main_title_a {
-        font-size: 26px !important;
+        font-size: 32px !important;
         line-height: 32px !important;
         word-break: keep-all !important;
         overflow-wrap: break-word !important;
@@ -1161,12 +1168,29 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
         font-size: 12.5px !important;
         padding-top: 4px !important;
     }
+
+    .laurel .content-wrapper .laurel-content .laurel-content-header {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .laurel .content-wrapper .laurel-content .laurel-content-main {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .laurel .wiki-copyright {
+        margin-left: -12px !important;
+        margin-right: -12px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
 }
 
 @media (max-width: 520px) {
     .laurel .nav-dropdown-menu {
         position: fixed !important;
-        top: 52px !important;
+        top: 44px !important;
         left: auto !important;
         right: 12px !important;
         width: 220px !important;
@@ -1187,7 +1211,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     .laurel .nav-wrapper .navbar .navbar-brand {
         font-size: 17px !important;
         gap: 4px !important;
-        margin: 8px 4px 8px 10px !important;
+        margin: 4px 4px 4px 10px !important;
     }
 
     .laurel .nav-wrapper .navbar .navbar-brand .navbar-logo-img,
@@ -1205,7 +1229,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     }
 
     .laurel .nav-wrapper .navbar .navbar-alarm {
-        margin: 8px 8px 8px auto !important;
+        margin: 4px 8px 4px auto !important;
         width: 30px !important;
     }
 
@@ -1214,7 +1238,7 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     }
 
     .laurel .nav-wrapper .navbar .navbar-login {
-        margin: 8px 10px 8px 0 !important;
+        margin: 4px 10px 4px 0 !important;
         width: 30px !important;
     }
 
@@ -1224,4 +1248,74 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
     .laurel .nav-wrapper .navbar .navbar-login #login-menu {
         width: 30px !important;
     }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    .laurel .nav-wrapper .navbar,
+    .laurel-top-notice-bg,
+    .laurel .content-wrapper,
+    .laurel .laurel-footer .footer-p {
+        max-width: 1280px !important;
+    }
+}
+
+.laurel .nav-wrapper .navbar .navbar-nav .nav-link > .fa-solid,
+.laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid,
+.laurel .nav-wrapper .navbar #login-menu > .fa-solid {
+    width: auto !important;
+    display: inline-flex !important;
+}
+
+.laurel .nav-wrapper .navbar .nav-link > .fa-solid.fa-pen::before,
+.laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid.fa-pen::before,
+.laurel .nav-wrapper .navbar #login-menu > .fa-solid.fa-pen::before {
+    width: 24.15px;
+    height: 24.15px;
+    margin: -4.08px -4.03px;
+    vertical-align: top;
+}
+
+.laurel .nav-wrapper .navbar .nav-link > .fa-solid.fa-comments::before,
+.laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid.fa-comments::before,
+.laurel .nav-wrapper .navbar #login-menu > .fa-solid.fa-comments::before {
+    width: 19.87px;
+    height: 19.87px;
+    margin: -1.93px 0.0px;
+    vertical-align: top;
+}
+
+.laurel .nav-wrapper .navbar .nav-link > .fa-solid.fa-wrench::before,
+.laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid.fa-wrench::before,
+.laurel .nav-wrapper .navbar #login-menu > .fa-solid.fa-wrench::before {
+    width: 16.72px;
+    height: 16.72px;
+    margin: -0.36px -0.52px;
+    vertical-align: top;
+}
+
+.laurel .nav-wrapper .navbar .nav-link > .fa-solid.fa-hammer::before,
+.laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid.fa-hammer::before,
+.laurel .nav-wrapper .navbar #login-menu > .fa-solid.fa-hammer::before {
+    width: 17.33px;
+    height: 17.33px;
+    margin: -0.67px -0.14px;
+    vertical-align: top;
+}
+
+.laurel .nav-wrapper .navbar .nav-link > .fa-solid.fa-bell::before,
+.laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid.fa-bell::before,
+.laurel .nav-wrapper .navbar #login-menu > .fa-solid.fa-bell::before {
+    width: 21.77px;
+    height: 21.77px;
+    margin: -1.28px -2.29px;
+    vertical-align: top;
+}
+
+.laurel .nav-wrapper .navbar .nav-link > .fa-solid.fa-user-large::before,
+.laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid.fa-user-large::before,
+.laurel .nav-wrapper .navbar #login-menu > .fa-solid.fa-user-large::before {
+    width: 25.48px;
+    height: 25.48px;
+    margin: -3.14px -3.78px;
+    vertical-align: top;
 }

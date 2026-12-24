@@ -3,22 +3,23 @@
 }
 
 .wiki-content .wiki-quote {
-    border: 1px solid var(--sub-border-color);
+    border: 2px dashed #ccc;
     border-left: 5px solid var(--menu-button-color) !important;
-    padding: 1rem;
-    margin: 0.8rem 0;
-    border-radius: 6px;
+    display: table;
+    padding: 1em;
+    margin: 1em 0;
     word-break: keep-all;
-    border-radius: 6px;
-    background: var(--bg-color-2) !important;
+    background: #eee !important;
 }
 
 .wiki-content .wiki-macro-toc {
-    border: 1px solid var(--sub-border-color) !important;
-    border-radius: 6px !important;
+    border: 1px solid #ccc !important;
+    border-radius: 0 !important;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
-    font-size: .9rem !important;
+    font-size: 1em !important;
+    padding: 12px 20px 12px 0 !important;
+    margin-left: 5px !important;
     display: inline-block !important;
 }
 
@@ -159,7 +160,7 @@ div.action-block {
 }
 
 .wiki-content .wiki-table {
-    background-color: var(--bg-color-2);
+    background-color: #f5f5f5;
 }
 
 .tab-line, table tr:last-of-type td, table th, table td, .wiki-content .wiki-table td, .wiki-content .wiki-table th, h1.wiki-heading, h2.wiki-heading, h3.wiki-heading, h4.wiki-heading, h5.wiki-heading, h6.wiki-heading, form.add-form {
@@ -205,4 +206,67 @@ input[type="file"]::-webkit-file-upload-button:hover {
 
 div.acl-edit-group {
     vertical-align: unset !important;
+}
+
+.theseed-dark-mode .wiki-content .wiki-quote {
+    border-color: #383b40;
+    background: #2d2f34 !important;
+}
+
+.theseed-dark-mode .wiki-content .wiki-macro-toc {
+    border-color: #383b40 !important;
+}
+
+.laurel .wiki-content .wiki-table {
+    background-color: #f5f5f5;
+}
+
+.laurel .wiki-content .wiki-table td,
+.laurel .wiki-content .wiki-table th {
+    border-color: #ddd !important;
+}
+
+.theseed-dark-mode .wiki-content .wiki-table {
+    background-color: #2d2f34;
+}
+
+.theseed-dark-mode .wiki-content .wiki-table td,
+.theseed-dark-mode .wiki-content .wiki-table th {
+    border-color: #383b40 !important;
+}
+
+.laurel .wiki-content h1.wiki-heading {
+    font-size: 2em;
+    margin: 1.2em 0 .8em;
+    padding-bottom: 5px;
+}
+
+.laurel .wiki-content h2.wiki-heading {
+    font-size: 1.8em;
+    margin: 1.2em 0 .8em;
+    padding-bottom: 5px;
+}
+
+.laurel .wiki-content h3.wiki-heading {
+    font-size: 1.6em;
+    margin: 1.2em 0 .8em;
+    padding-bottom: 5px;
+}
+
+.laurel .wiki-content h4.wiki-heading {
+    font-size: 1.4em;
+    margin: 1.2em 0 .8em;
+    padding-bottom: 5px;
+}
+
+.laurel .wiki-content h5.wiki-heading {
+    font-size: 1.2em;
+    margin: 1.2em 0 .8em;
+    padding-bottom: 5px;
+}
+
+.laurel .wiki-content h6.wiki-heading {
+    font-size: 1em;
+    margin: 1.2em 0 .8em;
+    padding-bottom: 5px;
 }
