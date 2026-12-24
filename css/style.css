@@ -1387,8 +1387,8 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 /* 팝오버 항목 높이를 텍스트에 맞게 축소 */
 .laurel .nav-dropdown-menu .dropdown-item,
 .laurel .login-dropdown-menu .dropdown-item {
-    padding-top: 0.25rem !important;
-    padding-bottom: 0.25rem !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
 }
 .v-popper--theme-contextmenu.context-menu a[role="button"] {
     padding-top: 0.1rem !important;
