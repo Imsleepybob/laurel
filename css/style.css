@@ -822,7 +822,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .laurel .nav-dropdown-menu {
-    width: 19rem !important;
+    width: 15rem !important;
     max-width: 24rem !important;
 }
 
@@ -1379,18 +1379,17 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     vertical-align: top;
 }
 
-/* 사용자 아이디 팝오버 너비를 나무위키 수준으로 */
-.v-popper--theme-contextmenu.context-menu.max-size {
-    max-width: 16.5rem !important;
-}
 
-/* 팝오버 항목 높이를 텍스트에 맞게 축소 */
+/* espejo dropdown 값: 일반 항목 gutter-y 0.375rem, gap-y 0.125rem */
 .laurel .nav-dropdown-menu .dropdown-item,
 .laurel .login-dropdown-menu .dropdown-item {
-    padding-top: 0.5rem !important;
-    padding-bottom: 0.5rem !important;
+    padding-top: 0.375rem !important;
+    padding-bottom: 0.375rem !important;
 }
+/* espejo tight 값: 사용자 팝오버 gutter-y 0.3125rem, gap-y 0 */
 .v-popper--theme-contextmenu.context-menu a[role="button"] {
-    padding-top: 0.1rem !important;
-    padding-bottom: 0.1rem !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0.3125rem !important;
+    padding-bottom: 0.3125rem !important;
 }
