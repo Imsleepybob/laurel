@@ -869,7 +869,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 
 .laurel .nav-dropdown-menu .dropdown-item,
 .laurel .login-dropdown-menu .dropdown-item {
-    padding: 0.375rem 0.75rem !important;
+    padding: 0.5rem 0.75rem !important;
     border-radius: 4px !important;
     font-size: 14px !important;
     line-height: 20px !important;
@@ -1385,6 +1385,6 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 .v-popper--theme-contextmenu.context-menu a[role="button"] {
     margin-top: 0 !important;
     margin-bottom: 0 !important;
-    padding-top: 0.3125rem !important;
-    padding-bottom: 0.3125rem !important;
+    padding-top: 0.1rem !important;
+    padding-bottom: 0.1rem !important;
 }
