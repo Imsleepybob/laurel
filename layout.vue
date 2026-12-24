@@ -108,6 +108,7 @@
                                     </div>
                                 </template>
                                 <div class="dropdown-divider"></div>
+                                <button class="dropdown-item" @click="$router.push('/member/login')"><i class="fa-solid fa-user-plus"></i> 계정 추가</button>
                                 <button class="dropdown-item" @click="$router.push('/member/logout')"><i class="fa-solid fa-arrow-right-from-bracket"></i> 로그아웃</button>
                             </template>
                             <template v-else>
