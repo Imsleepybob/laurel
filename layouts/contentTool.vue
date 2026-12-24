@@ -187,20 +187,87 @@ export default {
                     this.menu.push({
                         key: 'move',
                         to: this.doc_action_link(this.data.document, 'move'),
-                        html: '<i class="fa-solid fa-arrow-right-arrow-left"></i> 이동',
-                        class: 'd-md-none'
+                        html: '<i class="fa-solid fa-arrow-right-arrow-left"></i> 이동'
                     });
                     this.menu.push({
                         key: 'delete',
                         to: this.doc_action_link(this.data.document, 'delete'),
-                        html: '<i class="fa-solid fa-trash-can"></i> 삭제',
-                        class: 'd-md-none'
+                        html: '<i class="fa-solid fa-trash-can"></i> 삭제'
                     });
                     this.menu.push({
                         key: 'backlink',
                         to: this.doc_action_link(this.data.document, 'backlink'),
                         title: '<i class="fa-solid fa-link"></i> 역링크'
                     });
+                    this.menu.push({
+                        key: 'acl',
+                        to: this.doc_action_link(this.data.document, 'acl'),
+                        title: '<i class="fa-solid fa-shield-halved"></i> ACL'
+                    });
+                }
+                return;
+            }
+
+            if (
+                viewName === 'edit' ||
+                viewName === 'edit_edit_request' ||
+                viewName === 'history' ||
+                viewName === 'backlink' ||
+                viewName === 'move' ||
+                viewName === 'delete' ||
+                viewName === 'acl' ||
+                viewName === 'discuss' ||
+                viewName === 'thread_list'
+            ) {
+                this.main.push({
+                    key: 'wiki',
+                    to: this.doc_action_link(this.data.document, 'w'),
+                    html: '<span class="fa-solid fa-file-lines"></span> 보기'
+                });
+                if (viewName !== 'discuss' && viewName !== 'thread_list') {
+                    this.main.push({
+                        key: 'discuss',
+                        to: this.doc_action_link(this.data.document, 'discuss'),
+                        class: this.data.discuss_progress ? 'btn-discuss-progress' : null,
+                        title: '<i class="fa-solid fa-comments"></i> 토론'
+                    });
+                }
+                if (viewName !== 'history') {
+                    this.main.push({
+                        key: 'history',
+                        to: this.doc_action_link(this.data.document, 'history', this.data.rev ? { from: this.data.rev } : undefined),
+                        title: '<i class="fa-solid fa-clock-rotate-left"></i> 역사'
+                    });
+                }
+                if (viewName !== 'edit' && viewName !== 'edit_edit_request') {
+                    this.main.push({
+                        key: 'edit',
+                        to: this.doc_action_link(this.data.document, 'edit'),
+                        html: '<span class="fa-solid fa-pen-to-square"></span> 편집'
+                    });
+                }
+                if (viewName !== 'move') {
+                    this.menu.push({
+                        key: 'move',
+                        to: this.doc_action_link(this.data.document, 'move'),
+                        html: '<i class="fa-solid fa-arrow-right-arrow-left"></i> 이동'
+                    });
+                }
+                if (viewName !== 'delete') {
+                    this.menu.push({
+                        key: 'delete',
+                        to: this.doc_action_link(this.data.document, 'delete'),
+                        html: '<i class="fa-solid fa-trash-can"></i> 삭제'
+                    });
+                }
+                if (viewName !== 'backlink') {
+                    this.menu.push({
+                        key: 'backlink',
+                        to: this.doc_action_link(this.data.document, 'backlink'),
+                        title: '<i class="fa-solid fa-link"></i> 역링크'
+                    });
+                }
+                if (viewName !== 'acl') {
                     this.menu.push({
                         key: 'acl',
                         to: this.doc_action_link(this.data.document, 'acl'),

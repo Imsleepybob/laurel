@@ -201,7 +201,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
 }
 
 .wiki-content .wiki-image-info-btn {
-    color: #ec9f19 !important;
+    color: var(--a-color) !important;
 }
 
 div.acl-edit-group {

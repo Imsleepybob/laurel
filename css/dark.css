@@ -30,6 +30,6 @@
     --dark-text-color: var(--text-color);
 }
 
-.theseed-dark-mode html, body {
+.theseed-dark-mode, .theseed-dark-mode body {
     color: var(--text-color);
 }
