@@ -208,9 +208,48 @@ export default {
                 return;
             }
 
+            if (viewName === 'edit' || viewName === 'edit_edit_request') {
+                this.main.push({
+                    key: 'wiki',
+                    to: this.doc_action_link(this.data.document, 'w'),
+                    html: '<span class="fa-solid fa-file-lines"></span> 보기'
+                });
+                this.main.push({
+                    key: 'move',
+                    to: this.doc_action_link(this.data.document, 'move'),
+                    html: '<i class="fa-solid fa-arrow-right-arrow-left"></i> 이동'
+                });
+                this.main.push({
+                    key: 'delete',
+                    to: this.doc_action_link(this.data.document, 'delete'),
+                    class: 'text-danger',
+                    html: '<i class="fa-solid fa-trash-can"></i> 삭제'
+                });
+                this.menu.push({
+                    key: 'discuss',
+                    to: this.doc_action_link(this.data.document, 'discuss'),
+                    class: this.data.discuss_progress ? 'btn-discuss-progress' : null,
+                    title: '<i class="fa-solid fa-comments"></i> 토론'
+                });
+                this.menu.push({
+                    key: 'history',
+                    to: this.doc_action_link(this.data.document, 'history', this.data.rev ? { from: this.data.rev } : undefined),
+                    title: '<i class="fa-solid fa-clock-rotate-left"></i> 역사'
+                });
+                this.menu.push({
+                    key: 'backlink',
+                    to: this.doc_action_link(this.data.document, 'backlink'),
+                    title: '<i class="fa-solid fa-link"></i> 역링크'
+                });
+                this.menu.push({
+                    key: 'acl',
+                    to: this.doc_action_link(this.data.document, 'acl'),
+                    title: '<i class="fa-solid fa-shield-halved"></i> ACL'
+                });
+                return;
+            }
+
             if (
-                viewName === 'edit' ||
-                viewName === 'edit_edit_request' ||
                 viewName === 'history' ||
                 viewName === 'backlink' ||
                 viewName === 'move' ||
