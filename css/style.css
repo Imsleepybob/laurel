@@ -1378,3 +1378,8 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     margin: -3.14px -3.78px;
     vertical-align: top;
 }
+
+/* 사용자 아이디 팝오버 너비를 나무위키 수준으로 */
+.v-popper--theme-contextmenu.context-menu.max-size {
+    max-width: 16.5rem !important;
+}
