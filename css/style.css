@@ -612,6 +612,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .laurel .content-wrapper .laurel-content .laurel-content-main {
+    display: flow-root;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
     padding: 16px 24px 24px 24px !important;
