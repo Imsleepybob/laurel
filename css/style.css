@@ -822,14 +822,13 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .laurel .nav-dropdown-menu {
-    width: 15rem !important;
+    width: 15.5rem !important;
     max-width: 24rem !important;
 }
 
 .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
-    width: auto !important;
-    min-width: 12rem !important;
-    max-width: 15rem !important;
+    width: 15rem !important;
+    max-width: 24rem !important;
 }
 
 .laurel .nav-dropdown-menu {
@@ -880,10 +879,10 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     gap: 0.75rem !important;
 }
 
-.laurel .nav-dropdown-menu .dropdown-item {
-    padding-top: 0.3125rem !important;
-    padding-bottom: 0.3125rem !important;
-    gap: 0.35rem !important;
+.laurel .nav-dropdown-menu .dropdown-item,
+.laurel .login-dropdown-menu .dropdown-item {
+    margin: 0.125rem 0.25rem !important;
+    width: auto !important;
 }
 
 .laurel .nav-dropdown-menu .dropdown-item:hover,
