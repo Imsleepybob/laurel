@@ -871,8 +871,8 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 .laurel .login-dropdown-menu .dropdown-item {
     padding: 0.375rem 0.75rem !important;
     border-radius: 4px !important;
-    font-size: 14px !important;
-    line-height: 20px !important;
+    font-size: 15px !important;
+    line-height: 22.5px !important;
     color: var(--text-color) !important;
     display: flex !important;
     align-items: center !important;
@@ -1381,10 +1381,20 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 
 
 
-/* espejo dropdown 값 적용: 일반 gutter-y 0.375rem, tight gutter-y 0.3125rem gap-y 0 */
-.v-popper--theme-contextmenu.context-menu a[role="button"] {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    padding-top: 0.3125rem !important;
-    padding-bottom: 0.3125rem !important;
+.v-popper--theme-contextmenu.context-menu {
+    min-width: 12rem !important;
+    max-width: 15rem !important;
+    border-radius: 6px !important;
+    padding: 0.25rem 0 !important;
+    margin: 0.25rem 0 0 !important;
+}
+
+.v-popper--theme-contextmenu.context-menu a[role="button"],
+.v-popper--theme-contextmenu.context-menu button:not([role="button"]) {
+    padding: 0.2rem 0.75rem !important;
+    margin: 0.125rem 0.25rem !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    column-gap: 0.4rem !important;
+    border-radius: 4px !important;
 }
