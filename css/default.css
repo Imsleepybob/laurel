@@ -30,11 +30,13 @@
     --light-text-color: var(--text-color);
     --dark-text-color: var(--text-color);
     --laurel-focus-outline-color: #919191;
+    --laurel-form-focus-border-color: #878a8d;
 }
 
 .theseed-dark-mode {
     color-scheme: dark;
     --laurel-focus-outline-color: #5c5c5c;
+    --laurel-form-focus-border-color: #888;
 }
 
 ::-moz-selection {
@@ -54,14 +56,17 @@
 .laurel a:focus-visible,
 .laurel button:focus-visible,
 .laurel select:focus-visible,
-.laurel summary:focus-visible {
-    outline: 2px solid var(--laurel-focus-outline-color) !important;
-    outline-offset: 1px;
+.laurel summary:focus-visible,
+.laurel input:focus-visible,
+.laurel textarea:focus-visible:not(.inputarea) {
+    outline: none !important;
+    box-shadow: 0 0 0 0.2rem var(--laurel-focus-outline-color) !important;
+    transition: box-shadow 0.1s linear !important;
 }
 
-input,
-button,
-select {
+.laurel input,
+.laurel button,
+.laurel select {
     transition: background-color 0.05s ease-in, border-color 0.05s ease-in, color 0.05s ease-in, box-shadow 0.1s linear;
 }
 
@@ -824,7 +829,7 @@ div#sidebar-0-name3 {
     box-shadow: none !important;
     outline: none !important;
     transition: border-color 0.05s ease-in, box-shadow 0.1s linear !important;
-    border-color: var(--main-color);
+    border-color: var(--laurel-form-focus-border-color);
 }
 
 .btn {

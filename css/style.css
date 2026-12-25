@@ -813,7 +813,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 
 .laurel .nav-dropdown-menu,
 .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
-    border: 1px solid #ced4da !important;
+    border: 1px solid #dfe1e2 !important;
     border-radius: 6px !important;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.165), 0 4px 6px -4px rgba(0, 0, 0, 0.165) !important;
     padding: 0.25rem 0 !important;
@@ -823,7 +823,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 
 .theseed-dark-mode .laurel .nav-dropdown-menu,
 .theseed-dark-mode .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
-    border-color: #444 !important;
+    border-color: #5c5c5c !important;
 }
 
 .laurel .nav-dropdown-menu {
