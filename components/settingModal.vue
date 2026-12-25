@@ -10,6 +10,11 @@
             <option value="malgun-gothic">맑은 고딕</option>
             <option value="browser">브라우저 기본</option>
         </setting-item-select>
+        <setting-item-select label="기본 편집기" ckey="laurel.default_editor" default="auto">
+            <option value="auto">자동 (추천)</option>
+            <option value="thetree-monaco">편집기</option>
+            <option value="raw">RAW 편집</option>
+        </setting-item-select>
     </setting>
 </template>
 

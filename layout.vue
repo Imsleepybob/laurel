@@ -380,6 +380,109 @@ function showPreloadNotice() {
     else document.addEventListener('DOMContentLoaded', attach, { once: true });
 }
 
+const SETTINGS_STORAGE_KEY = 'thetree_settings';
+const EDIT_MODE_KEY = 'wiki.default_edit_mode';
+const DEFAULT_EDITOR_KEY = 'laurel.default_editor';
+const VALID_EDIT_MODES = ['thetree-monaco', 'raw', 'preview'];
+const VALID_DEFAULT_EDITORS = ['auto', 'thetree-monaco', 'raw'];
+const localConfigGuards = new WeakMap();
+
+export function isIPadDevice(nav) {
+    if (!nav) return false;
+    const platform = typeof nav.platform === 'string' ? nav.platform : '';
+    const maxTouchPoints = typeof nav.maxTouchPoints === 'number' ? nav.maxTouchPoints : 0;
+    const userAgent = typeof nav.userAgent === 'string' ? nav.userAgent : '';
+    return (platform === 'MacIntel' && maxTouchPoints > 1) || /iPad/.test(userAgent);
+}
+
+export function parseStoredSettings(raw) {
+    if (typeof raw !== 'string' || !raw) return {};
+    try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+        return parsed;
+    } catch {
+        return {};
+    }
+}
+
+export function readStoredSettings() {
+    if (typeof localStorage === 'undefined') return {};
+    try {
+        return parseStoredSettings(localStorage.getItem(SETTINGS_STORAGE_KEY));
+    } catch {
+        return {};
+    }
+}
+
+export function resolveDefaultEditMode(settings, isIPad) {
+    const source = settings && typeof settings === 'object' ? settings : {};
+    const storedMode = source[EDIT_MODE_KEY];
+    if (VALID_EDIT_MODES.includes(storedMode)) {
+        return { mode: storedMode, injected: false };
+    }
+    const editor = VALID_DEFAULT_EDITORS.includes(source[DEFAULT_EDITOR_KEY]) ? source[DEFAULT_EDITOR_KEY] : 'auto';
+    if (editor === 'raw' || editor === 'thetree-monaco') {
+        return { mode: editor, injected: true };
+    }
+    if (isIPad) {
+        return { mode: 'raw', injected: true };
+    }
+    return { mode: null, injected: false };
+}
+
+function getLocalConfigGuard(store) {
+    let guard = localConfigGuards.get(store);
+    if (!guard) {
+        guard = { injected: null, installed: false };
+        localConfigGuards.set(store, guard);
+    }
+    return guard;
+}
+
+// localConfigSetValue는 localConfig 전체를 localStorage에 다시 쓰므로,
+// 스킨이 주입한 wiki.default_edit_mode가 저장소로 새지 않게 이 store 인스턴스에서만 감싼다.
+export function installLocalConfigGuard(store) {
+    if (!store || typeof store !== 'object') return;
+    const guard = getLocalConfigGuard(store);
+    if (guard.installed) return;
+    guard.installed = true;
+
+    store.localConfigSetValue = function(key, value) {
+        if (key === EDIT_MODE_KEY) guard.injected = null;
+        store.localConfig[key] = value;
+        const data = { ...store.localConfig };
+        if (guard.injected !== null && data[EDIT_MODE_KEY] === guard.injected) delete data[EDIT_MODE_KEY];
+        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(data));
+    };
+
+    store.loadLocalConfig = function() {
+        const wasInitialized = store.localConfigInitialized;
+        store.localConfig = readStoredSettings();
+        store.localConfigInitialized = true;
+        if (wasInitialized) applyDefaultEditMode(store, isIPadDevice(typeof navigator !== 'undefined' ? navigator : null));
+    };
+}
+
+export function applyDefaultEditMode(store, isIPad) {
+    const guard = getLocalConfigGuard(store);
+    const localConfig = store.localConfig;
+    if (!localConfig || typeof localConfig !== 'object') return false;
+    const { mode, injected } = resolveDefaultEditMode(readStoredSettings(), isIPad);
+    if (!mode) {
+        if (guard.injected !== null && localConfig[EDIT_MODE_KEY] === guard.injected) delete localConfig[EDIT_MODE_KEY];
+        guard.injected = null;
+        return false;
+    }
+    let changed = false;
+    if (localConfig[EDIT_MODE_KEY] !== mode) {
+        localConfig[EDIT_MODE_KEY] = mode;
+        changed = true;
+    }
+    guard.injected = injected ? mode : null;
+    return changed;
+}
+
 if (typeof window !== 'undefined' && !window.__laurelPreloadErrorHandler) {
     window.__laurelPreloadErrorHandler = true;
     window.addEventListener('vite:preloadError', event => {
@@ -415,7 +518,8 @@ export default {
             sidebarDiscuss: [],
             License,
             hasToc: false,
-            tocObserver: null
+            tocObserver: null,
+            defaultEditorApplied: false
         };
     },
     head() {
@@ -686,6 +790,9 @@ export default {
             const value = this.$store.state.localConfig?.['laurel.font'] || 'auto';
             return Object.prototype.hasOwnProperty.call(FONT_CONFIG, value) ? value : 'auto';
         },
+        defaultEditorSetting() {
+            return this.$store.state.localConfig?.[DEFAULT_EDITOR_KEY];
+        },
         fontConfig() {
             return FONT_CONFIG[this.fontSetting];
         },
@@ -798,7 +905,22 @@ export default {
         },
         fontSetting() {
             this.loadWebFont();
+        },
+        '$store.state.localConfigInitialized'(initialized) {
+            if (!initialized || this.defaultEditorApplied) return;
+            this.defaultEditorApplied = true;
+            this.applyDefaultEditor();
+        },
+        defaultEditorSetting() {
+            if (!this.defaultEditorApplied) return;
+            this.applyDefaultEditor();
         }
+    },
+    beforeMount() {
+        if (typeof window === 'undefined') return;
+        installLocalConfigGuard(this.$store.state);
+        this.applyDefaultEditor();
+        if (this.$store.state.localConfigInitialized) this.defaultEditorApplied = true;
     },
     mounted() {
         this.loadWebFont();
@@ -818,6 +940,9 @@ export default {
         }
     },
     methods: {
+        applyDefaultEditor() {
+            return applyDefaultEditMode(this.$store.state, isIPadDevice(typeof navigator !== 'undefined' ? navigator : null));
+        },
         loadWebFont() {
             if (typeof document === 'undefined') return;
             const href = this.fontConfig.href;
