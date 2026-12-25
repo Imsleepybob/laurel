@@ -188,9 +188,11 @@
             </div>
 
             <div class="laurel-sidebar" id="sidebar">
+                <featured-card v-if="featuredDocuments.length > 0" :title="featuredTitle" :documents="featuredDocuments" />
+
                 <div class="sidebar-1" v-if="sidebarDocument.length > 0">
                     <nuxt-link class="sidebar-1-title" to="/RecentChanges"><i class="fa-solid fa-pen"></i> 최근 변경 <i class="sidebar-angle fa-solid fa-angle-right"></i></nuxt-link>
-                    <recent-card :limit="14" />
+                    <recent-card :limit="10" />
                 </div>
 
                 <div class="sidebar-2" v-if="recentDiscuss.length > 0">
@@ -204,6 +206,8 @@
                         </li>
                     </ul>
                 </div>
+
+                <div class="sidebar-ad" id="sidebar-ad" v-html="sidebarAdHtml"></div>
 
                 <div class="sidebar-5" v-html="sidebarFooterHtml"></div>
             </div>
@@ -245,6 +249,7 @@ import Alert from '~/components/alert';
 import Dropdown from './components/dropdown';
 import SearchForm from './layouts/searchForm';
 import RecentCard from './layouts/recentCard';
+import FeaturedCard from './layouts/featuredCard';
 import ContentTool from './layouts/contentTool';
 import SettingModal from './components/settingModal';
 import License from './LICENSE?raw';
@@ -291,6 +296,7 @@ export default {
         Dropdown,
         SearchForm,
         RecentCard,
+        FeaturedCard,
         ContentTool
     },
     data() {
@@ -462,6 +468,38 @@ export default {
         },
         sidebarFooterHtml() {
             return this.$store.state.config?.['wiki.sidebar_html'] || '';
+        },
+        sidebarAdHtml() {
+            return this.$store.state.config?.['skin.laurel.sidebar_ad'] || '';
+        },
+        featuredTitle() {
+            return this.$store.state.config?.['skin.laurel.featured_title'] || '대표 문서';
+        },
+        featuredDocuments() {
+            const raw = this.$store.state.config?.['skin.laurel.featured_documents'];
+            let list = [];
+            if (Array.isArray(raw)) {
+                list = raw;
+            } else if (typeof raw === 'string') {
+                const text = raw.trim();
+                if (text.startsWith('[')) {
+                    try {
+                        const parsed = JSON.parse(text);
+                        list = Array.isArray(parsed) ? parsed : [];
+                    } catch {
+                        list = [];
+                    }
+                } else {
+                    list = text.split(/[\n,]+/);
+                }
+            }
+            return list
+                .map((item) => {
+                    if (typeof item === 'string') return item.trim();
+                    if (item && typeof item === 'object') return String(item.document || item.title || item.name || '').trim();
+                    return '';
+                })
+                .filter((title) => title.length > 0);
         },
         footerText() {
             return this.$store.state.config?.['wiki.footer_text'] || '';
@@ -780,7 +818,7 @@ export default {
                 const json = await this.internalRequest('/sidebar', { noProgress: true });
                 this.sidebarDocument = json?.document || [];
                 this.sidebarDiscuss = json?.discuss || [];
-                this.recentDiscuss = this.sidebarDiscuss.slice(0, 6).map((item, index) => ({
+                this.recentDiscuss = this.sidebarDiscuss.slice(0, 10).map((item, index) => ({
                     key: `${index}-${item.url}`,
                     to: `/thread/${encodeURIComponent(item.url)}`,
                     time: this.formatSidebarDate(item.date),
