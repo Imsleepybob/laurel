@@ -333,7 +333,7 @@ table {
 textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[type="text"]:focus, input[type="search"]:focus, button:focus {
     outline: none !important;
     background-color: var(--bg-color-2) !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: background-color 0.05s ease-in, border-color 0.05s ease-in, box-shadow 0.1s linear !important;
 }
 
 .laurel button,
@@ -434,7 +434,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     display: inline-flex !important;
     align-items: center !important;
     gap: 12px !important;
-    transition: background-color 0.1s ease-in !important;
+    transition: background-color 0.05s ease-in !important;
 }
 
 .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:hover,
@@ -813,12 +813,17 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 
 .laurel .nav-dropdown-menu,
 .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
-    border: 1px solid var(--border-color) !important;
-    border-radius: 4px !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 6px !important;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.165), 0 4px 6px -4px rgba(0, 0, 0, 0.165) !important;
     padding: 0.25rem 0 !important;
     margin-top: 0.25rem !important;
     background-color: var(--bg-color-0) !important;
+}
+
+.theseed-dark-mode .laurel .nav-dropdown-menu,
+.theseed-dark-mode .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
+    border-color: #444 !important;
 }
 
 .laurel .nav-dropdown-menu {
@@ -832,7 +837,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .laurel .nav-dropdown-menu {
-    left: 0 !important;
+    left: 0.25rem !important;
     right: auto !important;
 }
 

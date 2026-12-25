@@ -3,8 +3,8 @@
 }
 
 .wiki-content .wiki-quote {
-    border: 2px dashed var(--brand-bright-color-2);
-    border-left: 5px solid var(--brand-bright-color-2) !important;
+    border: 2px dashed #ccc;
+    border-left: 5px solid #71bc6d !important;
     display: table;
     padding: 1em;
     margin: 1em 0;
@@ -186,7 +186,7 @@ input[type="file"]::-webkit-file-upload-button {
     height: 36px !important;
     font-size: 14px !important;
     cursor: pointer !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: background-color 0.05s ease-in, border-color 0.05s ease-in, color 0.05s ease-in !important;
     margin-right: 10px !important;
 }
 
@@ -201,7 +201,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
 }
 
 .wiki-content .wiki-image-info-btn {
-    color: var(--a-color) !important;
+    color: #ec9f19 !important;
 }
 
 div.acl-edit-group {
@@ -210,9 +210,20 @@ div.acl-edit-group {
 
 .theseed-dark-mode .wiki-content .wiki-quote {
     background: #2d2f34 !important;
+    border-color: #383b40;
+    border-left-color: #666c75 !important;
 }
 
 .theseed-dark-mode .wiki-content .wiki-macro-toc {
+    border-color: #383b40 !important;
+}
+
+.theseed-dark-mode .wiki-content h1.wiki-heading,
+.theseed-dark-mode .wiki-content h2.wiki-heading,
+.theseed-dark-mode .wiki-content h3.wiki-heading,
+.theseed-dark-mode .wiki-content h4.wiki-heading,
+.theseed-dark-mode .wiki-content h5.wiki-heading,
+.theseed-dark-mode .wiki-content h6.wiki-heading {
     border-color: #383b40 !important;
 }
 

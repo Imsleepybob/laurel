@@ -29,10 +29,12 @@
     --brand-color-2: var(--sub-color);
     --light-text-color: var(--text-color);
     --dark-text-color: var(--text-color);
+    --laurel-focus-outline-color: #919191;
 }
 
 .theseed-dark-mode {
     color-scheme: dark;
+    --laurel-focus-outline-color: #5c5c5c;
 }
 
 ::-moz-selection {
@@ -49,10 +51,18 @@
     outline: none;
 }
 
-input:hover,
-button:hover,
-select:hover {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+.laurel a:focus-visible,
+.laurel button:focus-visible,
+.laurel select:focus-visible,
+.laurel summary:focus-visible {
+    outline: 2px solid var(--laurel-focus-outline-color) !important;
+    outline-offset: 1px;
+}
+
+input,
+button,
+select {
+    transition: background-color 0.05s ease-in, border-color 0.05s ease-in, color 0.05s ease-in, box-shadow 0.1s linear;
 }
 
 html,
@@ -298,7 +308,7 @@ del, s, strike {
 .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:focus,
 .navbar-alarm:hover {
     background-color: rgba(0, 0, 0, 0.1);
-    transition: 0.3s;
+    transition: background-color 0.05s ease-in;
 }
 
 .laurel .nav-wrapper .navbar .navbar-nav .nav-item .dropdown-toggle::after {
@@ -645,7 +655,7 @@ div#sidebar-0-name3 {
 .laurel .content-wrapper .laurel-content .laurel-content-header .content-tools .tools-btn:active {
     background-color: var(--laurel-ns-bg-color);
     color: var(--text-color) !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: background-color 0.05s ease-in, border-color 0.05s ease-in, color 0.05s ease-in;
     outline: 0;
     border-color: var(--sub-border-color);
 }
@@ -793,7 +803,7 @@ div#sidebar-0-name3 {
 .dropdown-menu .dropdown-item:hover {
     background-color: var(--bg-color-0);
     color: var(--text-color);
-    transition: 0.3s;
+    transition: background-color 0.05s ease-in, color 0.05s ease-in;
 }
 
 .dropdown-divider {
@@ -811,9 +821,9 @@ div#sidebar-0-name3 {
 }
 
 .form-control:focus {
-    box-shadow: 0 0 10px color-mix(in srgb, currentColor 32%, transparent) !important;
+    box-shadow: none !important;
     outline: none !important;
-    transition: all .3s cubic-bezier(.4, 0, .2, 1) !important;
+    transition: border-color 0.05s ease-in, box-shadow 0.1s linear !important;
     border-color: var(--main-color);
 }
 
@@ -823,7 +833,7 @@ div#sidebar-0-name3 {
 }
 
 .btn:hover {
-    transition: 0.3s;
+    transition: background-color 0.05s ease-in, border-color 0.05s ease-in, color 0.05s ease-in;
 }
 
 .btn:active,
@@ -838,7 +848,7 @@ div#sidebar-0-name3 {
 
 .close:focus,
 .close:hover {
-    transition: 0.3s;
+    transition: background-color 0.05s ease-in, color 0.05s ease-in, opacity 0.05s ease-in;
 }
 
 caption {
@@ -965,7 +975,7 @@ div:has(a[href^="/w/"]) :is(h2, h3) {
     background: transparent;
     color: var(--text-color);
     text-align: left;
-    transition: background 0.3s;
+    transition: background-color 0.05s ease-in;
 }
 
 .dropdown-menu .account-switch-item:hover {
@@ -1006,7 +1016,7 @@ div:has(a[href^="/w/"]) :is(h2, h3) {
     margin-right: 12px;
     padding: 0;
     flex: 0 0 26px;
-    transition: background 0.3s, color 0.3s;
+    transition: background-color 0.05s ease-in, color 0.05s ease-in;
 }
 
 .account-switch-logout:hover {
