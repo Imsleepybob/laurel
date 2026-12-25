@@ -148,11 +148,11 @@
                 </div>
 
                 <div class="laurel-content-header">
-                    <content-tool @onClickEditBtn="showEditMessage" />
+                    <content-tool v-if="!missingView" @onClickEditBtn="showEditMessage" />
 
                     <div class="title">
                         <h1 id="main_title">
-                            <nuxt-link v-if="pageDocument" class="main_title_a" :to="doc_action_link(pageDocument, 'w')">
+                            <nuxt-link v-if="pageDocument && !missingView" class="main_title_a" :to="doc_action_link(pageDocument, 'w')">
                                 <template v-if="pageTitleNamespace">
                                     <span class="page-title_namespace">{{ pageTitleNamespace }}</span><span class="page-title_text">{{ pageTitleText }}</span>
                                 </template>
@@ -168,22 +168,27 @@
                                     {{ pageTitle }}
                                 </template>
                             </span>
-                            <sub v-if="PageRevision"> r{{ PageRevision }}</sub>
+                            <sub v-if="PageRevision && !missingView"> r{{ PageRevision }}</sub>
                         </h1>
-                        <div v-if="pageDate" class="last-edit">최근 수정 시각: {{ pageDate }}</div>
+                        <div v-if="pageDate && !missingView" class="last-edit">최근 수정 시각: {{ pageDate }}</div>
                     </div>
                 </div>
 
                 <div class="laurel-content-main wiki-article">
-                    <alert v-if="isShowACLMessage && pageAclMessage" error closable @close="isShowACLMessage = false">
+                    <alert v-if="!missingView && isShowACLMessage && pageAclMessage" error closable @close="isShowACLMessage = false">
                         <span v-html="pageAclMessage"></span>
                     </alert>
-                    <nuxt />
+                    <nuxt v-if="!missingView" />
+                    <div v-if="missingView" class="laurel-missing-view">
+                        <div class="laurel-missing-view-title">페이지를 표시하지 못했습니다</div>
+                        <div class="laurel-missing-view-text">사이트가 새 버전으로 바뀌는 중일 수 있습니다. 새로고침한 뒤 다시 시도해 주세요.</div>
+                        <button type="button" class="laurel-missing-view-button" @click="reloadPage">새로고침</button>
+                    </div>
                     <div v-if="pageViewName === 'license'">
                         <h2>Laurel Skin License</h2>
                         <pre>{{ License }}</pre>
                     </div>
-                    <div v-if="pageCopyrightText" class="wiki-copyright" v-html="pageCopyrightText"></div>
+                    <div v-if="!missingView && pageCopyrightText" class="wiki-copyright" v-html="pageCopyrightText"></div>
                 </div>
             </div>
 
@@ -241,6 +246,39 @@
 .vfm, .vfm__container, .vfm__overlay {
     z-index: 9999 !important;
 }
+
+.laurel-missing-view {
+    padding: 56px 16px;
+    text-align: center;
+}
+
+.laurel-missing-view-title {
+    margin-bottom: 10px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.laurel-missing-view-text {
+    margin-bottom: 22px;
+    font-size: 15px;
+    color: var(--text-color-2);
+}
+
+.laurel-missing-view-button {
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--main-color);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.laurel-missing-view-button:hover {
+    filter: brightness(0.92);
+}
 </style>
 
 <script>
@@ -288,6 +326,76 @@ const FONT_CONFIG = {
         href: ''
     }
 };
+
+const PRELOAD_RELOAD_KEY = 'laurel_preload_reloads';
+const PRELOAD_RELOAD_WINDOW = 5 * 60 * 1000;
+const PRELOAD_RELOAD_LIMIT = 2;
+
+function readPreloadReloads() {
+    try {
+        const list = JSON.parse(sessionStorage.getItem(PRELOAD_RELOAD_KEY) || '[]');
+        return Array.isArray(list) ? list.filter(item => typeof item === 'number') : [];
+    } catch {
+        return [];
+    }
+}
+
+function isEditingRoute(pathname) {
+    return /^\/edit(\/|$)/.test(pathname)
+        || /^\/new_edit_request(\/|$)/.test(pathname)
+        || /^\/edit_request\/[^/]+\/edit$/.test(pathname);
+}
+
+function hasUnsavedInput() {
+    if (typeof document === 'undefined') return false;
+    if (isEditingRoute(window.location.pathname || '')) return true;
+    const fields = document.querySelectorAll('textarea, [contenteditable="true"], input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="url"], input[type="tel"], input[type="number"], input:not([type])');
+    for (const el of fields) {
+        if (el.disabled || el.readOnly) continue;
+        const value = 'value' in el ? el.value : el.textContent;
+        if (typeof value === 'string' && value.trim().length > 0) return true;
+    }
+    return false;
+}
+
+function showPreloadNotice() {
+    if (document.getElementById('laurel-preload-notice')) return;
+    const box = document.createElement('div');
+    box.id = 'laurel-preload-notice';
+    box.setAttribute('role', 'alert');
+    box.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;max-width:calc(100vw - 32px);width:max-content;padding:14px 18px;border-radius:6px;background:#2b2b2b;color:#fff;font-size:14px;line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,0.3);display:flex;align-items:center;gap:12px;';
+    const text = document.createElement('span');
+    text.textContent = '새 버전을 불러오지 못했습니다. 저장한 내용이 있다면 저장한 뒤 새로고침해 주세요.';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = '새로고침';
+    button.style.cssText = 'flex-shrink:0;padding:6px 12px;border:0;border-radius:4px;background:#0275d8;color:#fff;font-size:14px;cursor:pointer;';
+    button.addEventListener('click', () => window.location.reload());
+    box.appendChild(text);
+    box.appendChild(button);
+    const attach = () => {
+        if (document.body && !document.getElementById('laurel-preload-notice')) document.body.appendChild(box);
+    };
+    if (document.body) attach();
+    else document.addEventListener('DOMContentLoaded', attach, { once: true });
+}
+
+if (typeof window !== 'undefined' && !window.__laurelPreloadErrorHandler) {
+    window.__laurelPreloadErrorHandler = true;
+    window.addEventListener('vite:preloadError', event => {
+        const now = Date.now();
+        const reloads = readPreloadReloads().filter(time => now - time < PRELOAD_RELOAD_WINDOW);
+        if (reloads.length >= PRELOAD_RELOAD_LIMIT || hasUnsavedInput()) {
+            try { sessionStorage.setItem(PRELOAD_RELOAD_KEY, JSON.stringify(reloads)); } catch {}
+            showPreloadNotice();
+            return;
+        }
+        reloads.push(now);
+        try { sessionStorage.setItem(PRELOAD_RELOAD_KEY, JSON.stringify(reloads)); } catch {}
+        event.preventDefault();
+        window.location.reload();
+    });
+}
 
 export default {
     mixins: [Common],
@@ -544,6 +652,10 @@ export default {
         },
         pageDate() {
             return this.formatRelativeTime(this.pageData.date, true) || '';
+        },
+        missingView() {
+            const html = this.$store.state.page?.contentHtml;
+            return typeof html === 'string' && html.trim().startsWith('missing view');
         },
         pageViews() {
             if (typeof this.pageData.views === 'number') return this.pageData.views;
@@ -812,6 +924,9 @@ export default {
             if (this.pageAclMessage) {
                 this.isShowACLMessage = true;
             }
+        },
+        reloadPage() {
+            window.location.reload();
         },
         async loadSidebarData() {
             try {
