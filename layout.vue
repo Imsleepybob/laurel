@@ -251,11 +251,11 @@ import License from './LICENSE?raw';
 
 const FONT_CONFIG = {
     auto: {
-        stack: '"Pretendard JP", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "NanumBarunGothic", Roboto, "Segoe UI", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif, emoji',
+        stack: '"Pretendard JP", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "NanumBarunGothic", Roboto, "Segoe UI", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
         href: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-jp.min.css'
     },
     pretendard: {
-        stack: 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "NanumBarunGothic", Roboto, "Segoe UI", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif, emoji',
+        stack: 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "NanumBarunGothic", Roboto, "Segoe UI", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
         href: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css'
     },
     'noto-sans-kr': {
@@ -332,6 +332,12 @@ export default {
                 }
             ],
             link: [
+                ...(this.fontConfig.href ? [{
+                    hid: 'laurel-webfont',
+                    id: 'laurel-webfont',
+                    rel: 'stylesheet',
+                    href: this.fontConfig.href
+                }] : []),
                 {
                     rel: 'manifest',
                     href: '/manifest.webmanifest'
@@ -665,7 +671,7 @@ export default {
         loadWebFont() {
             if (typeof document === 'undefined') return;
             const href = this.fontConfig.href;
-            let link = document.getElementById('laurel-webfont');
+            let link = document.getElementById('laurel-webfont') || document.querySelector('link[data-hid="laurel-webfont"]');
             if (!href) {
                 if (link) link.remove();
                 return;

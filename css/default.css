@@ -417,11 +417,6 @@ del, s, strike {
     margin: 0;
 }
 
-.laurel .nav-wrapper .navbar .navbar-login .logout-btn {
-    margin-left: 0.8rem;
-    display: inline-block;
-}
-
 .laurel .nav-wrapper .navbar .nav navbar-nav .nav-dropdown-menu,
 .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
     right: -0.47rem;
@@ -447,9 +442,7 @@ del, s, strike {
 }
 
 .nav-dropdown-menu:before,
-.nav-dropdown-menu:after,
-.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu:before,
-.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu:after {
+.nav-dropdown-menu:after {
     bottom: 100%;
     border: solid transparent;
     content: " ";
@@ -458,16 +451,14 @@ del, s, strike {
     right: auto;
 }
 
-.nav-dropdown-menu:before,
-.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu:before {
+.nav-dropdown-menu:before {
     border-bottom-color: var(--border-color);
     border-width: 0.8rem;
     left: auto;
     right: 0.7rem;
 }
 
-.nav-dropdown-menu:after,
-.laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu:after {
+.nav-dropdown-menu:after {
     border-bottom-color: var(--bg-color-2);
     border-width: 0.7rem;
     left: auto;
@@ -710,42 +701,6 @@ div#sidebar-0-name3 {
     line-height: 1.5;
 }
 
-.laurel .content-wrapper .laurel-content .laurel-content-main .social-buttons {
-    float: right;
-    margin-bottom: 1rem;
-    width: 100%;
-}
-
-.laurel .content-wrapper .laurel-content .laurel-content-main .social-buttons>div {
-    float: right;
-    width: 2.5rem;
-    height: 2.5rem;
-    margin: 0;
-    padding: 0;
-    padding-top: 0.45rem;
-    margin-left: 0.25rem;
-    border-radius: 0.35rem;
-    text-align: center;
-    cursor: pointer;
-    background: #ccc;
-    color: var(--bg-color-0);
-    position: relative;
-    font-size: 1.8rem;
-}
-
-.laurel .content-wrapper .laurel-content .laurel-content-main .social-buttons>.facebook {
-    background-color: #5d82d1;
-}
-
-.laurel .content-wrapper .laurel-content .laurel-content-main .social-buttons>.twitter {
-    background-color: #40bff5;
-}
-
-.laurel .content-wrapper .laurel-content .laurel-content-main .social-buttons>.google {
-    background-color: #eb5e4c;
-    display: none;
-}
-
 #topic_color {
     background-color: var(--topic-color);
 }
@@ -879,10 +834,6 @@ body {
     overflow-y: auto;
 }
 
-::-webkit-scrollbar {
-    display: none;
-}
-
 ::-webkit-scrollbar-track {
     display: none;
 }
@@ -932,7 +883,6 @@ body ul:has(> li > a[href^="/aclgroup"]) > li > button {
     color: var(--text-color);
     border-radius: 6px;
     font-size: 1rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     margin-right: 0.6rem;
     vertical-align: middle;
 }
@@ -959,11 +909,6 @@ body ul:has(> li > a[href^="/aclgroup"]) > li > button {
     align-items: center;
     display: inline-flex;
     gap: .45rem;
-}
-
-div:has(> ul > li > a[href^="/w/"]) > :is(h2, h3),
-div:has(> .many-wrapper) > :is(h2, h3) {
-    border-color: var(--sub-border-color);
 }
 
 div:has(> ul > li > a[href^="/w/"]) > :is(h2, h3),
@@ -1046,16 +991,6 @@ div:has(a[href^="/w/"]) :is(h2, h3) {
     object-fit: cover;
     font-size: 11px;
     font-weight: 700;
-}
-
-.dropdown-menu .account-empty {
-    opacity: 0.6;
-    color: var(--text-color-2) !important;
-    cursor: default !important;
-}
-
-.dropdown-menu .account-empty:hover {
-    background: transparent;
 }
 
 .or::before,

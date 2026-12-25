@@ -205,19 +205,6 @@ div.scroll-buttons {
     text-align: center;
 }
 
-.laurel .dropdown-menu .theme-toggle-item {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    color: var(--text-color);
-    padding: .55rem 1rem;
-    text-align: left;
-}
-
-.laurel .dropdown-menu .theme-toggle-item:hover {
-    background: var(--bg-color-2);
-}
-
 a.info, [class*="_base_"][class*="_button_"] {
     border-radius: 6px !important;
 }
@@ -674,7 +661,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     padding: 4px 12px !important;
     font-size: 15px !important;
     line-height: 22.5px !important;
-    border-color: #dadada !important;
+    border-color: var(--border-color) !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -694,7 +681,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     height: 36px !important;
     padding: 0 !important;
     border-radius: 4.8px !important;
-    border-color: #dadada !important;
+    border-color: var(--border-color) !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -718,7 +705,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     height: 18px;
     padding: 0 5px;
     border-radius: 999px;
-    border: 1px solid #dadada;
+    border: 1px solid var(--border-color);
     background-color: var(--bg-color-0);
     color: var(--text-color-2);
     font-size: 11px;
