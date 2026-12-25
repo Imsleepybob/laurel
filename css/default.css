@@ -61,7 +61,7 @@
 .laurel textarea:focus-visible:not(.inputarea) {
     outline: none !important;
     box-shadow: 0 0 0 0.2rem var(--laurel-focus-outline-color) !important;
-    transition: box-shadow 0.1s linear !important;
+    transition: box-shadow 0.1s linear;
 }
 
 .laurel input,
@@ -826,7 +826,6 @@ div#sidebar-0-name3 {
 }
 
 .form-control:focus {
-    box-shadow: none !important;
     outline: none !important;
     transition: border-color 0.05s ease-in, box-shadow 0.1s linear !important;
     border-color: var(--laurel-form-focus-border-color);
