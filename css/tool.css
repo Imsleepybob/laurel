@@ -275,8 +275,3 @@ div.acl-edit-group {
     font-size: 1em !important;
     padding: 0 !important;
 }
-
-.v-popper--theme-contextmenu.context-menu.max-size:has(.account-info) {
-    min-width: 15rem;
-    max-width: 24rem;
-}
