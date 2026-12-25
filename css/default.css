@@ -85,10 +85,18 @@ body {
     -webkit-box-sizing: border-box;
     -moz-box-sizing: border-box;
     box-sizing: border-box;
-    font-size: 15px;
     font-family: var(--laurel-font, "Pretendard", sans-serif);
     margin: 0;
     background-color: var(--body-color);
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-size: 15px;
+    line-height: 1.5;
 }
 
 input[type=password] {
@@ -593,7 +601,7 @@ div#sidebar-0-name3 {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.5rem;
+    line-height: 1.5;
 }
 
 .laurel .content-wrapper .laurel-sidebar a {
