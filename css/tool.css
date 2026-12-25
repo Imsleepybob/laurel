@@ -269,3 +269,14 @@ div.acl-edit-group {
     margin: 1.2em 0 .8em;
     padding-bottom: 5px;
 }
+
+.laurel .wiki-content .wiki-link-external:before,
+.laurel .wiki-content .wiki-link-external-image:before {
+    font-size: 1em !important;
+    padding: 0 !important;
+}
+
+.v-popper--theme-contextmenu.context-menu.max-size:has(.account-info) {
+    min-width: 15rem;
+    max-width: 24rem;
+}
