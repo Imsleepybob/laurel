@@ -404,11 +404,14 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     align-items: center !important;
     margin: 0 !important;
     gap: 8px !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
 }
 
 .laurel .nav-wrapper .navbar .navbar-nav .nav-item {
     margin: 0 !important;
     float: none !important;
+    flex-shrink: 0 !important;
 }
 
 .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
@@ -422,6 +425,8 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     align-items: center !important;
     gap: 12px !important;
     transition: background-color 0.05s ease-in !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
 }
 
 .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:hover,
@@ -439,6 +444,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     align-items: center !important;
     gap: 8px !important;
     height: 40px !important;
+    min-width: 0 !important;
     order: 3;
 }
 
@@ -464,6 +470,8 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     align-items: center !important;
     height: 40px !important;
     width: 272px !important;
+    flex: 0 1 272px !important;
+    min-width: 0 !important;
     background-color: var(--bg-color-0) !important;
     border-radius: 4px !important;
     overflow: hidden !important;
