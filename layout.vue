@@ -94,8 +94,8 @@
                                 <button class="dropdown-item" @click="$router.push('/member/starred_documents')"><i class="fa-solid fa-star"></i> 내 문서함</button>
                                 <div class="dropdown-divider"></div>
                                 <button class="dropdown-item" @click="$router.push(accountContributionDocumentLink)"><i class="fa-solid fa-rectangle-list"></i> 내 기여 목록</button>
+                                <div class="dropdown-divider"></div>
                                 <template v-if="secondaryAccounts.length">
-                                    <div class="dropdown-divider"></div>
                                     <div v-for="(account, index) in secondaryAccounts" :key="account.uuid || account.name || index" class="dropdown-item account-switch-item">
                                         <nuxt-link :to="switchAccountRoute(account)" class="account-switch-link">
                                             <img v-if="account.avatar" class="account-switch-avatar" :src="account.avatar" :alt="account.name || 'account'">
@@ -107,8 +107,8 @@
                                         </button>
                                     </div>
                                 </template>
-                                <div class="dropdown-divider"></div>
                                 <button class="dropdown-item" @click="$router.push('/member/login')"><i class="fa-solid fa-user-plus"></i> 계정 추가</button>
+                                <div class="dropdown-divider"></div>
                                 <button class="dropdown-item" @click="$router.push('/member/logout')"><i class="fa-solid fa-arrow-right-from-bracket"></i> 로그아웃</button>
                             </template>
                             <template v-else>
@@ -223,7 +223,6 @@
 @import "./css/bootstrap.min.css";
 @import "./css/jquery-ui.min.css";
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css");
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 @import "./css/default.css";
 @import "./css/default_mobile.css";
 @import "./css/style.css";
@@ -249,6 +248,41 @@ import RecentCard from './layouts/recentCard';
 import ContentTool from './layouts/contentTool';
 import SettingModal from './components/settingModal';
 import License from './LICENSE?raw';
+
+const FONT_CONFIG = {
+    auto: {
+        stack: '"Pretendard JP", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "NanumBarunGothic", Roboto, "Segoe UI", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif, emoji',
+        href: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-jp.min.css'
+    },
+    pretendard: {
+        stack: 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "NanumBarunGothic", Roboto, "Segoe UI", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif, emoji',
+        href: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css'
+    },
+    'noto-sans-kr': {
+        stack: '"Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "NanumBarunGothic", Roboto, "Malgun Gothic", sans-serif',
+        href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap'
+    },
+    'nanum-gothic': {
+        stack: '"Nanum Gothic", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif',
+        href: 'https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap'
+    },
+    'nanum-barun-gothic': {
+        stack: '"Nanum Barun Gothic", "NanumBarunGothic", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif',
+        href: 'https://cdn.jsdelivr.net/npm/typeface-nanum-barun-gothic@1.0.0/nanumbarungothic.css'
+    },
+    'nanum-myeongjo': {
+        stack: '"Nanum Myeongjo", "NanumMyeongjo", Batang, serif',
+        href: 'https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap'
+    },
+    'malgun-gothic': {
+        stack: '"Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif',
+        href: ''
+    },
+    browser: {
+        stack: 'sans-serif',
+        href: ''
+    }
+};
 
 export default {
     mixins: [Common],
@@ -492,9 +526,15 @@ export default {
                     avatar: account.gravatar_url || ''
                 }));
         },
+        fontSetting() {
+            const value = this.$store.state.localConfig?.['laurel.font'] || 'auto';
+            return Object.prototype.hasOwnProperty.call(FONT_CONFIG, value) ? value : 'auto';
+        },
+        fontConfig() {
+            return FONT_CONFIG[this.fontSetting];
+        },
         skinConfig() {
-            const fontSetting = this.$store.state.localConfig?.['laurel.font'] || 'auto';
-            const fontFamily = fontSetting === 'browser' ? 'sans-serif' : '"Pretendard", sans-serif';
+            const fontFamily = this.fontConfig.stack;
 
             const lightVars = {
                 '--laurel-font': fontFamily,
@@ -599,9 +639,13 @@ export default {
                 });
             },
             deep: true
+        },
+        fontSetting() {
+            this.loadWebFont();
         }
     },
     mounted() {
+        this.loadWebFont();
         this.loadSidebarData();
         this.checkToc();
         this.tocObserver = new MutationObserver(() => {
@@ -618,6 +662,24 @@ export default {
         }
     },
     methods: {
+        loadWebFont() {
+            if (typeof document === 'undefined') return;
+            const href = this.fontConfig.href;
+            let link = document.getElementById('laurel-webfont');
+            if (!href) {
+                if (link) link.remove();
+                return;
+            }
+            if (!link) {
+                link = document.createElement('link');
+                link.id = 'laurel-webfont';
+                link.rel = 'stylesheet';
+                document.head.appendChild(link);
+            }
+            if (link.getAttribute('href') !== href) {
+                link.setAttribute('href', href);
+            }
+        },
         checkToc() {
             this.hasToc = !!document.getElementById('toc') || !!document.querySelector('.wiki-macro-toc');
         },

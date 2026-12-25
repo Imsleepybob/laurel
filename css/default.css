@@ -86,7 +86,7 @@ body {
     -moz-box-sizing: border-box;
     box-sizing: border-box;
     font-size: 15px;
-    font-family: "Pretendard", sans-serif;
+    font-family: var(--laurel-font, "Pretendard", sans-serif);
     margin: 0;
     background-color: var(--body-color);
 }
@@ -96,7 +96,7 @@ input[type=password] {
 }
 
 h1, h2, h3, h4, h5, h6, b {
-    font-family: "Pretendard", sans-serif;
+    font-family: var(--laurel-font, "Pretendard", sans-serif);
     font-weight: 700;
 }
 
@@ -982,7 +982,6 @@ div:has(a[href^="/w/"]) :is(h2, h3) {
 .account-switch-item {
     display: flex;
     align-items: center;
-    padding: 0;
     border: 0;
     background: transparent;
     color: var(--text-color);
@@ -990,60 +989,48 @@ div:has(a[href^="/w/"]) :is(h2, h3) {
     transition: background-color 0.05s ease-in;
 }
 
-.dropdown-menu .account-switch-item:hover {
-    border-radius: 6px;
-    background-color: var(--bg-color-0);
-}
-
 .account-switch-link {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.75rem;
     flex: 1;
     min-width: 0;
-    padding: 0.4rem 0.8rem !important;
+    padding: 0 !important;
     color: inherit !important;
     text-decoration: none !important;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
 }
 
 .account-switch-name {
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: inherit;
+    font-size: inherit;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.account-switch-logout {
-    background: rgba(239, 68, 68, 0.15);
+.laurel .login-dropdown-menu .account-switch-logout {
+    background: transparent;
     border: none;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    color: #ef4444;
-    margin-right: 12px;
-    padding: 0;
-    flex: 0 0 26px;
+    color: var(--text-color-2);
+    margin: 0;
+    padding: 0 !important;
+    flex: 0 0 20px;
     transition: background-color 0.05s ease-in, color 0.05s ease-in;
 }
 
-.account-switch-logout:hover {
-    background: rgba(239, 68, 68, 0.25);
-    color: #dc2626;
-}
-
-.theseed-dark-mode .account-switch-logout {
-    background: rgba(248, 113, 113, 0.15);
-    color: #f87171;
-}
-
-.theseed-dark-mode .account-switch-logout:hover {
-    background: rgba(248, 113, 113, 0.25);
-    color: #fca5a5;
+.laurel .login-dropdown-menu .account-switch-logout:hover {
+    background: var(--bg-color-3);
+    color: var(--text-color);
 }
 
 .account-switch-avatar {

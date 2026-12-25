@@ -1,7 +1,13 @@
 <template>
     <setting>
         <setting-item-select label="폰트" ckey="laurel.font" default="auto">
-            <option value="auto">자동</option>
+            <option value="auto">자동 (Pretendard JP)</option>
+            <option value="pretendard">Pretendard</option>
+            <option value="noto-sans-kr">Noto Sans KR</option>
+            <option value="nanum-gothic">나눔고딕</option>
+            <option value="nanum-barun-gothic">나눔바른고딕</option>
+            <option value="nanum-myeongjo">나눔명조</option>
+            <option value="malgun-gothic">맑은 고딕</option>
             <option value="browser">브라우저 기본</option>
         </setting-item-select>
     </setting>
