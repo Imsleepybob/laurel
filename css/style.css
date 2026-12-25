@@ -963,7 +963,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     flex-direction: column !important;
     position: sticky !important;
     top: 16px !important;
-    width: 320px !important;
+    width: 100% !important;
     margin-bottom: 16px !important;
 }
 
