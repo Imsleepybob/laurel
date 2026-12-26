@@ -118,47 +118,143 @@ td {
     padding-bottom: 8px;
 }
 
-div.scroll-buttons a {
-    display: inline-block;
-    width: 45px;
-    height: 45px;
-    line-height: 43px;
-    border: 2px solid var(--sub-border-color);
-    text-decoration: none;
-    text-align: center;
-    background: var(--button-bg-color);
-    color: var(--text-color-1);
-}
-
-#scroll-button-toc {
-    margin-right: -2px;
-    border-radius: 6px 0 0 6px;
-}
-
-#scroll-button-left {
-    margin-right: -2px;
-    font-size: 19.7px;
-}
-
-#scroll-button-right {
-    border-radius: 0 6px 6px 0;
-    font-size: 19.7px;
-}
-
 div.scroll-buttons {
     position: fixed;
-    float: right;
-    height: 45px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: auto;
+    width: auto;
     text-align: right;
-    font-size: 1.3rem;
+    font-size: 1rem;
     z-index: 10000;
-    bottom: 16px;
-    right: 16px;
-    opacity: 0.4;
+    bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    right: calc(2.5rem + env(safe-area-inset-right, 0px));
+    opacity: 0.75;
 }
 
-.scroll-buttons .fa {
-    margin-top: 5px;
+@media (min-width: 1528px) {
+    div.scroll-buttons {
+        right: calc(50% - 700px - 3rem);
+    }
+}
+
+div.scroll-buttons ul.scroll-group {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.165), 0 4px 6px -4px rgba(0, 0, 0, 0.165);
+}
+
+div.scroll-buttons ul.scroll-group > li {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+div.scroll-buttons ul.scroll-group > li + li {
+    border-top: 1px solid rgba(206, 212, 218, 0.5);
+}
+
+div.scroll-buttons a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    line-height: 1;
+    text-decoration: none;
+    text-align: center;
+    background: transparent;
+    color: var(--text-color);
+    transition: color 0.05s ease-in;
+}
+
+div.scroll-buttons a .fa-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+div.scroll-buttons a .fa-solid::before {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+div.scroll-buttons a[data-tooltip]::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    margin-right: 0.5rem;
+    padding: 0.15rem 0.4rem;
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-shadow: 0 5px 8px -3px rgba(0, 0, 0, 0.165);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(1rem, -50%);
+    transition: 0.1s ease-in-out;
+    z-index: 509;
+}
+
+div.scroll-buttons a[data-tooltip]:hover::before,
+div.scroll-buttons a[data-tooltip]:focus-visible::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+}
+
+.theseed-dark-mode div.scroll-buttons ul.scroll-group {
+    background-color: #000;
+    border-color: #444;
+}
+
+.theseed-dark-mode div.scroll-buttons ul.scroll-group > li + li {
+    border-top-color: rgba(68, 68, 68, 0.5);
+}
+
+.theseed-dark-mode div.scroll-buttons a[data-tooltip]::before {
+    background-color: #000;
+    border-color: #444;
+}
+
+@media (max-width: 1023.98px) {
+    div.scroll-buttons {
+        gap: 0.5rem;
+        bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+        right: calc(1.5rem + env(safe-area-inset-right, 0px));
+        opacity: 0.4;
+    }
+}
+
+@media (max-width: 319.98px) {
+    div.scroll-buttons {
+        display: none;
+    }
+}
+
+@media print {
+    div.scroll-buttons {
+        display: none;
+    }
 }
 
 .navbar-brand {
@@ -329,8 +425,6 @@ textarea:focus, select:focus, .form-select:focus, .form-control:focus, input[typ
 .laurel input[type="reset"],
 .laurel .btn-group > *,
 .laurel .input-group-btn > *,
-.laurel .scroll-buttons a,
-.laurel .menu-buttons a,
 .laurel .sidebar-0-item,
 .laurel .navbar-alarm-item {
     border-radius: 4px !important;
@@ -511,7 +605,26 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .laurel .nav-wrapper .navbar #searchGoButton {
-    border-radius: 0 4px 4px 0 !important;
+    border-radius: 0 !important;
+    padding: 0 4px 0 0 !important;
+}
+
+.laurel .nav-wrapper .navbar #searchSearchButton {
+    padding: 0 0 0 4px !important;
+}
+
+.laurel .nav-wrapper .navbar #navbar-random .fa-solid,
+.laurel .nav-wrapper .navbar #searchSearchButton .fa-solid,
+.laurel .nav-wrapper .navbar #searchGoButton .fa-solid {
+    font-size: 0.85rem !important;
+}
+
+.theseed-dark-mode .laurel .nav-wrapper .navbar #navbar-random,
+.theseed-dark-mode .laurel .nav-wrapper .navbar form#searchform .input-group,
+.theseed-dark-mode .laurel .nav-wrapper .navbar form#searchform .input-group > #searchInput,
+.theseed-dark-mode .laurel .nav-wrapper .navbar #searchSearchButton,
+.theseed-dark-mode .laurel .nav-wrapper .navbar #searchGoButton {
+    background-color: #000 !important;
 }
 
 .laurel .nav-wrapper .navbar .navbar-alarm {
@@ -1132,40 +1245,20 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     display: none !important;
 }
 
-.laurel div.scroll-buttons {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 6px !important;
-    height: auto !important;
-    width: auto !important;
-    opacity: 0.75 !important;
-}
-
-.laurel div.scroll-buttons a,
-.laurel #scroll-button-toc,
-.laurel #scroll-button-left,
-.laurel #scroll-button-right {
-    width: 40px !important;
-    height: 40px !important;
-    line-height: 38px !important;
-    margin-right: 0 !important;
-    border-radius: 4px !important;
-    border: 1px solid var(--sub-border-color) !important;
-}
-
 .laurel .nav-dropdown-menu,
 .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
-    border: 1px solid #dfe1e2 !important;
+    border: 1px solid #ced4da !important;
     border-radius: 6px !important;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.165), 0 4px 6px -4px rgba(0, 0, 0, 0.165) !important;
     padding: 0.25rem 0 !important;
     margin-top: 0.25rem !important;
     background-color: var(--bg-color-0) !important;
+    font-size: 15px !important;
 }
 
 .theseed-dark-mode .laurel .nav-dropdown-menu,
 .theseed-dark-mode .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
-    border-color: #5c5c5c !important;
+    border-color: #444 !important;
 }
 
 .laurel .nav-dropdown-menu {
@@ -1236,14 +1329,34 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 .laurel .nav-dropdown-menu .dropdown-item:focus,
 .laurel .login-dropdown-menu .dropdown-item:hover,
 .laurel .login-dropdown-menu .dropdown-item:focus {
-    background-color: var(--bg-color-2) !important;
+    background-color: #f2f2f2 !important;
     color: var(--text-color) !important;
+}
+
+.theseed-dark-mode .laurel .nav-dropdown-menu .dropdown-item:hover,
+.theseed-dark-mode .laurel .nav-dropdown-menu .dropdown-item:focus,
+.theseed-dark-mode .laurel .login-dropdown-menu .dropdown-item:hover,
+.theseed-dark-mode .laurel .login-dropdown-menu .dropdown-item:focus {
+    background-color: #262626 !important;
+}
+
+.laurel .nav-dropdown-menu .dropdown-item .fa-solid,
+.laurel .nav-dropdown-menu .dropdown-item .fa-regular,
+.laurel .login-dropdown-menu .dropdown-item .fa-solid,
+.laurel .login-dropdown-menu .dropdown-item .fa-regular {
+    width: 1rem !important;
+    font-size: 0.8rem !important;
 }
 
 .laurel .nav-dropdown-menu .dropdown-divider,
 .laurel .login-dropdown-menu .dropdown-divider {
     margin: 4px 0 !important;
-    border-top: 1px solid var(--border-color) !important;
+    border-top: 1px solid #ced4da !important;
+}
+
+.theseed-dark-mode .laurel .nav-dropdown-menu .dropdown-divider,
+.theseed-dark-mode .laurel .login-dropdown-menu .dropdown-divider {
+    border-top-color: #444 !important;
 }
 
 .laurel .laurel-footer {
@@ -1344,12 +1457,12 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
         flex-direction: row !important;
         align-items: center !important;
         margin: 4px 0 !important;
-        gap: 4px !important;
+        gap: 0 !important;
     }
 
     .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
-        height: 40px !important;
-        padding: 0 8px !important;
+        height: 32px !important;
+        padding: 0 12px !important;
         font-size: 16.8px !important;
         gap: 12px !important;
     }
@@ -1411,11 +1524,15 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     }
 
     .laurel .nav-wrapper .navbar #navbar-random {
-        width: 40px !important;
+        width: 36px !important;
         height: 39px !important;
-        border-radius: 0 !important;
-        border-right: 1px solid var(--border-color) !important;
+        border-radius: 4px !important;
+        border-right: 0 !important;
         background-color: var(--bg-color-0) !important;
+    }
+
+    .theseed-dark-mode .laurel .nav-wrapper .navbar form#searchform {
+        background-color: #000 !important;
     }
 
     .laurel .nav-wrapper .navbar form#searchform .input-group {
@@ -1429,8 +1546,13 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     .laurel .nav-wrapper .navbar form#searchform .input-group > #searchInput {
         height: 39px !important;
         padding: 0 8px 0 12px !important;
+        border-left: 1px solid #ced4da !important;
         border-radius: 0 !important;
-        font-size: 14.5px !important;
+        font-size: 15px !important;
+    }
+
+    .theseed-dark-mode .laurel .nav-wrapper .navbar form#searchform .input-group > #searchInput {
+        border-left-color: #444 !important;
     }
 
     .laurel .nav-wrapper .navbar form#searchform .input-group-btn {
@@ -1440,7 +1562,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 
     .laurel .nav-wrapper .navbar #searchSearchButton,
     .laurel .nav-wrapper .navbar #searchGoButton {
-        width: 36px !important;
+        width: 32px !important;
         height: 39px !important;
         border-radius: 0 !important;
     }
@@ -1542,16 +1664,11 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     }
 
     .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
-        width: 34px !important;
-        padding: 0 !important;
+        width: auto !important;
+        height: 32px !important;
+        padding: 0 12px !important;
         justify-content: center !important;
-        gap: 0 !important;
-    }
-
-    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:has(.fa-caret-down) {
-        width: 48px !important;
-        padding: 0 4px !important;
-        gap: 4px !important;
+        gap: 12px !important;
     }
 
     .laurel .content-wrapper .laurel-content .laurel-content-header .content-tools {
@@ -1616,23 +1733,39 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 727.98px) {
     .laurel .nav-dropdown-menu {
-        position: fixed !important;
-        top: 44px !important;
+        position: absolute !important;
+        top: 100% !important;
         left: auto !important;
-        right: 12px !important;
-        width: 220px !important;
+        right: 0 !important;
+        width: 240px !important;
         min-width: 0 !important;
-        max-width: calc(100vw - 24px) !important;
-        max-height: calc(100vh - 70px) !important;
-        overflow-y: auto !important;
+        max-width: calc(100vw - 16px) !important;
+        margin: 4px 4px 0 0 !important;
+        max-height: none !important;
+        overflow-y: visible !important;
     }
 
     .laurel .nav-wrapper .navbar .navbar-login .login-dropdown-menu {
-        right: 12px !important;
+        position: absolute !important;
+        top: 100% !important;
+        right: 0 !important;
         left: auto !important;
-        max-width: calc(100vw - 24px) !important;
+        width: 240px !important;
+        max-width: calc(100vw - 16px) !important;
+        margin: 4px 4px 0 0 !important;
+        max-height: none !important;
+        overflow-y: visible !important;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .laurel .nav-dropdown-menu {
+        position: fixed !important;
+        top: 40px !important;
+        left: 8px !important;
+        right: auto !important;
     }
 }
 
@@ -1647,20 +1780,6 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     .laurel .nav-wrapper .navbar .navbar-brand .navbar-logo-icon {
         height: 22px !important;
         max-height: 22px !important;
-    }
-
-    .laurel .nav-wrapper .navbar .navbar-nav {
-        gap: 2px !important;
-    }
-
-    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
-        width: 30px !important;
-    }
-
-    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link:has(.fa-caret-down) {
-        width: 42px !important;
-        padding: 0 3px !important;
-        gap: 3px !important;
     }
 
     .laurel .nav-wrapper .navbar .navbar-alarm {
@@ -1753,6 +1872,65 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     height: 25.48px;
     margin: -3.14px -3.78px;
     vertical-align: top;
+}
+
+@media (max-width: 359.98px) {
+    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link {
+        padding: 0 8px !important;
+        gap: 8px !important;
+    }
+
+    .laurel .nav-wrapper .navbar .navbar-nav .nav-item .nav-link .fa-caret-down {
+        font-size: 0.68rem !important;
+    }
+
+    .laurel .nav-wrapper .navbar .nav-link > .fa-solid.fa-pen::before,
+    .laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid.fa-pen::before,
+    .laurel .nav-wrapper .navbar #login-menu > .fa-solid.fa-pen::before {
+        width: 20.53px;
+        height: 20.53px;
+        margin: -3.47px -3.43px;
+    }
+
+    .laurel .nav-wrapper .navbar .nav-link > .fa-solid.fa-comments::before,
+    .laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid.fa-comments::before,
+    .laurel .nav-wrapper .navbar #login-menu > .fa-solid.fa-comments::before {
+        width: 16.89px;
+        height: 16.89px;
+        margin: -1.64px 0px;
+    }
+
+    .laurel .nav-wrapper .navbar .nav-link > .fa-solid.fa-wrench::before,
+    .laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid.fa-wrench::before,
+    .laurel .nav-wrapper .navbar #login-menu > .fa-solid.fa-wrench::before {
+        width: 14.21px;
+        height: 14.21px;
+        margin: -0.31px -0.44px;
+    }
+
+    .laurel .nav-wrapper .navbar .nav-link > .fa-solid.fa-hammer::before,
+    .laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid.fa-hammer::before,
+    .laurel .nav-wrapper .navbar #login-menu > .fa-solid.fa-hammer::before {
+        width: 14.73px;
+        height: 14.73px;
+        margin: -0.57px -0.12px;
+    }
+
+    .laurel .nav-wrapper .navbar .nav-link > .fa-solid.fa-bell::before,
+    .laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid.fa-bell::before,
+    .laurel .nav-wrapper .navbar #login-menu > .fa-solid.fa-bell::before {
+        width: 18.50px;
+        height: 18.50px;
+        margin: -1.09px -1.95px;
+    }
+
+    .laurel .nav-wrapper .navbar .nav-link > .fa-solid.fa-user-large::before,
+    .laurel .nav-wrapper .navbar .navbar-alarm-item > .fa-solid.fa-user-large::before,
+    .laurel .nav-wrapper .navbar #login-menu > .fa-solid.fa-user-large::before {
+        width: 21.66px;
+        height: 21.66px;
+        margin: -2.67px -3.21px;
+    }
 }
 
 

@@ -135,9 +135,13 @@
         </div>
 
         <div class="scroll-buttons">
-            <a v-if="hasToc" class="scroll-toc" href="#toc" id="scroll-button-toc"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></a>
-            <a class="scroll-button" :style="!hasToc ? 'border-radius: 6px 0 0 6px;' : ''" href="#top" id="scroll-button-left"><i class="fa-solid fa-angle-up" aria-hidden="true"></i></a>
-            <a class="scroll-bottom" href="#bottom" id="scroll-button-right"><i class="fa-solid fa-angle-down" aria-hidden="true"></i></a>
+            <ul v-if="hasToc" class="scroll-group scroll-group-toc">
+                <li><a class="scroll-toc" href="#toc" id="scroll-button-toc" data-tooltip="목차" aria-label="목차"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></a></li>
+            </ul>
+            <ul class="scroll-group scroll-group-scroll">
+                <li><a class="scroll-button" href="#top" id="scroll-button-left" data-tooltip="맨 위로" aria-label="맨 위로"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a></li>
+                <li><a class="scroll-bottom" href="#bottom" id="scroll-button-right" data-tooltip="맨 아래로" aria-label="맨 아래로"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></li>
+            </ul>
         </div>
 
         <div class="content-wrapper">
@@ -731,7 +735,7 @@ export default {
                 '--text-color-1': '#000',
                 '--text-color-2': '#666',
                 '--a-color': '#0275d8',
-                '--nav-color': '#fcfcfc',
+                '--nav-color': '#fff',
                 '--bg-color-0': 'white',
                 '--bg-color-1': '#fbfbfb',
                 '--bg-color-2': '#f7f7f7',
@@ -772,7 +776,7 @@ export default {
                 '--text-color-1': '#ddd',
                 '--text-color-2': '#bbb',
                 '--a-color': '#ec9f19',
-                '--nav-color': '#ddd',
+                '--nav-color': '#fff',
                 '--bg-color-0': '#1c1d1f',
                 '--bg-color-1': '#111',
                 '--bg-color-2': '#272727',
