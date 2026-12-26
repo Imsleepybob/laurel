@@ -192,6 +192,7 @@ export default {
                     this.menu.push({
                         key: 'delete',
                         to: this.doc_action_link(this.data.document, 'delete'),
+                        class: 'dropdown-item-danger',
                         html: '<i class="fa-solid fa-trash-can"></i> 삭제'
                     });
                     this.menu.push({
@@ -222,7 +223,7 @@ export default {
                 this.main.push({
                     key: 'delete',
                     to: this.doc_action_link(this.data.document, 'delete'),
-                    class: 'text-danger',
+                    class: 'tool-danger-btn',
                     html: '<i class="fa-solid fa-trash-can"></i> 삭제'
                 });
                 this.menu.push({
@@ -296,6 +297,7 @@ export default {
                     this.menu.push({
                         key: 'delete',
                         to: this.doc_action_link(this.data.document, 'delete'),
+                        class: 'dropdown-item-danger',
                         html: '<i class="fa-solid fa-trash-can"></i> 삭제'
                     });
                 }
