@@ -1,5 +1,16 @@
 /* laurel 편집 화면 상단 모드 행 (나무위키 배치: 편집기, 미리보기, 전체화면) */
 
+import {
+  DEFAULT_EDITOR_AUTO,
+  DEFAULT_EDITOR_CHANGE_EVENT,
+  DEFAULT_EDITOR_MONACO,
+  dispatchDefaultEditorChange,
+  normalizeDefaultEditor,
+  readDefaultEditorSetting,
+  resolveEditorTab,
+  writeDefaultEditorSetting
+} from './editorSetting.js'
+
 const BAR_HTML = `
 <div class="laurel-modebar-group">
   <div class="laurel-modebar-dropdown" data-dropdown="editor">
@@ -12,7 +23,7 @@ const BAR_HTML = `
       <button type="button" class="laurel-modebar-item" role="menuitemradio" aria-checked="true" data-choice="auto">
         <i class="fa-solid fa-check laurel-modebar-check" aria-hidden="true"></i><span>(자동)</span>
       </button>
-      <button type="button" class="laurel-modebar-item" role="menuitemradio" aria-checked="false" data-choice="editor">
+      <button type="button" class="laurel-modebar-item" role="menuitemradio" aria-checked="false" data-choice="thetree-monaco">
         <i class="fa-solid fa-check laurel-modebar-check" aria-hidden="true"></i><span>편집기</span>
       </button>
       <button type="button" class="laurel-modebar-item" role="menuitemradio" aria-checked="false" data-choice="raw">
@@ -56,20 +67,42 @@ let observer = null
 let rafId = 0
 let instance = null
 let initialized = false
+let settingBridge = null
 
 function getDocument() {
   return typeof document !== 'undefined' ? document : null
 }
 
-function isMobileUserAgent() {
-  if (typeof navigator === 'undefined') return false
-  if (navigator.userAgentData && navigator.userAgentData.mobile != null) return Boolean(navigator.userAgentData.mobile)
-  const ua = navigator.userAgent || ''
-  return /android|iphone|ipod|ipad|mobile/i.test(ua)
+function getNavigator() {
+  return typeof navigator !== 'undefined' ? navigator : null
 }
 
-function defaultEditorTab() {
-  return isMobileUserAgent() ? 'raw' : 'editor'
+function currentEditorSetting() {
+  if (settingBridge && typeof settingBridge.getEditorSetting === 'function') {
+    try {
+      return normalizeDefaultEditor(settingBridge.getEditorSetting())
+    } catch {
+      return DEFAULT_EDITOR_AUTO
+    }
+  }
+  return readDefaultEditorSetting()
+}
+
+function editorTabFor(value) {
+  return resolveEditorTab(value, getNavigator()) === DEFAULT_EDITOR_MONACO ? 'editor' : 'raw'
+}
+
+function persistEditorSetting(value) {
+  if (settingBridge && typeof settingBridge.setEditorSetting === 'function') {
+    try {
+      settingBridge.setEditorSetting(value)
+      return
+    } catch {
+      /* 레이아웃 저장소 연결이 없으면 localStorage에 직접 쓴다 */
+    }
+  }
+  writeDefaultEditorSetting(value)
+  dispatchDefaultEditorChange(value, 'modebar')
 }
 
 function findEditForm(doc) {
@@ -174,15 +207,13 @@ function setFullscreenState(inst, value) {
 }
 
 function chooseEditor(inst, choice) {
-  if (choice === 'auto') {
-    inst.editorMode = 'auto'
-    switchTab(inst, defaultEditorTab())
-  } else if (choice === 'editor' || choice === 'raw') {
-    inst.editorMode = choice
-    switchTab(inst, choice)
-  }
+  const value = normalizeDefaultEditor(choice)
+  const changed = value !== inst.editorMode
+  inst.editorMode = value
+  switchTab(inst, editorTabFor(value))
   closeMenus(inst)
   updateChecks(inst)
+  if (changed) persistEditorSetting(value)
 }
 
 function choosePreview(inst, choice) {
@@ -191,7 +222,7 @@ function choosePreview(inst, choice) {
     switchTab(inst, 'preview')
   } else if (choice === 'preview-toggle') {
     inst.previewMode = 'preview-toggle'
-    if (getActiveTab(inst) === 'preview') switchTab(inst, inst.lastEditorTab || defaultEditorTab())
+    if (getActiveTab(inst) === 'preview') switchTab(inst, inst.lastEditorTab || editorTabFor(inst.editorMode))
     else switchTab(inst, 'preview')
   }
   closeMenus(inst)
@@ -281,6 +312,7 @@ function teardown() {
     clearPendingFullscreen(inst)
     if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
       window.removeEventListener('thetree-monaco:fullscreen-change', inst.onFullscreenChange)
+      window.removeEventListener(DEFAULT_EDITOR_CHANGE_EVENT, inst.onEditorSettingChange)
     }
     if (inst.buttonObserver) inst.buttonObserver.disconnect()
     inst.bar.remove()
@@ -299,6 +331,7 @@ function createInstance(doc, form, parts) {
   if (!parent) return null
   parent.insertBefore(bar, form)
 
+  const editorMode = currentEditorSetting()
   const inst = {
     doc,
     form,
@@ -308,7 +341,7 @@ function createInstance(doc, form, parts) {
       editor: bar.querySelector('[data-dropdown="editor"]'),
       preview: bar.querySelector('[data-dropdown="preview"]')
     },
-    editorMode: 'auto',
+    editorMode,
     previewMode: 'preview-auto',
     lastEditorTab: (() => {
       const active = () => {
@@ -316,7 +349,7 @@ function createInstance(doc, form, parts) {
         if (parts.editor && parts.editor.classList.contains('active')) return 'editor'
         return null
       }
-      return active() || defaultEditorTab()
+      return active() || editorTabFor(editorMode)
     })(),
     openMenu: null,
     buttonObserver: null,
@@ -326,7 +359,8 @@ function createInstance(doc, form, parts) {
     onBarClick: null,
     onDocumentPointerDown: null,
     onDocumentKeydown: null,
-    onFullscreenChange: null
+    onFullscreenChange: null,
+    onEditorSettingChange: null
   }
 
   inst.onBarClick = event => handleBarClick(inst, event)
@@ -353,6 +387,19 @@ function createInstance(doc, form, parts) {
   }
   if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
     window.addEventListener('thetree-monaco:fullscreen-change', inst.onFullscreenChange)
+  }
+
+  inst.onEditorSettingChange = event => {
+    const detail = event && event.detail ? event.detail : null
+    if (!detail || typeof detail.value !== 'string') return
+    const value = normalizeDefaultEditor(detail.value)
+    if (value === inst.editorMode) return
+    inst.editorMode = value
+    updateChecks(inst)
+    switchTab(inst, editorTabFor(value))
+  }
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener(DEFAULT_EDITOR_CHANGE_EVENT, inst.onEditorSettingChange)
   }
 
   if (typeof MutationObserver !== 'undefined' && parts.ul) {
@@ -384,11 +431,15 @@ export function sync() {
   instance = createInstance(doc, form, parts)
 }
 
-export function initEditModeBar() {
+export function initEditModeBar(options = {}) {
   if (initialized) return
   const doc = getDocument()
   if (!doc || !doc.body || typeof MutationObserver === 'undefined') return
   initialized = true
+  settingBridge = {
+    getEditorSetting: options && typeof options.getEditorSetting === 'function' ? options.getEditorSetting : null,
+    setEditorSetting: options && typeof options.setEditorSetting === 'function' ? options.setEditorSetting : null
+  }
   observer = new MutationObserver(scheduleSync)
   observer.observe(doc.body, { childList: true, subtree: true })
   sync()
@@ -398,5 +449,6 @@ export function destroyEditModeBar() {
   if (observer) observer.disconnect()
   observer = null
   initialized = false
+  settingBridge = null
   teardown()
 }

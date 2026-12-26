@@ -10,10 +10,10 @@
             <option value="malgun-gothic">맑은 고딕</option>
             <option value="browser">브라우저 기본</option>
         </setting-item-select>
-        <setting-item-select label="기본 편집기" ckey="laurel.default_editor" default="auto">
-            <option value="auto">자동 (추천)</option>
+        <setting-item-select :key="'default-editor-' + defaultEditorValue" label="기본 편집기" ckey="laurel.default_editor" default="auto">
+            <option value="auto">자동</option>
             <option value="thetree-monaco">편집기</option>
-            <option value="raw">RAW 편집</option>
+            <option value="raw">Plain 편집기</option>
         </setting-item-select>
     </setting>
 </template>
@@ -27,6 +27,7 @@ import SettingItemInput from '~/components/settingItemInput';
 import SettingItemSelect from '~/components/settingItemSelect';
 
 import { isMobile } from '~/utils';
+import { DEFAULT_EDITOR_KEY, normalizeDefaultEditor } from '../js/editorSetting';
 
 export default {
     mixins: [Common],
@@ -39,6 +40,9 @@ export default {
     computed: {
         sidebar() {
             return isMobile ? "hide" : "right";
+        },
+        defaultEditorValue() {
+            return normalizeDefaultEditor(this.$store.state.localConfig?.[DEFAULT_EDITOR_KEY]);
         }
     }
 }

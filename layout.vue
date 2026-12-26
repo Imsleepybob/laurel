@@ -292,6 +292,26 @@ import ContentTool from './layouts/contentTool';
 import SettingModal from './components/settingModal';
 import License from './LICENSE?raw';
 import { initEditModeBar } from './js/editModeBar';
+import {
+    DEFAULT_EDITOR_KEY,
+    applyDefaultEditMode,
+    dispatchDefaultEditorChange,
+    installLocalConfigGuard,
+    isIPadDevice,
+    normalizeDefaultEditor,
+    parseStoredSettings,
+    readStoredSettings,
+    resolveDefaultEditMode
+} from './js/editorSetting';
+
+export {
+    applyDefaultEditMode,
+    installLocalConfigGuard,
+    isIPadDevice,
+    parseStoredSettings,
+    readStoredSettings,
+    resolveDefaultEditMode
+};
 
 const FONT_CONFIG = {
     auto: {
@@ -379,109 +399,6 @@ function showPreloadNotice() {
     };
     if (document.body) attach();
     else document.addEventListener('DOMContentLoaded', attach, { once: true });
-}
-
-const SETTINGS_STORAGE_KEY = 'thetree_settings';
-const EDIT_MODE_KEY = 'wiki.default_edit_mode';
-const DEFAULT_EDITOR_KEY = 'laurel.default_editor';
-const VALID_EDIT_MODES = ['thetree-monaco', 'raw', 'preview'];
-const VALID_DEFAULT_EDITORS = ['auto', 'thetree-monaco', 'raw'];
-const localConfigGuards = new WeakMap();
-
-export function isIPadDevice(nav) {
-    if (!nav) return false;
-    const platform = typeof nav.platform === 'string' ? nav.platform : '';
-    const maxTouchPoints = typeof nav.maxTouchPoints === 'number' ? nav.maxTouchPoints : 0;
-    const userAgent = typeof nav.userAgent === 'string' ? nav.userAgent : '';
-    return (platform === 'MacIntel' && maxTouchPoints > 1) || /iPad/.test(userAgent);
-}
-
-export function parseStoredSettings(raw) {
-    if (typeof raw !== 'string' || !raw) return {};
-    try {
-        const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
-        return parsed;
-    } catch {
-        return {};
-    }
-}
-
-export function readStoredSettings() {
-    if (typeof localStorage === 'undefined') return {};
-    try {
-        return parseStoredSettings(localStorage.getItem(SETTINGS_STORAGE_KEY));
-    } catch {
-        return {};
-    }
-}
-
-export function resolveDefaultEditMode(settings, isIPad) {
-    const source = settings && typeof settings === 'object' ? settings : {};
-    const storedMode = source[EDIT_MODE_KEY];
-    if (VALID_EDIT_MODES.includes(storedMode)) {
-        return { mode: storedMode, injected: false };
-    }
-    const editor = VALID_DEFAULT_EDITORS.includes(source[DEFAULT_EDITOR_KEY]) ? source[DEFAULT_EDITOR_KEY] : 'auto';
-    if (editor === 'raw' || editor === 'thetree-monaco') {
-        return { mode: editor, injected: true };
-    }
-    if (isIPad) {
-        return { mode: 'raw', injected: true };
-    }
-    return { mode: null, injected: false };
-}
-
-function getLocalConfigGuard(store) {
-    let guard = localConfigGuards.get(store);
-    if (!guard) {
-        guard = { injected: null, installed: false };
-        localConfigGuards.set(store, guard);
-    }
-    return guard;
-}
-
-// localConfigSetValue는 localConfig 전체를 localStorage에 다시 쓰므로,
-// 스킨이 주입한 wiki.default_edit_mode가 저장소로 새지 않게 이 store 인스턴스에서만 감싼다.
-export function installLocalConfigGuard(store) {
-    if (!store || typeof store !== 'object') return;
-    const guard = getLocalConfigGuard(store);
-    if (guard.installed) return;
-    guard.installed = true;
-
-    store.localConfigSetValue = function(key, value) {
-        if (key === EDIT_MODE_KEY) guard.injected = null;
-        store.localConfig[key] = value;
-        const data = { ...store.localConfig };
-        if (guard.injected !== null && data[EDIT_MODE_KEY] === guard.injected) delete data[EDIT_MODE_KEY];
-        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(data));
-    };
-
-    store.loadLocalConfig = function() {
-        const wasInitialized = store.localConfigInitialized;
-        store.localConfig = readStoredSettings();
-        store.localConfigInitialized = true;
-        if (wasInitialized) applyDefaultEditMode(store, isIPadDevice(typeof navigator !== 'undefined' ? navigator : null));
-    };
-}
-
-export function applyDefaultEditMode(store, isIPad) {
-    const guard = getLocalConfigGuard(store);
-    const localConfig = store.localConfig;
-    if (!localConfig || typeof localConfig !== 'object') return false;
-    const { mode, injected } = resolveDefaultEditMode(readStoredSettings(), isIPad);
-    if (!mode) {
-        if (guard.injected !== null && localConfig[EDIT_MODE_KEY] === guard.injected) delete localConfig[EDIT_MODE_KEY];
-        guard.injected = null;
-        return false;
-    }
-    let changed = false;
-    if (localConfig[EDIT_MODE_KEY] !== mode) {
-        localConfig[EDIT_MODE_KEY] = mode;
-        changed = true;
-    }
-    guard.injected = injected ? mode : null;
-    return changed;
 }
 
 if (typeof window !== 'undefined' && !window.__laurelPreloadErrorHandler) {
@@ -911,10 +828,12 @@ export default {
             if (!initialized || this.defaultEditorApplied) return;
             this.defaultEditorApplied = true;
             this.applyDefaultEditor();
+            this.notifyDefaultEditorChange();
         },
         defaultEditorSetting() {
             if (!this.defaultEditorApplied) return;
             this.applyDefaultEditor();
+            this.notifyDefaultEditorChange();
         }
     },
     beforeMount() {
@@ -926,7 +845,10 @@ export default {
     mounted() {
         this.loadWebFont();
         this.loadSidebarData();
-        initEditModeBar();
+        initEditModeBar({
+            getEditorSetting: () => normalizeDefaultEditor(this.$store.state.localConfig?.[DEFAULT_EDITOR_KEY]),
+            setEditorSetting: value => this.$store.commit('localConfigSetValue', { key: DEFAULT_EDITOR_KEY, value })
+        });
         this.checkToc();
         this.tocObserver = new MutationObserver(() => {
             this.checkToc();
@@ -944,6 +866,9 @@ export default {
     methods: {
         applyDefaultEditor() {
             return applyDefaultEditMode(this.$store.state, isIPadDevice(typeof navigator !== 'undefined' ? navigator : null));
+        },
+        notifyDefaultEditorChange() {
+            dispatchDefaultEditorChange(normalizeDefaultEditor(this.defaultEditorSetting), 'layout');
         },
         loadWebFont() {
             if (typeof document === 'undefined') return;
