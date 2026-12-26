@@ -1733,15 +1733,15 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 /* 편집 화면 상단 모드 행 (나무위키 편집기, 미리보기, 전체화면) */
-.laurel-content-main:has(> .laurel-modebar) form:has(> ul + div.tabs > div.preview) > ul {
+.laurel-content-main .laurel-modebar + form:has(> ul + div.tabs > div.preview) > ul {
     display: none;
 }
 
-.laurel-content-main:has(> .laurel-modebar) .thetree-monaco:not(.fullscreen) .toolbar .fullscreen-toggle {
+.laurel-content-main .laurel-modebar + form .thetree-monaco:not(.fullscreen) .toolbar .fullscreen-toggle {
     display: none !important;
 }
 
-.laurel-content-main:has(> .laurel-modebar) .thetree-monaco.fullscreen .toolbar .fullscreen-toggle {
+.laurel-content-main .laurel-modebar + form .thetree-monaco.fullscreen .toolbar .fullscreen-toggle {
     display: inline-flex !important;
 }
 

@@ -203,6 +203,47 @@ function requestFullscreenToggle() {
   window.dispatchEvent(new CustomEvent('thetree-monaco:fullscreen-request', { detail: { toggle: true } }))
 }
 
+function clearPendingFullscreen(inst) {
+  if (inst.fullscreenRaf && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
+    window.cancelAnimationFrame(inst.fullscreenRaf)
+  }
+  if (inst.fullscreenTimer) clearTimeout(inst.fullscreenTimer)
+  inst.fullscreenPending = false
+  inst.fullscreenRaf = 0
+  inst.fullscreenTimer = 0
+}
+
+function requestFullscreenAfterSwitch(inst) {
+  if (inst.fullscreenPending) return
+  inst.fullscreenPending = true
+  const fire = () => {
+    inst.fullscreenPending = false
+    inst.fullscreenRaf = 0
+    inst.fullscreenTimer = 0
+    requestFullscreenToggle()
+  }
+  if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+    inst.fullscreenRaf = window.requestAnimationFrame(() => {
+      inst.fullscreenRaf = window.requestAnimationFrame(fire)
+    })
+  } else {
+    inst.fullscreenTimer = setTimeout(fire, 0)
+  }
+}
+
+function requestFullscreen(inst) {
+  // 편집기(모나코) 탭은 v-if가 아니라 탭 컨테이너의 display로만 숨겨진다.
+  // 다른 탭에서 누르면 편집기 탭으로 전환한 뒤, DOM이 갱신되고 나서 전체화면을 요청한다.
+  if (getActiveTab(inst) === 'editor') {
+    clearPendingFullscreen(inst)
+    requestFullscreenToggle()
+    return
+  }
+  switchTab(inst, 'editor')
+  clearPendingFullscreen(inst)
+  requestFullscreenAfterSwitch(inst)
+}
+
 function handleBarClick(inst, event) {
   const target = event.target
   if (!target || typeof target.closest !== 'function' || !inst.bar.contains(target)) return
@@ -225,7 +266,7 @@ function handleBarClick(inst, event) {
     switchTab(inst, 'preview')
   } else if (action === 'fullscreen') {
     closeMenus(inst)
-    requestFullscreenToggle()
+    requestFullscreen(inst)
   }
 }
 
@@ -237,6 +278,7 @@ function teardown() {
     inst.bar.removeEventListener('click', inst.onBarClick)
     inst.doc.removeEventListener('pointerdown', inst.onDocumentPointerDown, true)
     inst.doc.removeEventListener('keydown', inst.onDocumentKeydown)
+    clearPendingFullscreen(inst)
     if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
       window.removeEventListener('thetree-monaco:fullscreen-change', inst.onFullscreenChange)
     }
@@ -278,6 +320,9 @@ function createInstance(doc, form, parts) {
     })(),
     openMenu: null,
     buttonObserver: null,
+    fullscreenPending: false,
+    fullscreenRaf: 0,
+    fullscreenTimer: 0,
     onBarClick: null,
     onDocumentPointerDown: null,
     onDocumentKeydown: null,
