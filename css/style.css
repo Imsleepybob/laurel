@@ -1840,7 +1840,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .laurel-modebar .laurel-modebar-preview {
-    padding-right: .25rem !important;
+    padding-right: .55rem !important;
     border-top-right-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
 }
