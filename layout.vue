@@ -291,6 +291,7 @@ import FeaturedCard from './layouts/featuredCard';
 import ContentTool from './layouts/contentTool';
 import SettingModal from './components/settingModal';
 import License from './LICENSE?raw';
+import { initEditModeBar } from './js/editModeBar';
 
 const FONT_CONFIG = {
     auto: {
@@ -925,6 +926,7 @@ export default {
     mounted() {
         this.loadWebFont();
         this.loadSidebarData();
+        initEditModeBar();
         this.checkToc();
         this.tocObserver = new MutationObserver(() => {
             this.checkToc();
