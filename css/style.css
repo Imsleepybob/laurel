@@ -1884,6 +1884,11 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     line-height: 1;
 }
 
+.laurel-modebar-caret {
+    font-size: .85rem;
+    transform: translateY(-2px);
+}
+
 .laurel-modebar-menu {
     position: absolute;
     top: 100%;
