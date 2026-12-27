@@ -359,8 +359,17 @@ button#come:hover {
     margin-top: 1rem;
     margin-bottom: 1rem;
     padding: 3.2px 8px;
-    display: inline-block;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
     width: 100%;
+}
+
+.category:not(.category-folded) {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: none;
 }
 
 #redirect {

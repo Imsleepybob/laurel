@@ -82,8 +82,17 @@ html, body {
     margin-top: 0 !important;
     margin-bottom: 0 !important;
     padding: 3.2px 8px !important;
-    display: inline-block !important;
+    display: -webkit-box !important;
+    overflow: hidden !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 1 !important;
     width: 100% !important;
+}
+
+.category:not(.category-folded) {
+    display: block !important;
+    overflow: visible !important;
+    -webkit-line-clamp: none !important;
 }
 
 .user_info_table {
