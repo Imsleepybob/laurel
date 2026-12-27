@@ -75,7 +75,8 @@ html, body {
 }
 
 .category {
-    border: 1px solid var(--sub-border-color) !important;
+    background-color: #fff !important;
+    border: 1px solid #dfe1e2 !important;
     border-radius: 4px !important;
     font-size: 0.9rem !important;
     line-height: 21.6px !important;
@@ -93,6 +94,11 @@ html, body {
     display: block !important;
     overflow: visible !important;
     -webkit-line-clamp: none !important;
+}
+
+.theseed-dark-mode .category {
+    background-color: #1c1d1f !important;
+    border-color: #5c5c5c !important;
 }
 
 .user_info_table {
