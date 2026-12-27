@@ -80,7 +80,7 @@ html, body {
     font-size: 0.9rem !important;
     line-height: 21.6px !important;
     margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    margin-bottom: 1em !important;
     padding: 3.2px 8px !important;
     display: -webkit-box !important;
     overflow: hidden !important;
