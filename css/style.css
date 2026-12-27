@@ -759,7 +759,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     display: flex !important;
     flex-direction: row !important;
     align-items: flex-start !important;
-    padding: 24px 24px 24px 24px !important;
+    padding: 24px 24px 0 24px !important;
     border: 1px solid var(--sub-border-color) !important;
     border-bottom: none !important;
     border-radius: 6px 6px 0 0 !important;
@@ -1761,7 +1761,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
         border-right: 0 !important;
         border-top: 0 !important;
         border-radius: 0 !important;
-        padding: 16px 16px 24px 16px !important;
+        padding: 16px 16px 0 16px !important;
     }
 
     .laurel .content-wrapper .laurel-content .laurel-content-header .content-tools {
@@ -1863,7 +1863,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     }
 
     .laurel .content-wrapper .laurel-content .laurel-content-header {
-        padding: 12px !important;
+        padding: 12px 12px 0 12px !important;
     }
 
     .laurel .content-wrapper .laurel-content .laurel-content-main {
