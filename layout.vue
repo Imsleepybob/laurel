@@ -152,8 +152,6 @@
                 </div>
 
                 <div class="laurel-content-header">
-                    <content-tool v-if="!missingView" @onClickEditBtn="showEditMessage" />
-
                     <div class="title">
                         <h1 id="main_title">
                             <nuxt-link v-if="pageDocument && !missingView" class="main_title_a" :to="doc_action_link(pageDocument, 'w')">
@@ -176,6 +174,8 @@
                         </h1>
                         <div v-if="pageDate && !missingView" class="last-edit">최근 수정 시각: {{ pageDate }}</div>
                     </div>
+
+                    <content-tool v-if="!missingView" @onClickEditBtn="showEditMessage" />
                 </div>
 
                 <div class="laurel-content-main wiki-article">
