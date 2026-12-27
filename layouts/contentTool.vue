@@ -66,19 +66,6 @@ export default {
         closeAllDropdowns() {
             document.body.click();
         },
-        async copyDocumentContent() {
-            const content = this.data?.content;
-            if (typeof content !== 'string') return;
-
-            try {
-                await navigator.clipboard.writeText(content);
-                if (typeof toast !== 'undefined') {
-                    toast('문서 내용을 복사했습니다');
-                }
-            } catch (e) {
-                console.error(e);
-            }
-        },
         async copyUserDocumentTarget() {
             const user = this.data?.user;
             const doc = this.data?.document;
@@ -244,11 +231,6 @@ export default {
                     key: 'move',
                     to: this.doc_action_link(this.data.document, 'move'),
                     html: '<span class="tool-icon fa-solid fa-arrow-right-arrow-left"></span>이동'
-                });
-                this.main.push({
-                    key: 'copy',
-                    onclick: this.copyDocumentContent,
-                    html: '<span class="tool-icon fa-solid fa-copy"></span>복사'
                 });
                 this.main.push({
                     key: 'delete',
