@@ -2131,7 +2131,8 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     border-color: #5c5c5c;
 }
 
-.laurel-content-main form:has(> ul + div.tabs > div.preview) > div.tabs:has(> div.active > .thetree-monaco) {
+.laurel-content-main form:has(> ul + div.tabs > div.preview) > div.tabs:has(> div.active > .thetree-monaco),
+.laurel-content-main form:has(> ul + div.tabs > div.preview) > div.tabs:has(> div.active > textarea[name="text"]) {
     border: 0;
     border-radius: 0;
 }
@@ -2359,7 +2360,9 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     background-color: #e6e6e6 !important;
 }
 
-.laurel-modebar .laurel-modebar-button[aria-expanded="true"] {
+.laurel-modebar .laurel-modebar-button[aria-expanded="true"],
+.laurel-modebar .laurel-modebar-preview[aria-pressed="true"],
+.laurel-modebar .laurel-modebar-arrow.is-active {
     background-color: #dfe1e2 !important;
 }
 
@@ -2368,7 +2371,9 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     background-color: #5c5c5c !important;
 }
 
-.theseed-dark-mode .laurel-modebar .laurel-modebar-button[aria-expanded="true"] {
+.theseed-dark-mode .laurel-modebar .laurel-modebar-button[aria-expanded="true"],
+.theseed-dark-mode .laurel-modebar .laurel-modebar-preview[aria-pressed="true"],
+.theseed-dark-mode .laurel-modebar .laurel-modebar-arrow.is-active {
     background-color: #454545 !important;
 }
 
@@ -2461,22 +2466,180 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     visibility: visible;
 }
 
-.laurel-modebar .laurel-modebar-item:disabled {
-    color: rgba(33, 37, 41, .45);
-    cursor: default;
+/* Plain 편집기 (55.css AY9BJL6B, +zf1syVF, kBDxw0-H, _2QYUkGsP 기준) */
+.laurel-content-main form:has(> ul + div.tabs > div.preview) > div.tabs > div > textarea[name="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    height: 36.875rem !important;
+    margin: 0 !important;
+    padding: .3rem .75rem !important;
+    border: 1px solid #dfe1e2 !important;
+    border-radius: .25rem !important;
+    background-color: #fff !important;
+    color: #212529 !important;
+    font-family: inherit;
+    font-size: .9rem !important;
+    line-height: 1.5 !important;
+    resize: none !important;
+    overflow: auto !important;
+    -webkit-appearance: none;
+    appearance: none;
+    scrollbar-width: thin;
 }
 
-.theseed-dark-mode .laurel-modebar .laurel-modebar-item:disabled {
-    color: #8a8f96;
+.laurel-content-main form:has(> ul + div.tabs > div.preview) > div.tabs > div > textarea[name="text"]:focus {
+    background-color: #fff !important;
+    border-color: #dfe1e2 !important;
+    box-shadow: none !important;
 }
 
-.laurel-modebar-badge {
-    margin-left: auto;
-    padding-left: .75rem;
-    font-size: .75rem;
-    color: rgba(33, 37, 41, .45);
+.theseed-dark-mode .laurel-content-main form:has(> ul + div.tabs > div.preview) > div.tabs > div > textarea[name="text"] {
+    border-color: #5c5c5c !important;
+    background-color: #1c1d1f !important;
+    color: #e0e0e0 !important;
 }
 
-.theseed-dark-mode .laurel-modebar-badge {
-    color: #8a8f96;
+.theseed-dark-mode .laurel-content-main form:has(> ul + div.tabs > div.preview) > div.tabs > div > textarea[name="text"]:focus {
+    border-color: #5c5c5c !important;
+    background-color: #1c1d1f !important;
+}
+
+.laurel-content-main form:has(> ul + div.tabs > div.preview) .log-block input {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: .3rem .75rem;
+    border: 1px solid #dfe1e2 !important;
+    border-radius: .25rem !important;
+    background-color: #fff !important;
+    color: #212529 !important;
+    font-family: inherit;
+    font-size: .9rem !important;
+    line-height: 1.5 !important;
+}
+
+.laurel-content-main form:has(> ul + div.tabs > div.preview) .log-block input:focus-visible {
+    box-shadow: 0 0 0 .2rem #e3e3e3;
+}
+
+.theseed-dark-mode .laurel-content-main form:has(> ul + div.tabs > div.preview) .log-block input {
+    border-color: #5c5c5c !important;
+    background-color: #1c1d1f !important;
+    color: #e0e0e0 !important;
+}
+
+.theseed-dark-mode .laurel-content-main form:has(> ul + div.tabs > div.preview) .log-block input:focus-visible {
+    box-shadow: 0 0 0 .2rem #454545;
+}
+
+.laurel-content-main form:has(> ul + div.tabs > div.preview) input[type="checkbox"][name="agree"] {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: 1.2rem;
+    height: 1.2rem;
+    min-width: 1.2rem;
+    min-height: 1.2rem;
+    margin: 0 .5rem 0 0;
+    padding: 0;
+    border: 1px solid #dfe1e2;
+    border-radius: 4px;
+    background-color: #fff;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: 65%;
+    transition: background-color .1s ease-in-out, border-color .1s ease-in-out;
+}
+
+.laurel-content-main form:has(> ul + div.tabs > div.preview) input[type="checkbox"][name="agree"]:focus-visible {
+    box-shadow: 0 0 0 .2rem #e3e3e3;
+}
+
+.laurel-content-main form:has(> ul + div.tabs > div.preview) input[type="checkbox"][name="agree"]:checked {
+    background-color: #bcbcbc;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath fill='%23fff' d='M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7l233.4-233.3c12.5-12.5 32.8-12.5 45.3 0z'/%3E%3C/svg%3E");
+}
+
+.theseed-dark-mode .laurel-content-main form:has(> ul + div.tabs > div.preview) input[type="checkbox"][name="agree"] {
+    border-color: #5c5c5c;
+    background-color: #1c1d1f;
+}
+
+.theseed-dark-mode .laurel-content-main form:has(> ul + div.tabs > div.preview) input[type="checkbox"][name="agree"]:checked {
+    background-color: #2e3033;
+}
+
+.theseed-dark-mode .laurel-content-main form:has(> ul + div.tabs > div.preview) input[type="checkbox"][name="agree"]:focus-visible {
+    box-shadow: 0 0 0 .2rem #454545;
+}
+
+.laurel-content-main form:has(> ul + div.tabs > div.preview) > button.submit {
+    box-sizing: border-box;
+    float: right;
+    width: auto;
+    min-width: 6rem;
+    margin: 0 0 2rem;
+    padding: .3rem .75rem !important;
+    border: 1px solid #2378c3 !important;
+    border-radius: .25rem !important;
+    background-color: #2378c3 !important;
+    color: #fff !important;
+    font-family: inherit;
+    font-size: .9rem;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.laurel-content-main form:has(> ul + div.tabs > div.preview) > button.submit:focus {
+    background-color: #2378c3 !important;
+}
+
+.theseed-dark-mode .laurel-content-main form:has(> ul + div.tabs > div.preview) > button.submit {
+    border-color: #1f303e !important;
+    background-color: #0b4778 !important;
+}
+
+.theseed-dark-mode .laurel-content-main form:has(> ul + div.tabs > div.preview) > button.submit:focus {
+    background-color: #0b4778 !important;
+}
+
+/* Plain 편집기 분할 보기 (편집 영역과 미리보기를 나란히 표시) */
+.laurel-content-main form.laurel-plain-split:has(> ul + div.tabs > div.preview) > div.tabs {
+    display: flex;
+    align-items: stretch;
+    gap: .75rem;
+    border: 0;
+    border-radius: 0;
+}
+
+.laurel-content-main form.laurel-plain-split:has(> ul + div.tabs > div.preview) > div.tabs > div:has(> textarea[name="text"]) {
+    display: flex !important;
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.laurel-content-main form.laurel-plain-split:has(> ul + div.tabs > div.preview) > div.tabs > div.preview {
+    display: block !important;
+    flex: 1 1 0;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 36.875rem;
+    overflow: auto;
+    padding: 10px;
+    border: 1px solid #dfe1e2;
+    border-radius: .25rem;
+}
+
+.theseed-dark-mode .laurel-content-main form.laurel-plain-split:has(> ul + div.tabs > div.preview) > div.tabs > div.preview {
+    border-color: #5c5c5c;
+}
+
+@media (max-width: 1023.98px) {
+    .laurel-content-main form.laurel-plain-split:has(> ul + div.tabs > div.preview) > div.tabs {
+        flex-direction: column;
+    }
 }

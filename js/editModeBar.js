@@ -16,7 +16,7 @@ const BAR_HTML = `
   <div class="laurel-modebar-dropdown" data-dropdown="editor">
     <button type="button" class="laurel-modebar-button" data-action="editor-menu" aria-haspopup="menu" aria-expanded="false" title="편집기">
       <i class="fa-solid fa-file-pen laurel-modebar-icon" aria-hidden="true"></i>
-      <span>편집기</span>
+      <span class="laurel-modebar-label">편집기</span>
       <i class="fa-solid fa-sort-down laurel-modebar-caret" aria-hidden="true"></i>
     </button>
     <div class="laurel-modebar-menu" role="menu" aria-label="편집기" hidden>
@@ -34,7 +34,7 @@ const BAR_HTML = `
 </div>
 <div class="laurel-modebar-group">
   <div class="laurel-modebar-split">
-    <button type="button" class="laurel-modebar-button laurel-modebar-preview" data-action="preview">
+    <button type="button" class="laurel-modebar-button laurel-modebar-preview" data-action="preview" aria-pressed="false">
       <i class="fa-solid fa-eye laurel-modebar-icon" aria-hidden="true"></i>
       <span>미리보기</span>
     </button>
@@ -46,8 +46,8 @@ const BAR_HTML = `
         <button type="button" class="laurel-modebar-item" role="menuitemradio" aria-checked="true" data-choice="preview-auto">
           <i class="fa-solid fa-check laurel-modebar-check" aria-hidden="true"></i><span>(자동)</span>
         </button>
-        <button type="button" class="laurel-modebar-item" role="menuitemradio" aria-checked="false" data-choice="preview-split" disabled aria-disabled="true" title="추후 지원 예정">
-          <i class="fa-solid fa-check laurel-modebar-check" aria-hidden="true"></i><span>분할 보기</span><span class="laurel-modebar-badge">준비 중</span>
+        <button type="button" class="laurel-modebar-item" role="menuitemradio" aria-checked="false" data-choice="preview-split">
+          <i class="fa-solid fa-check laurel-modebar-check" aria-hidden="true"></i><span>분할 보기</span>
         </button>
         <button type="button" class="laurel-modebar-item" role="menuitemradio" aria-checked="false" data-choice="preview-toggle">
           <i class="fa-solid fa-check laurel-modebar-check" aria-hidden="true"></i><span>전환 보기</span>
@@ -179,6 +179,42 @@ function toggleMenu(inst, name) {
   setOpenMenu(inst, inst.openMenu === name ? null : name)
 }
 
+function activeEditorTab(inst) {
+  const active = getActiveTab(inst)
+  if (active === 'editor' || active === 'raw') return active
+  return inst.lastEditorTab || editorTabFor(inst.editorMode)
+}
+
+function setSplitState(inst, value) {
+  const next = Boolean(value)
+  if (inst.splitActive === next) return
+  inst.splitActive = next
+  if (inst.form) inst.form.classList.toggle('laurel-plain-split', next)
+}
+
+function refreshPlainPreview(inst) {
+  const parts = inst.parts
+  if (!parts || !parts.raw || !parts.preview) return
+  if (getActiveTab(inst) !== 'preview') {
+    parts.preview.click()
+    return
+  }
+  // 엔진은 activeTab이 실제로 바뀔 때만 미리보기를 다시 불러오므로 다음 틱에 다시 연다.
+  parts.raw.click()
+  const reopen = () => {
+    if (instance !== inst || !inst.splitActive || !inst.parts || !inst.parts.preview) return
+    inst.parts.preview.click()
+  }
+  if (typeof setTimeout === 'function') setTimeout(reopen, 0)
+  else Promise.resolve().then(reopen)
+}
+
+function enableSplit(inst) {
+  setSplitState(inst, true)
+  if (getActiveTab(inst) === 'preview') refreshPlainPreview(inst)
+  else switchTab(inst, 'preview')
+}
+
 function updateChecks(inst) {
   const editorMenu = inst.menus.editor ? inst.menus.editor.querySelector('.laurel-modebar-menu') : null
   if (editorMenu) {
@@ -192,6 +228,21 @@ function updateChecks(inst) {
       item.setAttribute('aria-checked', item.getAttribute('data-choice') === inst.previewMode ? 'true' : 'false')
     }
   }
+  const editorTab = activeEditorTab(inst)
+  const editorLabel = editorTab === 'raw' ? 'Plain 편집기' : '편집기'
+  if (inst.editorLabel && inst.editorLabel.textContent !== editorLabel) inst.editorLabel.textContent = editorLabel
+  if (inst.editorButton) {
+    if (inst.editorButton.getAttribute('title') !== editorLabel) inst.editorButton.setAttribute('title', editorLabel)
+    if (inst.editorButton.getAttribute('aria-label') !== editorLabel) inst.editorButton.setAttribute('aria-label', editorLabel)
+  }
+  const activeTab = getActiveTab(inst)
+  const previewActive = Boolean(inst.splitActive) || activeTab === 'preview'
+  if (inst.previewButton) {
+    const pressed = previewActive ? 'true' : 'false'
+    if (inst.previewButton.getAttribute('aria-pressed') !== pressed) inst.previewButton.setAttribute('aria-pressed', pressed)
+    inst.previewButton.classList.toggle('is-active', previewActive)
+  }
+  if (inst.previewArrow) inst.previewArrow.classList.toggle('is-active', previewActive)
 }
 
 function setFullscreenState(inst, value) {
@@ -209,6 +260,7 @@ function setFullscreenState(inst, value) {
 function chooseEditor(inst, choice) {
   const value = normalizeDefaultEditor(choice)
   const changed = value !== inst.editorMode
+  if (inst.splitActive) setSplitState(inst, false)
   inst.editorMode = value
   switchTab(inst, editorTabFor(value))
   closeMenus(inst)
@@ -217,15 +269,40 @@ function chooseEditor(inst, choice) {
 }
 
 function choosePreview(inst, choice) {
+  if (choice === 'preview-split') {
+    inst.previewMode = 'preview-split'
+    closeMenus(inst)
+    enableSplit(inst)
+    updateChecks(inst)
+    return
+  }
   if (choice === 'preview-auto') {
     inst.previewMode = 'preview-auto'
+    if (inst.splitActive) setSplitState(inst, false)
     switchTab(inst, 'preview')
   } else if (choice === 'preview-toggle') {
     inst.previewMode = 'preview-toggle'
+    if (inst.splitActive) setSplitState(inst, false)
     if (getActiveTab(inst) === 'preview') switchTab(inst, inst.lastEditorTab || editorTabFor(inst.editorMode))
     else switchTab(inst, 'preview')
   }
   closeMenus(inst)
+  updateChecks(inst)
+}
+
+function togglePreview(inst) {
+  if (inst.previewMode === 'preview-split') {
+    if (inst.splitActive) {
+      setSplitState(inst, false)
+      if (getActiveTab(inst) === 'preview') switchTab(inst, inst.lastEditorTab || editorTabFor(inst.editorMode))
+    } else {
+      enableSplit(inst)
+    }
+  } else if (getActiveTab(inst) === 'preview') {
+    switchTab(inst, inst.lastEditorTab || editorTabFor(inst.editorMode))
+  } else {
+    switchTab(inst, 'preview')
+  }
   updateChecks(inst)
 }
 
@@ -270,6 +347,7 @@ function requestFullscreen(inst) {
     requestFullscreenToggle()
     return
   }
+  if (inst.splitActive) setSplitState(inst, false)
   switchTab(inst, 'editor')
   clearPendingFullscreen(inst)
   requestFullscreenAfterSwitch(inst)
@@ -294,7 +372,7 @@ function handleBarClick(inst, event) {
   else if (action === 'preview-menu') toggleMenu(inst, 'preview')
   else if (action === 'preview') {
     closeMenus(inst)
-    switchTab(inst, 'preview')
+    togglePreview(inst)
   } else if (action === 'fullscreen') {
     closeMenus(inst)
     requestFullscreen(inst)
@@ -306,6 +384,7 @@ function teardown() {
   const inst = instance
   instance = null
   try {
+    if (inst.form) inst.form.classList.remove('laurel-plain-split')
     inst.bar.removeEventListener('click', inst.onBarClick)
     inst.doc.removeEventListener('pointerdown', inst.onDocumentPointerDown, true)
     inst.doc.removeEventListener('keydown', inst.onDocumentKeydown)
@@ -332,6 +411,7 @@ function createInstance(doc, form, parts) {
   parent.insertBefore(bar, form)
 
   const editorMode = currentEditorSetting()
+  const editorButton = bar.querySelector('[data-action="editor-menu"]')
   const inst = {
     doc,
     form,
@@ -341,8 +421,13 @@ function createInstance(doc, form, parts) {
       editor: bar.querySelector('[data-dropdown="editor"]'),
       preview: bar.querySelector('[data-dropdown="preview"]')
     },
+    editorButton,
+    editorLabel: editorButton ? editorButton.querySelector('.laurel-modebar-label') : null,
+    previewButton: bar.querySelector('[data-action="preview"]'),
+    previewArrow: bar.querySelector('[data-action="preview-menu"]'),
     editorMode,
     previewMode: 'preview-auto',
+    splitActive: false,
     lastEditorTab: (() => {
       const active = () => {
         if (parts.raw && parts.raw.classList.contains('active')) return 'raw'
