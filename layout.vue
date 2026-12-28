@@ -33,6 +33,7 @@
                             </template>
                             <div class="dropdown-menu nav-dropdown-menu" role="menu">
                                 <a href="/b/" class="dropdown-item"><i class="fa-solid fa-list"></i> 게시판</a>
+                                <div class="dropdown-divider"></div>
                                 <nuxt-link to="/Upload" class="dropdown-item"><i class="fa-solid fa-upload"></i> 파일 올리기</nuxt-link>
                                 <div class="dropdown-divider"></div>
                                 <nuxt-link to="/NeededPages" class="dropdown-item"><i class="fa-solid fa-file-circle-exclamation"></i> 작성이 필요한 문서</nuxt-link>
