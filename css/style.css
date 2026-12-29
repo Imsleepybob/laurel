@@ -580,6 +580,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .laurel .nav-wrapper .navbar form#searchform {
+    position: relative !important;
     float: none !important;
     margin: 0 0 0 auto !important;
     display: inline-flex !important;
@@ -588,6 +589,56 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     height: 40px !important;
     min-width: 0 !important;
     order: 3;
+}
+
+.laurel .nav-wrapper .navbar form#searchform .laurel-autocomplete {
+    position: absolute !important;
+    top: calc(100% + 4px) !important;
+    right: 0 !important;
+    width: 272px !important;
+    max-height: 320px !important;
+    margin: 0 !important;
+    padding: 0.25rem 0 !important;
+    overflow-y: auto !important;
+    list-style: none !important;
+    background-color: var(--bg-color-0) !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 6px !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.165), 0 4px 6px -4px rgba(0, 0, 0, 0.165) !important;
+    font-size: 15px !important;
+    z-index: 1002 !important;
+}
+
+.theseed-dark-mode .laurel .nav-wrapper .navbar form#searchform .laurel-autocomplete {
+    border-color: #444 !important;
+}
+
+.laurel .nav-wrapper .navbar form#searchform .laurel-autocomplete-item {
+    padding: 0.375rem 0.75rem !important;
+    color: var(--text-color) !important;
+    line-height: 22.5px !important;
+    word-break: break-all !important;
+    cursor: pointer !important;
+}
+
+.laurel .nav-wrapper .navbar form#searchform .laurel-autocomplete-item:hover,
+.laurel .nav-wrapper .navbar form#searchform .laurel-autocomplete-item--active {
+    background-color: #f2f2f2 !important;
+}
+
+.theseed-dark-mode .laurel .nav-wrapper .navbar form#searchform .laurel-autocomplete-item:hover,
+.theseed-dark-mode .laurel .nav-wrapper .navbar form#searchform .laurel-autocomplete-item--active {
+    background-color: #262626 !important;
+}
+
+@media (max-width: 1023.98px) {
+    .laurel .nav-wrapper .navbar form#searchform .laurel-autocomplete {
+        top: 100% !important;
+        left: 36px !important;
+        right: 0 !important;
+        width: auto !important;
+        border-radius: 0 0 6px 6px !important;
+    }
 }
 
 .laurel .nav-wrapper .navbar #navbar-random {
@@ -617,6 +668,10 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     background-color: var(--bg-color-0) !important;
     border-radius: 4px !important;
     overflow: hidden !important;
+}
+
+.laurel .nav-wrapper .navbar form#searchform .laurel-autocomplete {
+    box-sizing: border-box !important;
 }
 
 .laurel .nav-wrapper .navbar form#searchform .input-group > #searchInput {

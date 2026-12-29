@@ -11,23 +11,39 @@
                 class="form-control"
                 id="searchInput"
                 autocomplete="off"
-                v-model="searchText"
-                @keydown.enter.prevent="onClickMove"
-                @keydown.esc.prevent="searchText = ''"
+                v-model="searchTextModel"
+                @focus="focus"
+                @blur="blur"
+                @input="searchText = $event.target.value; inputChange()"
+                @keydown.enter.prevent="keyEnter"
+                @keydown.tab="keyEnter"
+                @keydown.esc.prevent="onEsc"
+                @keydown.up="keyUp"
+                @keydown.down="keyDown"
             >
             <span class="input-group-btn">
                 <button type="submit" name="fulltext" value="search" id="searchSearchButton" class="btn btn-secondary"><span class="fa-solid fa-magnifying-glass"></span></button>
                 <button type="button" name="fulltext" value="view" id="searchGoButton" class="btn btn-secondary" @click.prevent="onClickMove"><span class="fa-solid fa-arrow-right"></span></button>
             </span>
         </div>
+        <ul v-if="show" class="laurel-autocomplete">
+            <li
+                v-for="(item, i) in internalItems"
+                :key="i"
+                class="laurel-autocomplete-item"
+                :class="{ 'laurel-autocomplete-item--active': i === cursor }"
+                @mouseover="cursor = i"
+                @click="onClickItem(item)"
+            >{{ item }}</li>
+        </ul>
     </form>
 </template>
 
 <script>
-import Common from '~/mixins/common';
+import AutocompleteMixin from '~/mixins/autocomplete';
 
 export default {
-    mixins: [Common],
+    mixins: [AutocompleteMixin],
     data() {
         return {
             searchText: ''
@@ -41,6 +57,10 @@ export default {
         onClickMove() {
             if (!this.searchText) return;
             this.$router.push(`/Go?q=${encodeURIComponent(this.searchText)}`);
+        },
+        onEsc() {
+            this.reset();
+            this.showList = false;
         },
         goRandomPage() {
             this.$router.push('/random');
