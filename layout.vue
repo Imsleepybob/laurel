@@ -194,7 +194,6 @@
                         <h2>Laurel Skin License</h2>
                         <pre>{{ License }}</pre>
                     </div>
-                    <div v-if="!missingView && pageCopyrightText" class="wiki-copyright" v-html="pageCopyrightText"></div>
                 </div>
             </div>
 
@@ -227,6 +226,7 @@
         <div class="laurel-footer" id="bottom">
             <p class="footer-p" v-html="footerTailHtml"></p>
             <p class="footer-p" v-html="footerText"></p>
+            <div v-if="!missingView && pageCopyrightText" class="wiki-copyright" v-html="pageCopyrightText"></div>
             <div class="footer-p" id="powered">
                 Engine: <a href="https://github.com/wjdgustn/thetree" target="_blank" rel="noopener noreferrer">the tree</a> | Skin: <a href="https://github.com/Imsleepybob/laurel" target="_blank" rel="noopener noreferrer">laurel</a>
             </div>

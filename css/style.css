@@ -812,14 +812,25 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     box-shadow: none !important;
 }
 
-.laurel .wiki-copyright {
-    margin: 24px -24px -24px -24px !important;
-    padding: 24px 24px 16px 24px !important;
-    border-top: 1px solid var(--sub-border-color) !important;
-    text-align: right !important;
-    font-size: 14.4px !important;
-    line-height: 21.6px !important;
+.laurel .laurel-footer .wiki-copyright {
+    max-width: 1400px !important;
+    margin: 0 auto 2px auto !important;
+    padding: 0 16px !important;
+    border-top: 0 !important;
+    text-align: left !important;
+    font-size: 13.6px !important;
+    line-height: 20.4px !important;
     color: var(--text-color-2) !important;
+    box-sizing: border-box !important;
+    word-break: keep-all !important;
+}
+
+.laurel .laurel-footer .wiki-copyright p {
+    margin: 0 0 2px auto !important;
+}
+
+.laurel .laurel-footer .wiki-copyright p:last-child {
+    margin-bottom: 0 !important;
 }
 
 .laurel .content-wrapper .laurel-content .laurel-content-header .content-tools {
@@ -1789,11 +1800,6 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
         padding: 12px 16px 16px 16px !important;
     }
 
-    .laurel .wiki-copyright {
-        margin: 24px -16px -16px -16px !important;
-        padding: 24px 16px 12px 16px !important;
-    }
-
     .laurel .content-wrapper .laurel-sidebar {
         flex: none !important;
         width: 100% !important;
@@ -1832,6 +1838,11 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 
     .laurel .laurel-footer .footer-p {
         padding: 0 !important;
+    }
+
+    .laurel .laurel-footer .wiki-copyright {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
     }
 }
 
@@ -1890,11 +1901,6 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 
     .laurel .content-wrapper .laurel-sidebar .sidebar-ad {
         display: none !important;
-    }
-
-    .laurel .wiki-copyright {
-        margin: 24px -12px -12px -12px !important;
-        padding: 24px 12px 12px 12px !important;
     }
 }
 
@@ -1973,7 +1979,8 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     .laurel .nav-wrapper .navbar,
     .laurel-top-notice-bg,
     .laurel .content-wrapper,
-    .laurel .laurel-footer .footer-p {
+    .laurel .laurel-footer .footer-p,
+    .laurel .laurel-footer .wiki-copyright {
         max-width: 1280px !important;
     }
 }
