@@ -2682,6 +2682,6 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 
 @media screen and (min-width: 1024px) and (max-width: 1399.98px) {
     .laurel .laurel-content-main .list-table:has(> .table-row.table-heading > .table-item:nth-child(4)) > .table-row {
-        grid-template-columns: minmax(0, 1fr) 10rem 6.5rem 7rem;
+        grid-template-columns: minmax(0, 1fr) 10rem 9rem 12rem;
     }
 }
