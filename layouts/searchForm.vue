@@ -54,8 +54,13 @@ export default {
         };
     },
     beforeUnmount() {
-        if (this.timeout) clearTimeout(this.timeout);
-        if (this.controller) this.controller.abort();
+        this.clearSearch();
+    },
+    watch: {
+        $route(to, from) {
+            if (to.fullPath.split('#')[0] === from.fullPath.split('#')[0]) return;
+            this.clearSearch();
+        }
     },
     methods: {
         onInput(event) {
@@ -79,13 +84,21 @@ export default {
             this.$router.push(`/Go?q=${encodeURIComponent(this.searchText)}`);
         },
         onEsc() {
+            this.clearSearch();
+        },
+        clearSearch() {
             if (this.timeout) {
                 clearTimeout(this.timeout);
                 this.timeout = null;
             }
-            if (this.controller) this.controller.abort();
+            if (this.controller) {
+                this.controller.abort();
+                this.controller = null;
+            }
             this.reset();
+            this.internalItems = [];
             this.showList = false;
+            this.composing = false;
         },
         async updateItems() {
             if (!this.searchText) return;
