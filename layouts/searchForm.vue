@@ -14,7 +14,9 @@
                 v-model="searchTextModel"
                 @focus="focus"
                 @blur="blur"
-                @input="searchText = $event.target.value; inputChange()"
+                @input="onInput"
+                @compositionstart="onCompositionStart"
+                @compositionend="onCompositionEnd"
                 @keydown.enter.prevent="keyEnter"
                 @keydown.tab="keyEnter"
                 @keydown.esc.prevent="onEsc"
@@ -46,10 +48,28 @@ export default {
     mixins: [AutocompleteMixin],
     data() {
         return {
-            searchText: ''
+            searchText: '',
+            wait: 300,
+            composing: false
         };
     },
+    beforeUnmount() {
+        if (this.timeout) clearTimeout(this.timeout);
+        if (this.controller) this.controller.abort();
+    },
     methods: {
+        onInput(event) {
+            this.searchText = event.target.value;
+            if (!this.composing) this.inputChange();
+        },
+        onCompositionStart() {
+            this.composing = true;
+        },
+        onCompositionEnd(event) {
+            this.composing = false;
+            this.searchText = event.target.value;
+            this.inputChange();
+        },
         onClickSearch() {
             if (!this.searchText) return;
             this.$router.push(`/Search?q=${encodeURIComponent(this.searchText)}`);
@@ -59,10 +79,16 @@ export default {
             this.$router.push(`/Go?q=${encodeURIComponent(this.searchText)}`);
         },
         onEsc() {
+            if (this.timeout) {
+                clearTimeout(this.timeout);
+                this.timeout = null;
+            }
+            if (this.controller) this.controller.abort();
             this.reset();
             this.showList = false;
         },
         async updateItems() {
+            if (!this.searchText) return;
             if (this.controller) this.controller.abort();
             const controller = new AbortController();
             this.controller = controller;

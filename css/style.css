@@ -596,7 +596,8 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     top: calc(100% + 4px) !important;
     right: 0 !important;
     width: 272px !important;
-    max-height: 320px !important;
+    max-height: calc(100vh - 100px) !important;
+    max-height: calc(100dvh - 100px) !important;
     margin: 0 !important;
     padding: 0.25rem 0 !important;
     overflow-y: auto !important;
@@ -615,8 +616,16 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .laurel .nav-wrapper .navbar form#searchform .v-autocomplete-list-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
     padding: 0.375rem 0.75rem !important;
+    margin: 0.125rem 0.25rem !important;
+    width: calc(100% - 0.5rem) !important;
+    box-sizing: border-box !important;
+    border-radius: 4px !important;
     color: var(--text-color) !important;
+    font-size: 15px !important;
     line-height: 22.5px !important;
     word-break: break-all !important;
     cursor: pointer !important;
