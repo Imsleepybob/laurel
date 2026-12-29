@@ -30,13 +30,15 @@
     --light-text-color: var(--text-color);
     --dark-text-color: var(--text-color);
     --laurel-brand-color: #FF8309;
+    --laurel-focus-color: #ffb66e;
     --laurel-focus-outline-color: var(--laurel-brand-color);
-    --laurel-form-focus-border-color: var(--laurel-brand-color);
+    --laurel-form-focus-border-color: var(--laurel-focus-color);
 }
 
 .theseed-dark-mode {
     color-scheme: dark;
     --laurel-brand-color: #2d2f34;
+    --laurel-focus-color: #5c5c5c;
     --laurel-focus-outline-color: #5c5c5c;
     --laurel-form-focus-border-color: #888;
 }
@@ -69,6 +71,17 @@
 .vfm textarea:focus-visible:not(.inputarea) {
     outline: none !important;
     box-shadow: 0 0 0 0.2rem var(--laurel-focus-outline-color) !important;
+    transition: box-shadow 0.1s linear;
+}
+
+.laurel select:focus-visible,
+.laurel input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+.laurel textarea:focus-visible:not(.inputarea),
+.vfm select:focus-visible,
+.vfm input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+.vfm textarea:focus-visible:not(.inputarea) {
+    outline: none !important;
+    box-shadow: 0 0 0 0.2rem var(--laurel-focus-color) !important;
     transition: box-shadow 0.1s linear;
 }
 
