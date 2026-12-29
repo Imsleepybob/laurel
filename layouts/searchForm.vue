@@ -62,6 +62,22 @@ export default {
             this.reset();
             this.showList = false;
         },
+        async updateItems() {
+            if (this.controller) this.controller.abort();
+            const controller = new AbortController();
+            this.controller = controller;
+            try {
+                const result = await this.internalRequest(`/Complete?q=${encodeURIComponent(this.searchText)}`, {
+                    signal: controller.signal,
+                    noProgress: true
+                });
+                if (this.controller !== controller) return;
+                this.items = Object.values(result);
+            } catch (e) {
+            } finally {
+                if (this.controller === controller) this.controller = null;
+            }
+        },
         goRandomPage() {
             this.$router.push('/random');
         }
