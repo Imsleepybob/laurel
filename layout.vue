@@ -768,7 +768,7 @@ export default {
             const darkVars = {
                 '--laurel-font': fontFamily,
                 '--main-color': this.darkBrandColor,
-                '--laurel-brand-color': this.brandColor,
+                '--laurel-brand-color': this.darkBrandColor,
                 '--nav-bg-color': this.darkBrandColor,
                 '--menu-button-color': '#777',
                 '--sub-color': this.darkSubColor,
@@ -812,6 +812,12 @@ export default {
     },
     watch: {
         brandColor() {
+            this.syncRootBrandColor();
+        },
+        darkBrandColor() {
+            this.syncRootBrandColor();
+        },
+        isDarkMode() {
             this.syncRootBrandColor();
         },
         $route() {
@@ -878,7 +884,7 @@ export default {
     methods: {
         syncRootBrandColor() {
             if (typeof document === 'undefined') return;
-            document.documentElement.style.setProperty('--laurel-brand-color', this.brandColor);
+            document.documentElement.style.setProperty('--laurel-brand-color', this.isDarkMode ? this.darkBrandColor : this.brandColor);
         },
         applyDefaultEditor() {
             return applyDefaultEditMode(this.$store.state, isIPadDevice(typeof navigator !== 'undefined' ? navigator : null));

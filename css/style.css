@@ -2525,7 +2525,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .theseed-dark-mode .laurel-content-main form:has(> ul + div.tabs > div.preview) > div.tabs > div > textarea[name="text"]:focus {
-    border-color: var(--laurel-brand-color) !important;
+    border-color: #5c5c5c !important;
     background-color: #1c1d1f !important;
 }
 

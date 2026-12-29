@@ -36,6 +36,9 @@
 
 .theseed-dark-mode {
     color-scheme: dark;
+    --laurel-brand-color: #2d2f34;
+    --laurel-focus-outline-color: #5c5c5c;
+    --laurel-form-focus-border-color: #888;
 }
 
 ::-moz-selection {
