@@ -20,15 +20,20 @@ export default {
         limit: {
             type: Number,
             default: 10
+        },
+        documents: {
+            type: Array,
+            default: () => []
         }
     },
-    data() {
-        return {
-            recent: []
-        };
-    },
-    mounted() {
-        this.loadSidebar();
+    computed: {
+        recent() {
+            return (this.documents || []).map((item, index) => ({
+                key: `${index}-${item.document}`,
+                document: item.document || '',
+                time: this.formatSidebarDate(item.date)
+            }));
+        }
     },
     methods: {
         formatSidebarDate(dateValue) {
@@ -51,18 +56,6 @@ export default {
                 month: '2-digit',
                 day: '2-digit'
             });
-        },
-        async loadSidebar() {
-            try {
-                const json = await this.internalRequest('/sidebar', { noProgress: true });
-                this.recent = (json?.document || []).map((item, index) => ({
-                    key: `${index}-${item.document}`,
-                    document: item.document || '',
-                    time: this.formatSidebarDate(item.date)
-                }));
-            } catch {
-                this.recent = [];
-            }
         }
     }
 };

@@ -202,7 +202,7 @@
 
                 <div class="sidebar-1" v-if="sidebarDocument.length > 0">
                     <nuxt-link class="sidebar-1-title" to="/RecentChanges"><i class="fa-solid fa-pen"></i> 최근 변경 <i class="sidebar-angle fa-solid fa-angle-right"></i></nuxt-link>
-                    <recent-card :limit="10" />
+                    <recent-card :limit="10" :documents="sidebarDocument" />
                 </div>
 
                 <div class="sidebar-2" v-if="recentDiscuss.length > 0">
@@ -357,6 +357,8 @@ const FONT_CONFIG = {
 const PRELOAD_RELOAD_KEY = 'laurel_preload_reloads';
 const PRELOAD_RELOAD_WINDOW = 5 * 60 * 1000;
 const PRELOAD_RELOAD_LIMIT = 2;
+const SIDEBAR_REFRESH_INTERVAL = 60 * 1000;
+const SIDEBAR_STALE_RETRY_DELAY = 5500;
 
 function readPreloadReloads() {
     try {
@@ -443,7 +445,11 @@ export default {
             License,
             hasToc: false,
             tocObserver: null,
-            defaultEditorApplied: false
+            defaultEditorApplied: false,
+            sidebarLoadedAt: 0,
+            sidebarTimer: null,
+            sidebarRequestSeq: 0,
+            sidebarStaleRetried: false
         };
     },
     head() {
@@ -830,13 +836,14 @@ export default {
         isDarkMode() {
             this.syncRootBrandColor();
         },
-        $route() {
+        $route(to, from) {
             this.isShowACLMessage = false;
             this.$nextTick(() => {
                 setTimeout(() => {
                     this.checkToc();
                 }, 100);
             });
+            if (to.path !== from.path) this.refreshSidebar();
         },
         '$store.state.page.data': {
             handler() {
@@ -889,6 +896,10 @@ export default {
     beforeUnmount() {
         if (this.tocObserver) {
             this.tocObserver.disconnect();
+        }
+        if (this.sidebarTimer) {
+            clearTimeout(this.sidebarTimer);
+            this.sidebarTimer = null;
         }
     },
     methods: {
@@ -1013,21 +1024,54 @@ export default {
             window.location.reload();
         },
         async loadSidebarData() {
+            if (this.sidebarTimer) {
+                clearTimeout(this.sidebarTimer);
+                this.sidebarTimer = null;
+            }
+            this.sidebarLoadedAt = Date.now();
+            const seq = ++this.sidebarRequestSeq;
             try {
-                const json = await this.internalRequest('/sidebar', { noProgress: true });
-                this.sidebarDocument = json?.document || [];
-                this.sidebarDiscuss = json?.discuss || [];
-                this.recentDiscuss = this.sidebarDiscuss.slice(0, 10).map((item, index) => ({
+                const json = await this.internalRequest('/sidebar', { noProgress: true, cache: 'no-store' });
+                if (seq !== this.sidebarRequestSeq) return;
+                const documents = Array.isArray(json?.document) ? json.document : [];
+                const discuss = Array.isArray(json?.discuss) ? json.discuss : [];
+                this.sidebarDocument = documents;
+                this.sidebarDiscuss = discuss;
+                this.recentDiscuss = discuss.slice(0, 10).map((item, index) => ({
                     key: `${index}-${item.url}`,
                     to: `/thread/${encodeURIComponent(item.url)}`,
                     time: this.formatSidebarDate(item.date),
                     title: item.topic || ''
                 }));
+                this.retrySidebarIfStale(documents);
             } catch {
-                this.recentDiscuss = [];
-                this.sidebarDocument = [];
-                this.sidebarDiscuss = [];
             }
+        },
+        refreshSidebar() {
+            this.sidebarStaleRetried = false;
+            const elapsed = Date.now() - this.sidebarLoadedAt;
+            if (elapsed >= SIDEBAR_REFRESH_INTERVAL) {
+                this.loadSidebarData();
+                return;
+            }
+            if (!this.sidebarTimer) {
+                this.scheduleSidebarLoad(SIDEBAR_REFRESH_INTERVAL - elapsed + 50);
+            }
+        },
+        retrySidebarIfStale(documents) {
+            if (this.sidebarStaleRetried) return;
+            const newest = documents.reduce((latest, item) => Math.max(latest, Number(item?.date) || 0), 0);
+            const pageDate = Number(this.pageData?.date) || 0;
+            if (pageDate <= newest) return;
+            this.sidebarStaleRetried = true;
+            this.scheduleSidebarLoad(SIDEBAR_STALE_RETRY_DELAY);
+        },
+        scheduleSidebarLoad(delay) {
+            if (this.sidebarTimer) clearTimeout(this.sidebarTimer);
+            this.sidebarTimer = setTimeout(() => {
+                this.sidebarTimer = null;
+                this.loadSidebarData();
+            }, delay);
         },
         switchAccountRoute(account) {
             const uuid = account && account.uuid;
