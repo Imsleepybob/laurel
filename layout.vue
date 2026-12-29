@@ -726,6 +726,7 @@ export default {
             const lightVars = {
                 '--laurel-font': fontFamily,
                 '--main-color': this.brandColor,
+                '--laurel-brand-color': this.brandColor,
                 '--nav-bg-color': this.$store.state.config?.['skin.laurel.nav_bg_color'] || this.brandColor,
                 '--menu-button-color': this.brandColor,
                 '--sub-color': this.subColor,
@@ -767,6 +768,7 @@ export default {
             const darkVars = {
                 '--laurel-font': fontFamily,
                 '--main-color': this.darkBrandColor,
+                '--laurel-brand-color': this.brandColor,
                 '--nav-bg-color': this.darkBrandColor,
                 '--menu-button-color': '#777',
                 '--sub-color': this.darkSubColor,
@@ -809,6 +811,9 @@ export default {
         }
     },
     watch: {
+        brandColor() {
+            this.syncRootBrandColor();
+        },
         $route() {
             this.isShowACLMessage = false;
             this.$nextTick(() => {
@@ -849,6 +854,7 @@ export default {
         if (this.$store.state.localConfigInitialized) this.defaultEditorApplied = true;
     },
     mounted() {
+        this.syncRootBrandColor();
         this.loadWebFont();
         this.loadSidebarData();
         initEditModeBar({
@@ -870,6 +876,10 @@ export default {
         }
     },
     methods: {
+        syncRootBrandColor() {
+            if (typeof document === 'undefined') return;
+            document.documentElement.style.setProperty('--laurel-brand-color', this.brandColor);
+        },
         applyDefaultEditor() {
             return applyDefaultEditMode(this.$store.state, isIPadDevice(typeof navigator !== 'undefined' ? navigator : null));
         },

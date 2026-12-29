@@ -2507,7 +2507,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 
 .laurel-content-main form:has(> ul + div.tabs > div.preview) > div.tabs > div > textarea[name="text"]:focus {
     background-color: #fff !important;
-    border-color: #dfe1e2 !important;
+    border-color: var(--laurel-brand-color) !important;
     box-shadow: none !important;
 }
 
@@ -2518,7 +2518,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .theseed-dark-mode .laurel-content-main form:has(> ul + div.tabs > div.preview) > div.tabs > div > textarea[name="text"]:focus {
-    border-color: #5c5c5c !important;
+    border-color: var(--laurel-brand-color) !important;
     background-color: #1c1d1f !important;
 }
 
