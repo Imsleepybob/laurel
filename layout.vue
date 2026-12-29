@@ -654,9 +654,9 @@ export default {
         },
         pageTitleParts() {
             const title = this.pageTitle;
-            const document = this.pageDocument;
-            const namespace = document && typeof document.namespace === 'string' ? document.namespace : '';
-            if (document && namespace && document.forceShowNamespace !== false && namespace !== '문서') {
+            const doc = this.pageDocument;
+            const namespace = doc && typeof doc.namespace === 'string' ? doc.namespace : '';
+            if (doc && namespace && doc.forceShowNamespace !== false) {
                 const prefix = `${namespace}:`;
                 if (title.startsWith(prefix)) {
                     return {
@@ -664,10 +664,10 @@ export default {
                         text: title.substring(prefix.length)
                     };
                 }
-                if (typeof document.title === 'string' && document.title) {
+                if (typeof doc.title === 'string' && doc.title) {
                     return {
                         namespace: prefix,
-                        text: document.title
+                        text: doc.title
                     };
                 }
             }
