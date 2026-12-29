@@ -429,8 +429,7 @@ table {
 
 textarea:focus, .form-select:focus, .form-control:focus, input[type="text"]:focus, input[type="search"]:focus, button:focus {
     outline: none !important;
-    background-color: var(--bg-color-2) !important;
-    transition: background-color 0.05s ease-in, border-color 0.05s ease-in, box-shadow 0.1s linear !important;
+    transition: border-color 0.05s ease-in, box-shadow 0.1s linear !important;
 }
 
 .laurel .comment-form textarea,
