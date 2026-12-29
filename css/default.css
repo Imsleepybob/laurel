@@ -529,12 +529,8 @@ del, s, strike {
     text-decoration: none !important;
 }
 
-.sidebar-0-item:hover, sidebar-1-title:hover, sidebar-2-title:hover {
+sidebar-1-title:hover, sidebar-2-title:hover {
     text-decoration: none !important;
-}
-
-#navbar-alarm-color {
-    color: #d94844;
 }
 
 #navbar-random {
@@ -547,84 +543,22 @@ del, s, strike {
     line-height: 26px;
 }
 
-.sidebar-0,
 .sidebar-1,
-.sidebar-2,
-.sidebar-3,
-.sidebar-4 {
+.sidebar-2 {
     background-color: var(--bg-color-2);
     border: 1px solid var(--border-color);
     border-radius: 6px;
     margin-bottom: 1rem;
 }
 
-.sidebar-0-account {
-    display: flex;
-    flex-direction: row;
-    margin-top: 1rem;
-}
-
-.sidebar-0-profile {
-    display: flex;
-    width: 80px;
-    height: 80px;
-    margin: 8px 14px;
-    align-items: center;
-    justify-content: center;
-}
-
-.sidebar-0-profile .fa-solid {
-    font-size: 40px;
-}
-
-.sidebar-0-name {
-    margin: 12px 6px;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    flex-direction: column;
-}
-
-div#sidebar-0-name1 {
-    font-size: 19px;
-    font-weight: 700;
-}
-
-div#sidebar-0-name2 {
-    font-size: 13.7px;
-}
-
-div#sidebar-0-name3 {
-    font-size: 15.6px;
-}
-
-.sidebar-0-profile .profile-img {
-    border-radius: 6px;
-}
-
-.sidebar-0-tool {
-    display: flex;
-    font-size: 18px;
-}
-
-.laurel .content-wrapper .laurel-sidebar .sidebar-0-item {
-    margin: 10px 20px;
-    font-weight: 700;
-}
-
 .laurel .content-wrapper .laurel-sidebar .sidebar-1-list,
-.laurel .content-wrapper .laurel-sidebar .sidebar-2-list,
-.laurel .content-wrapper .laurel-sidebar .sidebar-3-list,
-.laurel .content-wrapper .laurel-sidebar .sidebar-4-list {
+.laurel .content-wrapper .laurel-sidebar .sidebar-2-list {
     padding-left: 0;
     list-style: none;
 }
 
-.laurel .content-wrapper .laurel-sidebar .sidebar-0-title,
 .laurel .content-wrapper .laurel-sidebar .sidebar-1-title,
-.laurel .content-wrapper .laurel-sidebar .sidebar-2-title,
-.laurel .content-wrapper .laurel-sidebar .sidebar-3-title,
-.laurel .content-wrapper .laurel-sidebar .sidebar-4-title {
+.laurel .content-wrapper .laurel-sidebar .sidebar-2-title {
     margin: 0.7rem 1rem -1em !important;
     font-weight: 700;
     font-size: 1.2rem;
@@ -679,17 +613,6 @@ div#sidebar-0-name3 {
     border-bottom: none;
     border-radius: 6px 6px 0 0;
     background-color: var(--bg-color-0);
-}
-
-.laurel .content-wrapper .laurel-content .laurel-content-header .laurel-notice {
-    margin: 1rem;
-}
-
-.laurel .content-wrapper .laurel-content .laurel-content-header .laurel-notice ul {
-    list-style-image: none;
-    list-style-type: none;
-    text-align: center;
-    line-height: 1.8rem;
 }
 
 .laurel .content-wrapper .laurel-content .laurel-content-header .content-tools {
@@ -750,12 +673,7 @@ div#sidebar-0-name3 {
     line-height: 1.5;
 }
 
-#topic_color {
-    background-color: var(--topic-color);
-}
-
-.last-edit,
-.page-view {
+.last-edit {
     font-size: 0.9rem;
     padding-top: 2px;
     opacity: 0.9;

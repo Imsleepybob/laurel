@@ -49,10 +49,6 @@
     margin-top: .1rem;
 }
 
-.not-exist {
-    color: #d94844;
-}
-
 a {
     color: var(--a-color);
 }

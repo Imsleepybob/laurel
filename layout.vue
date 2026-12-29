@@ -236,7 +236,6 @@
 
 <style>
 @import "./css/bootstrap.min.css";
-@import "./css/jquery-ui.min.css";
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css");
 @import "./css/default.css";
 @import "./css/default_mobile.css";

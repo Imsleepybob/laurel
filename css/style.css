@@ -318,39 +318,6 @@ form li button:not(.tab-button) {
     padding: .4em 1em !important;
 }
 
-button#save {
-    background-color: var(--menu-button-color);
-    color: white;
-    margin-right: 5px;
-}
-
-button#save:hover {
-    background-color: var(--menu-button-color);
-    opacity: 0.8;
-}
-
-button#preview {
-    background-color: var(--sub-color);
-    color: white;
-}
-
-button#preview:hover {
-    background-color: var(--sub-color);
-    opacity: 0.8;
-    color: white;
-}
-
-button#come {
-    background-color: #f0ad4e;
-    color: white;
-    margin-left: 5px;
-}
-
-button#come:hover {
-    background-color: #ec971f;
-    color: white;
-}
-
 .category {
     background-color: #fff;
     border: 1px solid #dfe1e2;
@@ -413,11 +380,6 @@ th[rowspan], td[rowspan] {
     position: initial;
 }
 
-.nav-tabbar {
-    position: fixed;
-    bottom: 18px;
-}
-
 table {
     background-color: transparent;
 }
@@ -473,7 +435,6 @@ textarea:focus, .form-select:focus, .form-control:focus, input[type="text"]:focu
 .laurel input[type="reset"],
 .laurel .btn-group > *,
 .laurel .input-group-btn > *,
-.laurel .sidebar-0-item,
 .laurel .navbar-alarm-item {
     border-radius: 4px !important;
 }
@@ -497,7 +458,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin {
     background-color: #f5f5f5 !important;
 }
 
-body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .sidebar-3, .sidebar-4, .sidebar-featured-card) {
+body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .sidebar-featured-card) {
     background-color: #ffffff;
 }
 
@@ -1251,9 +1212,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 }
 
 .laurel .content-wrapper .laurel-sidebar .sidebar-1,
-.laurel .content-wrapper .laurel-sidebar .sidebar-2,
-.laurel .content-wrapper .laurel-sidebar .sidebar-3,
-.laurel .content-wrapper .laurel-sidebar .sidebar-4 {
+.laurel .content-wrapper .laurel-sidebar .sidebar-2 {
     display: flex !important;
     flex-direction: column !important;
     gap: 16px !important;
@@ -1868,9 +1827,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
     }
 
     .laurel .content-wrapper .laurel-sidebar .sidebar-1,
-    .laurel .content-wrapper .laurel-sidebar .sidebar-2,
-    .laurel .content-wrapper .laurel-sidebar .sidebar-3,
-    .laurel .content-wrapper .laurel-sidebar .sidebar-4 {
+    .laurel .content-wrapper .laurel-sidebar .sidebar-2 {
         border-left: 0 !important;
         border-right: 0 !important;
         border-radius: 0 !important;
