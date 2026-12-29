@@ -305,7 +305,7 @@ a.info, [class*="_base_"][class*="_button_"]:not(.round) {
     border-radius: 6px !important;
 }
 
-button:not(.table-buttons-wrap *, .table-buttons-wrap, .laurel-missing-view-button, .submit, .tab-button, [class*="_base_"][class*="_button_"], .laurel-modebar *, .thetree-monaco *),
+button:not(.table-buttons-wrap *, .table-buttons-wrap, .laurel-missing-view-button, .submit, .tab-button, [class*="_base_"][class*="_button_"], .laurel-modebar *, .thetree-monaco *, .vs__clear, .vs__deselect),
 a.info:not(.table-buttons-wrap *, .table-buttons-wrap, [class*="_base_"][class*="_button_"]) {
     padding: 0.4rem 0.8rem !important;
 }
