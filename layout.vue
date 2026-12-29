@@ -654,12 +654,22 @@ export default {
         },
         pageTitleParts() {
             const title = this.pageTitle;
-            const colonIndex = title.indexOf(':');
-            if (colonIndex > 0) {
-                return {
-                    namespace: title.substring(0, colonIndex + 1),
-                    text: title.substring(colonIndex + 1)
-                };
+            const document = this.pageDocument;
+            const namespace = document && typeof document.namespace === 'string' ? document.namespace : '';
+            if (document && namespace && document.forceShowNamespace !== false && namespace !== '문서') {
+                const prefix = `${namespace}:`;
+                if (title.startsWith(prefix)) {
+                    return {
+                        namespace: prefix,
+                        text: title.substring(prefix.length)
+                    };
+                }
+                if (typeof document.title === 'string' && document.title) {
+                    return {
+                        namespace: prefix,
+                        text: document.title
+                    };
+                }
             }
             return {
                 namespace: '',
