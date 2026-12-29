@@ -635,7 +635,7 @@ body:not(.theseed-dark-mode) .laurel.laurel-skin :is(.sidebar-1, .sidebar-2, .si
 @media (max-width: 1023.98px) {
     .laurel .nav-wrapper .navbar form#searchform .v-autocomplete-list {
         top: 100% !important;
-        left: 36px !important;
+        left: 0 !important;
         right: 0 !important;
         width: auto !important;
         border-radius: 0 0 6px 6px !important;
