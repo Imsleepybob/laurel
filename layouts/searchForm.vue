@@ -26,12 +26,12 @@
                 <button type="button" name="fulltext" value="view" id="searchGoButton" class="btn btn-secondary" @click.prevent="onClickMove"><span class="fa-solid fa-arrow-right"></span></button>
             </span>
         </div>
-        <ul v-if="show" class="laurel-autocomplete">
+        <ul v-if="show" class="v-autocomplete-list">
             <li
                 v-for="(item, i) in internalItems"
                 :key="i"
-                class="laurel-autocomplete-item"
-                :class="{ 'laurel-autocomplete-item--active': i === cursor }"
+                class="v-autocomplete-list-item"
+                :class="{ 'v-autocomplete-item-active': i === cursor }"
                 @mouseover="cursor = i"
                 @click="onClickItem(item)"
             >{{ item }}</li>
