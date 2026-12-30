@@ -94,8 +94,12 @@
                                 <button class="dropdown-item" @click="$router.push('/member/mypage')"><i class="fa-solid fa-circle-user"></i> 내 정보</button>
                                 <button class="dropdown-item" @click="$router.push(doc_action_link(user_doc(accountName), 'w'))"><i class="fa-solid fa-file-lines"></i> 내 사용자 문서</button>
                                 <button class="dropdown-item" @click="$router.push('/member/starred_documents')"><i class="fa-solid fa-star"></i> 내 문서함</button>
+                            </template>
+                            <template v-if="accountUuid">
                                 <div class="dropdown-divider"></div>
                                 <button class="dropdown-item" @click="$router.push(accountContributionDocumentLink)"><i class="fa-solid fa-rectangle-list"></i> 내 기여 목록</button>
+                            </template>
+                            <template v-if="isLoggedIn">
                                 <div class="dropdown-divider"></div>
                                 <template v-if="secondaryAccounts.length">
                                     <div v-for="(account, index) in secondaryAccounts" :key="account.uuid || account.name || index" class="dropdown-item account-switch-item">
